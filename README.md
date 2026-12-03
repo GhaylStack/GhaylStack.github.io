@@ -1,11 +1,7 @@
-# GhaylStack · غَيْل
+# GhaylStack · Private website preview
 
-Official bilingual website and documentation for GhaylStack, an Omani open-source enterprise platform. The static files at the repository root are ready for GitHub Pages. Open the extracted Arabic or English homepage for an offline review.
+Open [English](en/index.html) or [العربية](ar/index.html) after extracting the complete archive. No server is needed for the guided example. The simulation uses fictional decisions and deadlines. It does not call the application API.
 
-الموقع الرسمي والتوثيق لمنصة غَيْل. تتضمن الصفحتان العربية والإنجليزية معرض الواجهة ودليل التشغيل والمرجع التقني. افتح النسخة المستخرجة من الملفات للمعاينة المحلية.
+[Interactive example](en/demo.html) · [المحاكاة والحاسبة](ar/demo.html) · [Quickstart](en/guide.html) · [دليل التشغيل](ar/guide.html)
 
-| العربية | English |
-| --- | --- |
-| [الموقع](ar/index.html) | [Website](en/index.html) |
-| [دليل التشغيل](ar/guide.html) | [Local quickstart](en/guide.html) |
-| [المرجع التقني والحقوق](ar/reference.html) | [Technical reference and rights](en/reference.html) |
+The Android clip is a product recording. The workflow diagrams illustrate example rules. Time estimates come entirely from visitor input. Keep the legal directory with this preview.

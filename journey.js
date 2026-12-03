@@ -1,7 +1,7 @@
 ;(()=>{
 const t=L,q=s=>document.querySelector(s),arrow=ar?'←':'→',hero=q('.hero'),start=q('#launch'),tour=q('#tour');
 hero.querySelector('h1').innerHTML=t('Build enterprise apps<br><em>with .NET 11</em>','ابنِ تطبيقات مؤسسية<br><em>باستخدام <bdi dir="ltr">.NET 11</bdi></em>');
-hero.querySelector('p').textContent=t('Give each organization its own workspace. Route requests by department, delegate approvals and track service deadlines in Arabic, English or Portuguese.','امنح كل مؤسسة مساحة بهويتها. وجّه الطلبات حسب القسم، وفوّض الموافقات، وتابع مهل الخدمة بالعربية والإنجليزية والبرتغالية.');
+hero.querySelector('p').textContent=t('Give each organization its own workspace. Route requests by department, delegate approvals and track service deadlines in Arabic or English.','امنح كل مؤسسة مساحة بهويتها. وجّه الطلبات حسب القسم، وفوّض الموافقات، وتابع مهل الخدمة بالعربية والإنجليزية.');
 hero.querySelector('.cta').textContent=t('Run locally','شغّل غَيْل محليًا')+' '+arrow;
 hero.querySelector('.secondary').href='#story';
 const more=hero.querySelector('.gdmore');more.href='#docs';more.textContent=t('Developer handbook','دليل المطوّر')+' '+arrow;

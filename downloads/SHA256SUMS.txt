@@ -1,0 +1,2 @@
+265185968f420e5e9d5d3f59c9ce3fbbf6c048754944c7d519c49323cddcd730  GhaylStack.CLI.1.0.0.nupkg
+4ff6e1d3c8f30255d53612a8bd9b48f96bbd2a1c12cf89c41d085eaa2068dd84  GhaylStack.NET.StarterKit.1.0.1.nupkg

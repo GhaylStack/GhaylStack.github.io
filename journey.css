@@ -55,3 +55,8 @@
 @media(max-width:760px){.buildGrid{grid-template-columns:1fr}.terminal pre{font-size:14px}}
 .buildChoices label{display:inline-flex;align-items:center;gap:6px}.buildChoices input{width:16px;height:16px;margin:0}.buildJump{display:inline-flex;align-items:center;border-bottom:1px solid currentColor;padding-bottom:2px}.terminal pre{word-break:normal;overflow-wrap:break-word}#createProject{scroll-margin-top:108px}
 @media(min-width:901px){.hero .gdmore{margin-inline-start:18px}}
+
+.hero .buildJump{margin-inline-end:20px}
+.externalArrow{display:inline-block;width:1em;height:1em;vertical-align:-.13em}
+[dir="rtl"] .externalArrow{transform:scaleX(-1)}
+.hero .getZip{white-space:nowrap}

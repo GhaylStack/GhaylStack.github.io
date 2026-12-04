@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-language="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>Development demo accounts · Documentation · GhaylStack</title><meta name="description" content="Explore root administration, tenant roles and seeded data without confusing development with deployment."><link rel="icon" href="/a/mark.svg" type="image/svg+xml"><link rel="canonical" href="https://ghaylstack.github.io/docs/en/demo-accounts/"><link rel="alternate" hreflang="en" href="https://ghaylstack.github.io/docs/en/demo-accounts/"><link rel="alternate" hreflang="ar" href="https://ghaylstack.github.io/docs/ar/demo-accounts/"><meta property="og:title" content="Development demo accounts · Documentation · GhaylStack"><meta property="og:description" content="Explore root administration, tenant roles and seeded data without confusing development with deployment."><meta property="og:type" content="article"><meta property="og:url" content="https://ghaylstack.github.io/docs/en/demo-accounts/"><script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script><link rel="stylesheet" href="/docs/assets/docs.css?v=handbook1"><script defer src="/docs/assets/docs.js?v=handbook1"></script></head>
+<body id="top" data-page="demo-accounts"><a class="skip-link" href="#article">Skip to the article</a>
+<header class="docs-header"><a class="brand" href="/?lang=en"><img src="/a/mark.svg" alt="" width="32" height="32"><span>GhaylStack</span></a><a class="docs-label" href="/docs/en/">Documentation</a><a class="version" href="/docs/en/releases/" dir="ltr">v1.0.1</a><div class="header-spacer"></div><button class="search-trigger header-search" type="button" aria-label="Search documentation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search documentation</span><kbd dir="ltr">⌘ K</kbd></button><a class="language-switch" href="/docs/ar/demo-accounts/" lang="ar" hreflang="ar">العربية</a><button id="theme-toggle" class="icon-button" type="button" aria-label="Switch color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button><a class="website-link" href="/?lang=en">Website</a></header>
+<div class="mobile-bar"><button id="docs-menu-toggle" type="button" aria-expanded="false" aria-controls="docs-sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Browse documentation</button><span>Getting started</span></div><div class="sidebar-scrim" hidden></div>
+<div class="docs-layout "><nav id="docs-sidebar" class="docs-sidebar" aria-label="Browse documentation"><a class="nav-home" href="/docs/en/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1Zm0 0v15"/></svg>Documentation home</a><details open><summary>Getting started</summary><div><a href="/docs/en/introduction/">Welcome to GhaylStack</a><a href="/docs/en/prerequisites/">Development prerequisites</a><a href="/docs/en/quickstart/">Run GhaylStack locally</a><a href="/docs/en/project-generation/">Generate your application</a><a href="/docs/en/demo-accounts/" aria-current="page">Development demo accounts</a><a href="/docs/en/troubleshooting/">Troubleshoot a local run</a></div></details><details><summary>Architecture</summary><div><a href="/docs/en/architecture/">Architecture and project map</a><a href="/docs/en/module-boundaries/">Module boundaries and contracts</a><a href="/docs/en/request-lifecycle/">Trace an API request</a><a href="/docs/en/multitenancy/">Tenant resolution and data isolation</a></div></details><details><summary>Platform modules</summary><div><a href="/docs/en/identity/">Identity, users and roles</a><a href="/docs/en/tenants/">Tenants and workspace provisioning</a><a href="/docs/en/organizations/">Organizational hierarchy and scoped access</a><a href="/docs/en/workflows/">Approval workflows and delegation</a><a href="/docs/en/tickets/">Tickets, service targets and escalation</a><a href="/docs/en/reporting/">Reports, printing and export</a><a href="/docs/en/catalog/">Catalog, products and images</a><a href="/docs/en/billing/">Plans, invoices and wallets</a><a href="/docs/en/chat/">Channels, direct messages and realtime chat</a><a href="/docs/en/files/">Files, uploads and attachment policies</a><a href="/docs/en/notifications/">Notification inbox and delivery</a><a href="/docs/en/webhooks/">Webhooks and external event delivery</a><a href="/docs/en/auditing/">Audit history and investigation</a></div></details><details><summary>Shared services</summary><div><a href="/docs/en/persistence/">Persistence and tenant-aware queries</a><a href="/docs/en/background-jobs/">Background jobs and schedules</a><a href="/docs/en/caching/">Caching and invalidation</a><a href="/docs/en/eventing/">Integration events and the outbox</a><a href="/docs/en/mailing/">Email and action links</a></div></details><details><summary>Security and access</summary><div><a href="/docs/en/authentication/">Authentication and tokens</a><a href="/docs/en/production/">Prepare a production installation</a><a href="/docs/en/authorization/">Permissions and organizational scope</a><a href="/docs/en/sessions/">Sessions and two-factor authentication</a></div></details><details><summary>Web and mobile</summary><div><a href="/docs/en/frontend/">Admin and Dashboard</a><a href="/docs/en/localization/">Arabic, English and RTL</a><a href="/docs/en/branding/">Tenant branding and appearance</a><a href="/docs/en/mobile-android/">Run and verify Android</a><a href="/docs/en/mobile-ios/">Prepare and verify iOS</a></div></details><details><summary>Build and extend</summary><div><a href="/docs/en/add-feature/">Add a feature using a complete vertical slice</a><a href="/docs/en/add-module/">Add a business module</a><a href="/docs/en/add-permission/">Add and enforce a permission</a><a href="/docs/en/add-page/">Add a Dashboard page</a></div></details><details><summary>Operations</summary><div><a href="/docs/en/configuration/">Application configuration</a><a href="/docs/en/deployment/">Deploy with Docker Compose</a><a href="/docs/en/migrations/">Database migrations</a><a href="/docs/en/pdf/">PDF rendering and Chromium</a><a href="/docs/en/observability/">Health, logs and telemetry</a></div></details><details><summary>Testing</summary><div><a href="/docs/en/testing/">Run and extend the test suites</a><a href="/docs/en/ci/">Continuous integration and release evidence</a></div></details><details><summary>Reference</summary><div><a href="/docs/en/cli/">The g command</a><a href="/docs/en/releases/">Releases and upgrades</a><a href="/docs/en/contributing/">Contribute to GhaylStack</a></div></details></nav><main id="article" tabindex="-1"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/docs/en/">Documentation</a><span aria-hidden="true">/</span><a href="/docs/en/#section-getting-started">Getting started</a></nav><header class="article-header"><p class="eyebrow">Getting started</p><h1>Development demo accounts</h1><p class="lead">Explore root administration, tenant roles and seeded data without confusing development with deployment.</p><div class="article-meta"><span>3 min read</span><a href="https://github.com/GhaylStack/ghaylstack/commit/0c3f240225453a945dd9dab3c43df26d3a7fab2f">Source reviewed <bdi>v1.0.1</bdi></a></div></header><div class="prose"><h2 id="wait-for-development-seeding">Wait for development seeding</h2>
+<p>The default Aspire run executes <code dir="ltr">apply --seed</code>, then <code dir="ltr">seed-demo</code>, before starting the API. The second step creates Acme and Globex, populates sample data and aligns demo users with <code dir="ltr">Seed:DemoPassword</code>. Its default in the development setup is <code dir="ltr">Password123!</code>.</p>
+<p>These are public development credentials for an isolated local environment. A normal production Compose deployment runs <code dir="ltr">apply --seed</code> only and uses your <code dir="ltr">SEED_ADMIN_PASSWORD</code> for the initial root administrator. It does not create the same demo workspace.</p>
+<h2 id="choose-an-account-and-tenant-together">Choose an account and tenant together</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Workspace</th>
+<th>Tenant</th>
+<th>Account</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Admin demo picker</td>
+<td><code dir="ltr">root</code></td>
+<td><code dir="ltr">superadmin@root.com</code></td>
+<td>Platform operator</td>
+</tr>
+<tr>
+<td>Admin</td>
+<td><code dir="ltr">root</code></td>
+<td><code dir="ltr">admin@root.com</code></td>
+<td>Root tenant administrator</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code dir="ltr">acme</code></td>
+<td><code dir="ltr">admin@acme.com</code></td>
+<td>Acme administration</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code dir="ltr">acme</code></td>
+<td><code dir="ltr">manager@acme.com</code></td>
+<td>Manager role</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code dir="ltr">acme</code></td>
+<td><code dir="ltr">support@acme.com</code></td>
+<td>Support role</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code dir="ltr">acme</code></td>
+<td><code dir="ltr">alice@acme.com</code></td>
+<td>Basic member</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code dir="ltr">globex</code></td>
+<td><code dir="ltr">admin@globex.com</code></td>
+<td>Globex administration</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code dir="ltr">globex</code></td>
+<td><code dir="ltr">dave@globex.com</code></td>
+<td>Basic member</td>
+</tr>
+</tbody>
+</table></div>
+<p>Accounts in <code dir="ltr">root</code> use Admin, while Acme and Globex accounts use Dashboard. The API rejects root sign-in through Dashboard with <code dir="ltr">403</code>; see <a href="/docs/en/authentication/">authentication</a>.</p>
+<p>After default <code dir="ltr">seed-demo</code>, these accounts use the shared demo password. Do not combine an Acme email with the Globex tenant identifier. An account's role does not remove the tenant boundary.</p>
+<h2 id="explore-a-repeatable-scenario">Explore a repeatable scenario</h2>
+<p>Open the operator console first and inspect tenant provisioning. Then open Acme and Globex in different browser profiles so saved tokens and preferences do not overwrite each other.</p>
+<p>In Acme, inspect catalog entries, tickets and chat. Compare an administrator with a basic or support account: navigation and permitted actions should reflect their actual role. Switch Arabic/English and light/dark appearance, then verify the active tenant remains correct. See <a href="/docs/en/authorization/">authorization</a> for the difference between a hidden menu item and server authorization.</p>
+<p>The seed includes richer Acme examples and a smaller Globex dataset. It creates sample subscription data directly for demonstration; seeding is not evidence that an external payment workflow ran.</p>
+<h2 id="run-the-seeder-explicitly">Run the seeder explicitly</h2>
+<p>When operating without AppHost, configure a disposable development database and apply migrations first. This shell example uses Bash environment syntax:</p>
+<div class="code-block"><div class="code-toolbar"><span dir="ltr">sh</span><button type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v14h2"/></svg><span>Copy</span></button></div><pre tabindex="0" dir="ltr"><code class="language-sh">DOTNET_ENVIRONMENT=Development dotnet run --project src/Host/GhaylStack.DbMigrator -- apply --seed
+DOTNET_ENVIRONMENT=Development dotnet run --project src/Host/GhaylStack.DbMigrator -- seed-demo
+</code></pre></div>
+<p>In PowerShell, set <code dir="ltr">$env:DOTNET_ENVIRONMENT='Development'</code> before the commands. Replace <code dir="ltr">GhaylStack</code> paths with your generated project name when needed. The console host uses <code dir="ltr">DOTNET_ENVIRONMENT</code>; setting only <code dir="ltr">ASPNETCORE_ENVIRONMENT</code> does not establish its development environment.</p>
+<h2 id="diagnose-unexpected-sign-in-results">Diagnose unexpected sign-in results</h2>
+<p>If the picker fills credentials but login fails, check the seeder's completion, tenant identifier and the API origin before resetting a database. A fresh <code dir="ltr">apply --seed</code> root account may have a different password from the later demo state. Re-running demo seeding reuses records and can realign passwords; it is not a restore operation for a modified dataset.</p>
+<p>Successful acceptance means the API authenticates the selected account and returns tenant-scoped data. A populated login dialog by itself proves neither condition.</p>
+<h2 id="sources-and-related-guides">Sources and related guides</h2>
+<p><a href="https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Host/GhaylStack.DbMigrator/DemoSeed/DemoSeeder.cs" rel="noopener noreferrer">Demo seeder</a>, <a href="https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/admin/src/pages/login.demo-accounts.ts" rel="noopener noreferrer">Admin account picker</a>, <a href="https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/dashboard/src/pages/login.demo-accounts.ts" rel="noopener noreferrer">Dashboard account picker</a> and <a href="https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Host/GhaylStack.DbMigrator/Program.cs" rel="noopener noreferrer">migrator dispatch</a>. Continue with <a href="/docs/en/tenants/">tenants</a> and <a href="/docs/en/sessions/">sessions</a>.</p>
+</div><nav class="paging" aria-label="Reading order"><a class="previous" href="/docs/en/project-generation/"><small>Previous</small><strong>Generate your application</strong></a><a class="next" href="/docs/en/troubleshooting/"><small>Next</small><strong>Troubleshoot a local run</strong></a></nav><div class="article-tools"><a href="https://github.com/GhaylStack/GhaylStack.github.io/blob/main/docs/content/en/demo-accounts.md">View Markdown</a><a href="#top">Back to top</a></div><footer class="docs-footer"><span>Open source · Built for enterprise</span><a href="https://github.com/GhaylStack/ghaylstack">GitHub</a><a href="/legal/LICENSE.txt">MIT</a></footer></main><aside class="toc" aria-label="On this page"><strong>On this page</strong><a class="level-h2" href="#wait-for-development-seeding">Wait for development seeding</a><a class="level-h2" href="#choose-an-account-and-tenant-together">Choose an account and tenant together</a><a class="level-h2" href="#explore-a-repeatable-scenario">Explore a repeatable scenario</a><a class="level-h2" href="#run-the-seeder-explicitly">Run the seeder explicitly</a><a class="level-h2" href="#diagnose-unexpected-sign-in-results">Diagnose unexpected sign-in results</a><a class="level-h2" href="#sources-and-related-guides">Sources and related guides</a></aside></div><dialog id="doc-search" aria-labelledby="search-heading"><div class="search-top"><h2 id="search-heading">Search documentation</h2><button class="close-search icon-button" type="button" aria-label="Close">×</button></div><label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search-input" autocomplete="off" placeholder="Search commands, concepts, modules…" aria-label="Search documentation"></label><p id="search-status" role="status"></p><div id="search-results"></div><p class="search-help">Use ↑ ↓ to move, Enter to open and Esc to close.</p></dialog><script type="application/json" id="docs-labels">{"docs": "Documentation", "home": "Website", "search": "Search documentation", "close": "Close", "menu": "Browse documentation", "toc": "On this page", "next": "Next", "previous": "Previous", "source": "View Markdown", "code": "Code", "copy": "Copy", "copied": "Copied", "failed": "Select and copy", "results": "results", "none": "No results. Try another term.", "loading": "Searching the handbook…", "unavailable": "Search could not load. Browse the sections below.", "hint": "Search commands, concepts, modules…", "skip": "Skip to the article", "read": "min read", "language": "العربية", "theme": "Switch color theme", "back": "Back to top", "overview": "Documentation home", "edited": "Source reviewed", "title": "Build with GhaylStack.", "intro": "Practical guides for your first run, your next feature and your production environment.", "start": "Start building", "browse": "Browse all topics", "topics": "guides", "sourcecode": "Platform source", "footer": "Open source · Built for enterprise", "keys": "Use ↑ ↓ to move, Enter to open and Esc to close."}</script></body></html>

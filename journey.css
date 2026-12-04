@@ -62,3 +62,5 @@
 .hero .getZip{white-space:nowrap}
 
 @media(max-width:540px){html[lang="en"] .hero small{font-size:clamp(10px,2.85vw,13px);letter-spacing:.08em}}
+
+.media-provenance{font-size:14px!important;line-height:1.8;color:var(--muted);max-width:78ch;padding-inline-start:14px;border-inline-start:2px solid var(--accent)}

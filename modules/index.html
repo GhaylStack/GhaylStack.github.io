@@ -1,1 +1,35 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>GhaylStack</title><script>location.replace('../index.html'+location.search+'#units')</script><a href="../index.html#units">GhaylStack</a></html>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Platform modules · GhaylStack</title>
+  <link rel="icon" href="/a/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/type.css">
+  <style>*{box-sizing:border-box}html{color-scheme:dark light}body{margin:0;background:#071827;color:#e8f1f6;font:18px/1.8 Tajawal,Arial,sans-serif}main{width:min(680px,calc(100% - 40px));margin:clamp(48px,12vh,120px) auto;padding:32px;border:1px solid #233d50;border-radius:20px;background:#0b2132}.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:#e8f1f6;text-decoration:none}.brand img{width:34px;height:34px}h1{font-size:clamp(26px,5vw,36px);line-height:1.45;margin:28px 0 16px}h1 span{display:block;font-size:.82em;color:#a6bccb;margin-top:8px}p{color:#a6bccb;margin:12px 0}nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}nav a{padding:10px 16px;border:1px solid #326072;border-radius:10px;color:#82e8e9;text-underline-offset:4px}a:focus-visible{outline:3px solid #45dde4;outline-offset:5px}a:hover{color:#fff}@media(prefers-color-scheme:light){body{background:#fafcfd;color:#10293a}main{background:#f0f5f8;border-color:#d4e1e8}.brand{color:#10293a}p,h1 span{color:#486476}nav a{border-color:#b7ccd8;color:#076c77}a:hover{color:#10293a}}@media(max-width:420px){main{padding:24px}nav{flex-direction:column}nav a{text-align:center}}</style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/?lang=en" dir="ltr"><img src="/a/mark.svg" alt="" width="34" height="34">GhaylStack</a>
+    <h1>Platform modules<span lang="ar" dir="rtl">وحدات المنصة</span></h1>
+    <p>This address has moved to the new documentation. Use the links below if you are not redirected.</p><p lang="ar" dir="rtl">انتقل هذا العنوان إلى بوابة التوثيق الجديدة. استخدم الروابط التالية إذا لم تنتقل تلقائيًا.</p>
+    <nav aria-label="Documentation destinations">
+      <a href="/docs/en/#section-modules" lang="en" dir="ltr">Open Platform modules</a>
+      <a href="/docs/ar/#section-modules" lang="ar" dir="rtl">افتح وحدات المنصة</a>
+    </nav>
+  </main>
+  <script>(() => {
+    const params = new URLSearchParams(location.search);
+    const allowed = value => value === 'ar' || value === 'en' ? value : null;
+    let language = allowed(params.get('lang'));
+    if (!language) {
+      try { language = allowed(localStorage.getItem('ghayl-docs-language')); } catch {}
+    }
+    if (!language) language = /^ar(?:-|$)/i.test(navigator.language || '') ? 'ar' : 'en';
+    const destination = new URL('/docs/' + language + '/#section-modules', location.origin);
+    if (params.has('q')) destination.searchParams.set('q', params.get('q'));
+    location.replace(destination.pathname + destination.search + destination.hash);
+  })();</script>
+</body>
+</html>

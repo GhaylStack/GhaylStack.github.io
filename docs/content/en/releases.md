@@ -5,9 +5,9 @@ section: "reference"
 order: 2
 ---
 
-## Publication status — December 5, 2026
+## GhaylStack v1.0.2 — released on GitHub
 
-The latest **published** GhaylStack and StarterKit remain **v1.0.1**, with the separate **CLI v1.0.0**. The **v1.0.2 candidate is being prepared** with Windows one-command startup, Docker Desktop PATH detection, optional local Vite HTTPS and Caddy deployment for real domains. **There is no published v1.0.2 GitHub release or NuGet package yet**. Check [PR #7](https://github.com/GhaylStack/ghaylstack/pull/7) and its CI jobs. Do not treat a version value in development source as proof of publication.
+The stable **v1.0.2 GitHub release** supplies downloadable `GhaylStack.NET.StarterKit.1.0.2.nupkg` and `GhaylStack.CLI.1.0.2.nupkg`, with SHA-256 checksums. [Open the release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2). NuGet.org availability is verified separately: use its package links only when the new version is actually listed there. The release adds Windows one-command startup and Caddy HTTPS without changing mobile's experimental status.
 
 ## Identify the version you are using
 
@@ -15,9 +15,9 @@ These guides were checked against source revision `0c3f240225453a945dd9dab3c43df
 
 | Component | Version recorded by this source |
 | --- | --- |
-| Application/server | 1.0.1 |
-| `GhaylStack.NET.StarterKit` | 1.0.1 |
-| `GhaylStack.CLI` | 1.0.0 |
+| Application/server | 1.0.2 |
+| `GhaylStack.NET.StarterKit` | 1.0.2 |
+| `GhaylStack.CLI` | 1.0.2 |
 | .NET SDK selection | 11.0.100 with latest patch roll-forward |
 | EF Core | 11.0.0 |
 | Aspire packages | 17.0.0 |
@@ -43,8 +43,8 @@ Those are recorded results for that run, not a guarantee that every later revisi
 
 ```sh
 g info
-dotnet tool update --global GhaylStack.CLI --version 1.0.0
-dotnet new install GhaylStack.NET.StarterKit@1.0.1
+dotnet tool update --global GhaylStack.CLI --version 1.0.2
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 ```
 
 These commands inspect or select the documented tooling versions. `g update` instead requests the latest tool and template available at the time it runs. Neither method merges changes into a previously generated application's source files or database.

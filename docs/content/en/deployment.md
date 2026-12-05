@@ -45,9 +45,17 @@ The API image installs its matching Chromium build and runs without root. Compos
 
 ## Put a TLS edge in front
 
-Compose does not provision a reverse proxy or certificates. Route your public API, Admin, Dashboard and S3 origins to their configured host ports, commonly 8080, 8081, 8082 and 9000. Configure trusted proxies for the API and preserve the original Host header on signed S3 traffic.
+**Published v1.0.1:** Compose does not include an HTTPS reverse proxy; configure your own secure TLS edge for this release. **Upcoming 1.0.2 candidate:** an optional [Caddy/Compose overlay](https://github.com/GhaylStack/ghaylstack/pull/7) is under review. These new commands do not work with the v1.0.1 archive.
 
-Ensure the browser can reach the public storage origin. An internal Docker name such as `rustfs` is not a public endpoint. Restrict direct access to infrastructure ports according to your deployment network.
+For a source version that contains the Caddy overlay, create DNS A/AAAA records, open TCP 80/443, set your four real domains and strong secrets in `deploy/docker/.env`, then run:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.https.yml config --quiet
+docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+```
+
+The updated base Compose binds application and S3 host ports to `127.0.0.1`. Caddy issues/renews TLS certificates, redirects HTTP to HTTPS and reaches services on a private Docker network. The API already has trusted Forwarded Headers support; the overlay restricts it to the Caddy IP. Keep your real frontend origins in CORS and preserve the original Host header for S3 signed uploads. Read the [full production HTTPS guide](https://github.com/GhaylStack/ghaylstack/blob/feat/windows-one-command-https-caddy/docs/DEPLOY-HTTPS.md).
+
 
 ## Verify and update deliberately
 

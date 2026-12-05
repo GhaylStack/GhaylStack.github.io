@@ -2,6 +2,8 @@
 
 [الموقع العربي](https://ghaylstack.github.io/?lang=ar) · [English website](https://ghaylstack.github.io/?lang=en) · [التوثيق العربي](https://ghaylstack.github.io/docs/ar/) · [English documentation](https://ghaylstack.github.io/docs/en/) · [Platform source](https://github.com/GhaylStack/ghaylstack)
 
+[جرّب غيل](https://ghaylstack.github.io/demo/?lang=ar) · [Try the browser demo](https://ghaylstack.github.io/demo/?lang=en) · [شرح التشغيل في دقيقة](https://ghaylstack.github.io/start/?lang=ar) · [One-minute setup guide](https://ghaylstack.github.io/start/?lang=en)
+
 This repository contains the official bilingual website and developer handbook. GitHub Pages serves the static files at the repository root. The handbook has 51 topics in each language, with independently readable HTML pages under `/docs/ar/` and `/docs/en/`.
 
 يضم المستودع موقع غيل ودليل المطور بالعربية والإنجليزية. تُحرر المقالات في ملفات Markdown ثم تُولد صفحات HTML وفهارس البحث. عند تعديل موضوع، حدّث نسختيه وراجع الأوامر والروابط وصور الواجهات قبل النشر.
@@ -21,6 +23,11 @@ This repository contains the official bilingual website and developer handbook. 
 | `sitemap.xml` and `robots.txt` | Generated discovery files |
 | `404.html` | Bilingual recovery page for unknown addresses |
 | `legal/` | License and attribution notices |
+| `demo/` | Independent browser demo with synthetic records and local storage |
+| `start/` | Bilingual setup video, transcript and copyable commands |
+| `a/quickstart/` | Localized MP4, posters, captions and canonical storyboard |
+| `scripts/render-quickstart-video.py` | Reproducible illustrated video generator |
+| `try.js` and `try.css` | Homepage demo and setup-video entry points |
 
 Edit the Markdown or the generator, then rebuild. Direct changes to generated HTML or search JSON are overwritten on the next build. The marketing website and its media have their own files at the repository root.
 
@@ -93,8 +100,17 @@ Legacy entry points now lead to the handbook:
 | `/modules/` | `/docs/{language}/#section-modules` |
 | `/ar/guide.html`, `/en/guide.html` | Quick start in the path's language |
 | `/ar/reference.html`, `/en/reference.html` | Documentation index in the path's language |
+| `/ar/demo.html`, `/en/demo.html` | Interactive browser demo in the path's language |
 
 Generic redirects accept only `ar` or `en`, choosing a valid `?lang=` first, then `ghayl-docs-language` in local storage, then the browser language. They preserve a `q` search parameter and provide static links in both languages. Fixed-language paths retain their language. Unknown addresses remain on the useful bilingual 404 page instead of silently redirecting to the homepage.
+
+## Maintain the demo and setup video
+
+The `/demo/` experience is a separate, static simulation of selected product scenarios. It does not run the platform's React clients, .NET API, authorization, tenant isolation or database. Synthetic changes stay in the visitor's browser under a dedicated storage key, with a visible reset action. Keep this distinction visible in the experience and every entry point. See [demo/README.md](demo/README.md) for behavior and maintenance.
+
+The two setup videos are silent, illustrated 60-second explanations, with localized posters, captions and transcripts. They are not timed installation recordings. See [a/quickstart/README.md](a/quickstart/README.md) for regeneration and provenance. When commands change, update both video languages and `/start/start.js`, compare them against the quickstart articles, and rebuild the handbook. Do not add autoplay or remove the text alternative.
+
+Before publishing demo changes, check ticket create/edit/search/filter, approval decisions/history, catalog-to-ticket creation, branding, language/theme switching, refresh persistence, reset and narrow-screen dialogs. Check both video players, caption tracks, command copying and links back to the handbook. [DEMO-REVIEW.md](DEMO-REVIEW.md) records the initial review and its limits.
 
 ## Publish through the existing GitHub Pages setup
 

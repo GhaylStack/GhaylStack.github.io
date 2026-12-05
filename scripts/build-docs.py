@@ -151,6 +151,8 @@ def shell(pages, lang, page=None):
   for key, glyph in picks:
    if key in pages[lang]:
     p=pages[lang][key];content+=f'<a href="/docs/{lang}/{key}/">{icon(glyph)}<h2>{e(p["title"])}</h2><p>{e(p["description"])}</p></a>'
+  content+=f'<a href="/demo/?lang={lang}">{icon("layers")}<h2>{"جرّب غيل الآن" if rtl else "Try the browser demo"}</h2><p>{"تذاكر وموافقات وكتالوج ببيانات توضيحية، دون تثبيت أو خادم متصل." if rtl else "Tickets, approvals and a catalog with sample data. No installation or connected server."}</p></a>'
+  content+=f'<a href="/start/?lang={lang}">{icon("terminal")}<h2>{"شرح التشغيل في دقيقة" if rtl else "Setup explained in a minute"}</h2><p>{"فيديو قصير مع المتطلبات والأوامر القابلة للنسخ والنص الكامل." if rtl else "A short video with prerequisites, copyable commands and a complete transcript."}</p></a>'
   content+='</div><div class="directory-heading"><h2>'+labels['browse']+'</h2><span>'+str(len(pages[lang]))+' '+labels['topics']+'</span></div><div class="directory">'
   for key,_,_ in SECTIONS:
    items=[p for p in ordered(pages,lang) if p['section']==key]
@@ -188,7 +190,7 @@ def main():
  redirect="<script>try{const p=new URLSearchParams(location.search);let l=p.get('lang')||localStorage.getItem('ghayl-docs-language')||(navigator.language.startsWith('ar')?'ar':'en');l=l==='ar'?'ar':'en';location.replace('/docs/'+l+'/'+(p.has('q')?'?q='+encodeURIComponent(p.get('q')):''))}catch{}</script>"
  root=root.replace('</head>',redirect+'</head>')
  write(DOCS/'index.html',root)
- urls=[f'{ORIGIN}/',f'{ORIGIN}/docs/']+[f'{ORIGIN}/docs/{lang}/' for lang in pages]+[f'{ORIGIN}/docs/{lang}/{slug}/' for lang in pages for slug in pages[lang]]
+ urls=[f'{ORIGIN}/',f'{ORIGIN}/docs/',f'{ORIGIN}/start/',f'{ORIGIN}/demo/']+[f'{ORIGIN}/docs/{lang}/' for lang in pages]+[f'{ORIGIN}/docs/{lang}/{slug}/' for lang in pages for slug in pages[lang]]
  write(ROOT/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{e(u)}</loc></url>' for u in urls)+'</urlset>\n')
  write(ROOT/'robots.txt',f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n')
  print(f'Built {sum(map(len,pages.values()))} articles, 3 index pages and 2 search indexes.')

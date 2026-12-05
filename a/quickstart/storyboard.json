@@ -1,0 +1,167 @@
+{
+  "title": {
+    "ar": "شرح التشغيل في دقيقة",
+    "en": "Setup explained in a minute"
+  },
+  "duration_seconds": 60,
+  "format": "Illustrated silent guide, not a recording of an installation",
+  "platform_release": "1.0.1",
+  "cli_release": "1.0.0",
+  "source_revision": "0c3f240225453a945dd9dab3c43df26d3a7fab2f",
+  "commands": [
+    "dotnet tool install --global GhaylStack.CLI --version 1.0.0",
+    "g new MyCompany",
+    "cd MyCompany",
+    "dotnet build src/MyCompany.slnx -c Release",
+    "pwsh src/Host/MyCompany.Api/bin/Release/net11.0/playwright.ps1 install chromium",
+    "dotnet run --project src/Host/MyCompany.AppHost --launch-profile https"
+  ],
+  "fallback_npm_commands": [
+    "npm ci --prefix clients/admin",
+    "npm ci --prefix clients/dashboard"
+  ],
+  "scenes": [
+    {
+      "start": 0,
+      "end": 5,
+      "kind": "intro",
+      "commands": [],
+      "ar": {
+        "title": "شرح التشغيل في دقيقة",
+        "subtitle": "من إنشاء المشروع إلى فتح واجهته المحلية",
+        "caption": "غيل على جهازك\nشرح خطوات التشغيل في دقيقة"
+      },
+      "en": {
+        "title": "Setup explained in a minute",
+        "subtitle": "From a new project to your local workspace",
+        "caption": "GhaylStack on your computer\nLocal setup explained in one minute"
+      }
+    },
+    {
+      "start": 5,
+      "end": 12,
+      "kind": "prerequisites",
+      "commands": [],
+      "ar": {
+        "title": "جهّز بيئة التطوير",
+        "subtitle": "ثبّت الأدوات مرة واحدة، وشغّل محرك الحاويات قبل البدء",
+        "caption": "جهّز .NET 11 وNode.js وGit، وشغّل Docker.\nتثبيت متصفح PDF يحتاج PowerShell 7."
+      },
+      "en": {
+        "title": "Prepare your development tools",
+        "subtitle": "Install the tools once and start Docker before you begin",
+        "caption": "Prepare .NET 11, Node.js and Git. Start Docker.\nThe PDF browser installer uses PowerShell 7."
+      }
+    },
+    {
+      "start": 12,
+      "end": 19,
+      "kind": "terminal",
+      "step": 1,
+      "commands": [
+        "dotnet tool install --global GhaylStack.CLI --version 1.0.0"
+      ],
+      "ar": {
+        "title": "ثبّت أداة إنشاء المشاريع",
+        "subtitle": "تستخدم هذه الخطوات الإصدار الموثّق من أداة غيل",
+        "caption": "١. ثبّت أداة غيل لإنشاء المشاريع\nGhaylStack.CLI 1.0.0"
+      },
+      "en": {
+        "title": "Install the project generator",
+        "subtitle": "Use the documented GhaylStack CLI release",
+        "caption": "1. Install the GhaylStack CLI\nVersion 1.0.0"
+      }
+    },
+    {
+      "start": 19,
+      "end": 26,
+      "kind": "terminal",
+      "step": 2,
+      "commands": [
+        "g new MyCompany",
+        "cd MyCompany"
+      ],
+      "ar": {
+        "title": "أنشئ مشروعك",
+        "subtitle": "اختر اسمًا لتطبيقك، ثم ادخل مجلد المشروع",
+        "caption": "٢. أنشئ مشروعك باسم MyCompany\nثم ادخل مجلده."
+      },
+      "en": {
+        "title": "Create your own project",
+        "subtitle": "Choose an application name, then open its project folder",
+        "caption": "2. Create your project as MyCompany\nThen open its folder."
+      }
+    },
+    {
+      "start": 26,
+      "end": 38,
+      "kind": "terminal",
+      "step": 3,
+      "commands": [
+        "dotnet build src/MyCompany.slnx -c Release",
+        "pwsh src/Host/MyCompany.Api/bin/Release/net11.0/playwright.ps1 install chromium"
+      ],
+      "ar": {
+        "title": "ابنِ المشروع وجهّز الطباعة",
+        "subtitle": "ثبّت متصفح طباعة المستندات بعد اكتمال البناء",
+        "caption": "٣. ابنِ المشروع\nوثبّت متصفح طباعة PDF."
+      },
+      "en": {
+        "title": "Build the project and prepare PDF",
+        "subtitle": "Install the document-printing browser after the build completes",
+        "caption": "3. Build the project\nThen install the PDF browser."
+      }
+    },
+    {
+      "start": 38,
+      "end": 47,
+      "kind": "terminal",
+      "step": 4,
+      "commands": [
+        "dotnet run --project src/Host/MyCompany.AppHost --launch-profile https"
+      ],
+      "ar": {
+        "title": "شغّل البيئة المحلية",
+        "subtitle": "المضيف يبدأ الخدمات والترحيل ثم الخادم وواجهتي الويب",
+        "caption": "٤. شغّل AppHost\nلبدء البيئة المحلية."
+      },
+      "en": {
+        "title": "Start your local environment",
+        "subtitle": "AppHost coordinates services, migration, the API and both web apps",
+        "caption": "4. Start AppHost\nTo launch the local environment."
+      }
+    },
+    {
+      "start": 47,
+      "end": 54,
+      "kind": "open",
+      "commands": [],
+      "ar": {
+        "title": "افتح الواجهات المحلية",
+        "subtitle": "افتح رابط لوحة الخدمات الظاهر في الطرفية، وانتظر اكتمال التهيئة",
+        "caption": "افتح رابط Aspire الظاهر في الطرفية.\nانتظر التهيئة، ثم افتح Admin أو Dashboard."
+      },
+      "en": {
+        "title": "Open your local workspaces",
+        "subtitle": "Open the Aspire URL in your terminal and wait for initialization",
+        "caption": "Open the Aspire URL shown in your terminal.\nWait for initialization, then open Admin or Dashboard."
+      }
+    },
+    {
+      "start": 54,
+      "end": 60,
+      "kind": "explore",
+      "commands": [],
+      "ar": {
+        "title": "ابدأ بتجربة عملية",
+        "subtitle": "ادخل بحساب تطوير، واستكشف التذاكر والكتالوج وتبديل اللغة",
+        "caption": "جرّب حسابات التطوير واستكشف التذاكر والكتالوج.\nالأوامر الكاملة في دليل التشغيل."
+      },
+      "en": {
+        "title": "Try a practical first session",
+        "subtitle": "Use a development account to explore tickets, catalog and language settings",
+        "caption": "Use a development account to explore tickets and the catalog.\nFind every command in the quickstart."
+      }
+    }
+  ]
+}

@@ -5,6 +5,10 @@ section: "getting-started"
 order: 5
 ---
 
+## Try the browser demo without an account
+
+For a quick exploration, open the [interactive website demo](/demo/?lang=en). It is a separate simulation with sample data and does not use the passwords below. Create a ticket, change its status, make an approval decision, browse the catalog and change workspace branding. Changes stay in this browser; reset the demo to restore its initial records. This simulation does not test server authentication, authorization or tenant isolation; those require the real application described below. Also see the [local setup explanation](/start/?lang=en).
+
 ## Wait for development seeding
 
 The default Aspire run executes `apply --seed`, then `seed-demo`, before starting the API. The second step creates Acme and Globex, populates sample data and aligns demo users with `Seed:DemoPassword`. Its default in the development setup is `Password123!`.

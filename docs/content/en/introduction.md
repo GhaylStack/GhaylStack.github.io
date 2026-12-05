@@ -5,6 +5,10 @@ section: "getting-started"
 order: 1
 ---
 
+## Watch the steps or try it now
+
+Watch the [one-minute setup explanation](/start/?lang=en), with copyable commands and a complete transcript. Or open the [interactive demo](/demo/?lang=en) without installing or signing in: tickets, approvals, a catalog and workspace branding with sample data. The demo runs in your browser and saves changes locally; it has no live API or database. The video duration describes the explanation, while first installation time depends on your computer and connection.
+
 ## What you build with GhaylStack
 
 GhaylStack supplies the foundation for an application that serves multiple organizations. It combines a .NET API, an operator console and a tenant workspace, with shared services for identity, files, notifications and background processing. You add the rules that make the application useful to your organization: a transport request, an equipment record or another business process.

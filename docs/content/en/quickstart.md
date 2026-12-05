@@ -20,6 +20,8 @@ In **v1.0.2**, Windows users can run `run-local.cmd` from CMD or `.\run-local.ps
 
 The default web URLs are **http://localhost:5173** (Admin) and **http://localhost:5174** (Dashboard). Aspire runs at **https://localhost:15888**; obtain the API's actual HTTPS URL from Aspire. `-WebHttps` optionally uses HTTPS for Vite. Development uploads to RustFS over signed HTTP can be blocked as mixed content; use the [production Caddy HTTPS proxy](deployment.md) for complete TLS. See [Windows troubleshooting](https://github.com/GhaylStack/ghaylstack/blob/v1.0.2/docs/WINDOWS-LOCAL.md).
 
+For a **verified GitHub release asset** before NuGet.org indexing is complete, download the signed-off `.nupkg` packages from the release page and install them from a trusted local directory. This avoids assuming the NuGet gallery has already listed the same version.
+
 ## Choose the correct project paths
 
 Complete [prerequisites](prerequisites.md) and start Docker. The two paths below lead to the same local application shape, but their solution and host names differ.

@@ -32,13 +32,15 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           root = Path(".")
-          old = "0c3f240225453a945dd9dab3c43df26d3a7fab2f"
-          new = "de615e257ca08e50c13a51767d1ab6828328ec27"
+          older_revisions = ("0c3f240225453a945dd9dab3c43df26d3a7fab2f", "de615e257ca08e50c13a51767d1ab6828328ec27")
+          new = "c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918"
           files = [root / "README.md", *root.glob("docs/content/**/*.md")]
           changed = []
           for path in files:
               data = path.read_text(encoding="utf-8")
-              revised = data.replace(old, new)
+              revised = data
+              for old in older_revisions:
+                  revised = revised.replace(old, new)
               if revised != data:
                   path.write_text(revised, encoding="utf-8", newline="\n")
                   changed.append(str(path))
@@ -50,7 +52,7 @@ jobs:
         run: python scripts/validate-docs.py --skip-source-check
       - name: Commit generated documentation to review branch only
         run: |
-          git add -A docs sitemap.xml
+          git add -A docs sitemap.xml README.md
           if git diff --cached --quiet; then
             echo "Generated documentation matches the source."
             exit 0

@@ -11,10 +11,10 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
-SOURCE = 'https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/'
+SOURCE = 'https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/'
 REVIEW = SOURCE.replace('/blob/', '/commit/').rstrip('/')
 ORIGIN = 'https://ghaylstack.github.io'
-VERSION = '1.0.1'
+VERSION = '1.0.2'
 SECTIONS = [
  ('getting-started', 'Getting started', 'ابدأ مع غيل'),
  ('architecture', 'Architecture', 'المعمارية'),

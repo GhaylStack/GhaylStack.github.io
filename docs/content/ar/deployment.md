@@ -43,19 +43,20 @@ docker compose logs api
 
 تثبت صورة API إصدار Chromium المطابق وتعمل بحساب غير جذري. يضيف Compose ملف seccomp الخاص بالطباعة. تحقق من دعم العزل في المضيف قبل اعتماد مخرجات PDF.
 
-## أضف واجهة TLS
+## النشر باستخدام Caddy وHTTPS تلقائيًا
 
-**الإصدار المنشور 1.0.1:** لا يشمل Compose وكيلًا عكسيًا لشهادات HTTPS؛ اضبطه خارجيًا لهذا الإصدار. **تحديث 1.0.2 قيد التحضير:** يضيف [ملفات Caddy وCompose](https://github.com/GhaylStack/ghaylstack/pull/7). لا تعمل أوامره مع أرشيف 1.0.1 القديم.
-
-في نسخة المصدر التي تتضمن ملفات Caddy، أضف سجلات DNS وافتح المنفذين TCP 80 و443، واضبط النطاقات الأربعة والأسرار الآمنة في `deploy/docker/.env` ثم نفذ:
+**بدءًا من الإصدار 1.0.2** يتضمن غَيْل ملفي `deploy/docker/Caddyfile` و`docker-compose.https.yml` لتشغيل API وAdmin وDashboard وRustFS S3 على أربعة نطاقات بشهادات HTTPS تُجدَّد تلقائيًا. اضبط سجلات DNS ‏A/AAAA (عند توفر IPv6) وافتح المنفذين TCP 80/443، وأدخل النطاقات الحقيقية في `GHAYL_*_DOMAIN` وروابط HTTPS المطابقة في `FSH_*_URL` وبريد `GHAYL_ACME_EMAIL` والأسرار الآمنة في `deploy/docker/.env`.
 
 ```sh
+cd deploy/docker
 docker compose -f docker-compose.yml -f docker-compose.https.yml config --quiet
 docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+docker compose -f docker-compose.yml -f docker-compose.https.yml logs -f caddy
 ```
 
-ترتبط منافذ الخدمات وS3 محليًا على `127.0.0.1`، ويدير Caddy إصدار الشهادات وتجديدها وتحويل HTTP إلى HTTPS عبر شبكة Docker خاصة. يستخدم الخادم الترويسات المُوجّهة من عنوان بروكسي موثوق فقط. اضبط CORS على دومينات الواجهتين، واحفظ ترويسة Host في طلبات S3 الموقعة. [دليل HTTPS الكامل](https://github.com/GhaylStack/ghaylstack/blob/feat/windows-one-command-https-caddy/docs/DEPLOY-HTTPS.md).
+يصدر Caddy الشهادات ويجددها ويوجه HTTP إلى HTTPS، وتبقى منافذ الخدمات الخلفية على `127.0.0.1`، ويثق الخادم بعنوان البروكسي المحدد فقط. اضبط CORS للدومينات الصحيحة وحافظ على ترويسة `Host` لطلبات S3 الموقعة. لا تستخدم شهادات التطوير أو بيانات التجربة في الإنتاج، واختبر رفع الملفات وWebSocket والنسخ الاحتياطي.
 
+[دليل Caddy وHTTPS الكامل](https://github.com/GhaylStack/ghaylstack/blob/v1.0.2/docs/DEPLOY-HTTPS.md). لا يشمل أرشيف 1.0.1 القديم هذه الملفات؛ يحتاج بروكسي خارجيًا.
 
 ## تحقق وحدّث بصورة مقصودة
 

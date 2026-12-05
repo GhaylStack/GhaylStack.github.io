@@ -10,7 +10,7 @@ This repository contains the official bilingual website and developer handbook. 
 
 ## GhaylStack v1.0.2 — current GitHub release
 
-**Current GitHub release:** [v1.0.2](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2), including the [StarterKit and CLI packages](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2) and SHA-256 checksums. NuGet availability is verified separately; the downloadable release assets work without the NuGet gallery. See [Windows and Caddy changes](https://github.com/GhaylStack/ghaylstack/pull/7).
+**Current stable release:** [v1.0.2](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2). Both [GhaylStack.CLI](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) and [GhaylStack.NET.StarterKit](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) are available on NuGet.org, verified by the [successful publishing workflow](https://github.com/GhaylStack/ghaylstack/actions/runs/47535901964). GitHub Release assets and SHA-256 checksums remain available for offline installation. See [Windows and Caddy changes](https://github.com/GhaylStack/ghaylstack/pull/7).
 
 Updated guides: [Windows local setup](https://ghaylstack.github.io/docs/en/quickstart/), [production HTTPS](https://ghaylstack.github.io/docs/en/deployment/), [التشغيل المحلي](https://ghaylstack.github.io/docs/ar/quickstart/) and [النشر الآمن](https://ghaylstack.github.io/docs/ar/deployment/). These guides describe the v1.0.2 Windows launcher and the optional Caddy HTTPS production overlay.
 

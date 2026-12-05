@@ -9,18 +9,16 @@ order: 3
 
 Watch the [one-minute setup explanation](/start/?lang=en), with copyable commands and a complete transcript. Or open the [interactive demo](/demo/?lang=en) without installing or signing in: tickets, approvals, a catalog and workspace branding with sample data. The demo runs in your browser and saves changes locally; it has no live API or database. The video duration describes the explanation, while first installation time depends on your computer and connection.
 
-## Windows: one-command launcher — upcoming 1.0.2
+## Windows: run in one command
 
-The [Windows and HTTPS changes under review](https://github.com/GhaylStack/ghaylstack/pull/7) add a launcher that checks .NET 11, Node/npm and the Docker daemon, repairs common Docker Desktop PATH issues for its session, installs locked frontend packages as needed, and starts Aspire. **The published v1.0.1 source ZIP does not yet include this script**; use the manual steps below for that release.
-
-From a checkout that includes the updated launcher:
+In **v1.0.2**, Windows users can run `run-local.cmd` from CMD or `.\run-local.ps1` in PowerShell. The launcher checks .NET 11, npm and Docker Desktop, repairs common Docker PATH problems only for the current session, installs locked web dependencies when necessary and starts Aspire.
 
 ```powershell
 .\run-local.ps1 -CheckOnly
 .\run-local.ps1 -TrustDevCertificate
 ```
 
-Use `run-local.cmd` from CMD. Optional `-WebHttps` runs Vite over HTTPS; development RustFS signed HTTP links may be blocked as mixed content. Read the [Windows troubleshooting guide](https://github.com/GhaylStack/ghaylstack/blob/feat/windows-one-command-https-caddy/docs/WINDOWS-LOCAL.md).
+The default web URLs are **http://localhost:5173** (Admin) and **http://localhost:5174** (Dashboard). Aspire runs at **https://localhost:15888**; obtain the API's actual HTTPS URL from Aspire. `-WebHttps` optionally uses HTTPS for Vite. Development uploads to RustFS over signed HTTP can be blocked as mixed content; use the [production Caddy HTTPS proxy](deployment.md) for complete TLS. See [Windows troubleshooting](https://github.com/GhaylStack/ghaylstack/blob/v1.0.2/docs/WINDOWS-LOCAL.md).
 
 ## Choose the correct project paths
 
@@ -38,7 +36,7 @@ A source clone retains GhaylStack names. Use [project generation](project-genera
 ```sh
 git clone https://github.com/GhaylStack/ghaylstack.git
 cd ghaylstack
-git checkout v1.0.1
+git checkout v1.0.2
 npm ci --prefix clients/admin
 npm ci --prefix clients/dashboard
 dotnet build src/GhaylStack.slnx -c Release
@@ -53,7 +51,7 @@ The tag selects the documented release rather than whatever the default branch l
 For a new default application:
 
 ```sh
-dotnet tool install --global GhaylStack.CLI --version 1.0.0
+dotnet tool install --global GhaylStack.CLI --version 1.0.2
 g new MyCompany
 cd MyCompany
 dotnet build src/MyCompany.slnx -c Release

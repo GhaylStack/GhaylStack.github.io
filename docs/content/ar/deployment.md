@@ -45,9 +45,17 @@ docker compose logs api
 
 ## أضف واجهة TLS
 
-لا ينشئ Compose وكيلًا عكسيًا أو شهادات. وجّه أصول API وAdmin وDashboard وS3 العامة إلى منافذها، وهي عادة 8080 و8081 و8082 و9000. اضبط الوكلاء الموثوقين في API، واحتفظ بترويسة Host الأصلية في طلبات S3 الموقعة.
+**الإصدار المنشور 1.0.1:** لا يشمل Compose وكيلًا عكسيًا لشهادات HTTPS؛ اضبطه خارجيًا لهذا الإصدار. **تحديث 1.0.2 قيد التحضير:** يضيف [ملفات Caddy وCompose](https://github.com/GhaylStack/ghaylstack/pull/7). لا تعمل أوامره مع أرشيف 1.0.1 القديم.
 
-يجب أن يصل المتصفح إلى أصل التخزين العام؛ الاسم الداخلي `rustfs` ليس عنوانًا صالحًا لمستخدم خارجي. اضبط الوصول المباشر لمنافذ البنية وفق شبكة النشر.
+في نسخة المصدر التي تتضمن ملفات Caddy، أضف سجلات DNS وافتح المنفذين TCP 80 و443، واضبط النطاقات الأربعة والأسرار الآمنة في `deploy/docker/.env` ثم نفذ:
+
+```sh
+docker compose -f docker-compose.yml -f docker-compose.https.yml config --quiet
+docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+```
+
+ترتبط منافذ الخدمات وS3 محليًا على `127.0.0.1`، ويدير Caddy إصدار الشهادات وتجديدها وتحويل HTTP إلى HTTPS عبر شبكة Docker خاصة. يستخدم الخادم الترويسات المُوجّهة من عنوان بروكسي موثوق فقط. اضبط CORS على دومينات الواجهتين، واحفظ ترويسة Host في طلبات S3 الموقعة. [دليل HTTPS الكامل](https://github.com/GhaylStack/ghaylstack/blob/feat/windows-one-command-https-caddy/docs/DEPLOY-HTTPS.md).
+
 
 ## تحقق وحدّث بصورة مقصودة
 

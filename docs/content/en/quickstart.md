@@ -9,6 +9,19 @@ order: 3
 
 Watch the [one-minute setup explanation](/start/?lang=en), with copyable commands and a complete transcript. Or open the [interactive demo](/demo/?lang=en) without installing or signing in: tickets, approvals, a catalog and workspace branding with sample data. The demo runs in your browser and saves changes locally; it has no live API or database. The video duration describes the explanation, while first installation time depends on your computer and connection.
 
+## Windows: one-command launcher — upcoming 1.0.2
+
+The [Windows and HTTPS changes under review](https://github.com/GhaylStack/ghaylstack/pull/7) add a launcher that checks .NET 11, Node/npm and the Docker daemon, repairs common Docker Desktop PATH issues for its session, installs locked frontend packages as needed, and starts Aspire. **The published v1.0.1 source ZIP does not yet include this script**; use the manual steps below for that release.
+
+From a checkout that includes the updated launcher:
+
+```powershell
+.\run-local.ps1 -CheckOnly
+.\run-local.ps1 -TrustDevCertificate
+```
+
+Use `run-local.cmd` from CMD. Optional `-WebHttps` runs Vite over HTTPS; development RustFS signed HTTP links may be blocked as mixed content. Read the [Windows troubleshooting guide](https://github.com/GhaylStack/ghaylstack/blob/feat/windows-one-command-https-caddy/docs/WINDOWS-LOCAL.md).
+
 ## Choose the correct project paths
 
 Complete [prerequisites](prerequisites.md) and start Docker. The two paths below lead to the same local application shape, but their solution and host names differ.

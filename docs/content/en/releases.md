@@ -5,6 +5,10 @@ section: "reference"
 order: 2
 ---
 
+## Publication status — December 5, 2026
+
+The latest **published** GhaylStack and StarterKit remain **v1.0.1**, with the separate **CLI v1.0.0**. The **v1.0.2 candidate is being prepared** with Windows one-command startup, Docker Desktop PATH detection, optional local Vite HTTPS and Caddy deployment for real domains. **There is no published v1.0.2 GitHub release or NuGet package yet**. Check [PR #7](https://github.com/GhaylStack/ghaylstack/pull/7) and its CI jobs. Do not treat a version value in development source as proof of publication.
+
 ## Identify the version you are using
 
 These guides were checked against source revision `0c3f240225453a945dd9dab3c43df26d3a7fab2f`. The version of the CLI is independent of the application and template version.

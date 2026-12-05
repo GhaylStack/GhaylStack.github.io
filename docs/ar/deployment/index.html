@@ -56,8 +56,12 @@ docker compose logs api
 <p>ينفذ المهاجر <code dir="ltr">apply --seed</code>، وتنتظر API نجاحه ونجاح تهيئة التخزين. من المتوقع خروج المهاجر بالرمز 0. لا تتضمن هذه المجموعة الإنتاجية بيانات Acme وGlobex التجريبية. يكون الدخول الأول بمستأجر <code dir="ltr">root</code> وبريد <code dir="ltr">admin@root.com</code> وكلمة المرور التي وضعتها في <code dir="ltr">SEED_ADMIN_PASSWORD</code>.</p>
 <p>تثبت صورة API إصدار Chromium المطابق وتعمل بحساب غير جذري. يضيف Compose ملف seccomp الخاص بالطباعة. تحقق من دعم العزل في المضيف قبل اعتماد مخرجات PDF.</p>
 <h2 id="أضف-واجهة-tls">أضف واجهة TLS</h2>
-<p>لا ينشئ Compose وكيلًا عكسيًا أو شهادات. وجّه أصول API وAdmin وDashboard وS3 العامة إلى منافذها، وهي عادة 8080 و8081 و8082 و9000. اضبط الوكلاء الموثوقين في API، واحتفظ بترويسة Host الأصلية في طلبات S3 الموقعة.</p>
-<p>يجب أن يصل المتصفح إلى أصل التخزين العام؛ الاسم الداخلي <code dir="ltr">rustfs</code> ليس عنوانًا صالحًا لمستخدم خارجي. اضبط الوصول المباشر لمنافذ البنية وفق شبكة النشر.</p>
+<p><strong>الإصدار المنشور 1.0.1:</strong> لا يشمل Compose بروكسي HTTPS. <strong>الإصدار 1.0.2 قيد التحضير:</strong> يضيف <a href="https://github.com/GhaylStack/ghaylstack/pull/7">Caddy وCompose</a>، ولا تعمل أوامره مع أرشيف 1.0.1.</p>
+<p>في النسخة القادمة، اضبط DNS وTCP 80/443 والدومينات الأربعة (API وAdmin وDashboard وS3) والأسرار الآمنة في <code dir="ltr">deploy/docker/.env</code>:</p>
+<div class="code-block"><div class="code-toolbar"><span dir="ltr">sh</span></div><pre tabindex="0" dir="ltr"><code class="language-sh">docker compose -f docker-compose.yml -f docker-compose.https.yml config --quiet
+docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build</code></pre></div>
+<p>تكون منافذ الخدمات محلية فقط، ويصدر Caddy الشهادات ويجددها ويحوّل HTTP إلى HTTPS عبر شبكة Docker خاصة. يستخدم الخادم Forwarded Headers مع عنوان بروكسي موثوق. حدّد CORS للدومينات الصحيحة واحتفظ بترويسة Host في طلبات S3 الموقعة. <a href="https://github.com/GhaylStack/ghaylstack/blob/feat/windows-one-command-https-caddy/docs/DEPLOY-HTTPS.md">دليل HTTPS الكامل</a>.</p>
+
 <h2 id="تحقق-وحدث-بصورة-مقصودة">تحقق وحدّث بصورة مقصودة</h2>
 <p>افحص من المضيف <code dir="ltr">/health/live</code> و<code dir="ltr">/health/ready</code> في API و<code dir="ltr">/config.json</code> في الواجهتين. ثم استخدم الروابط الفعلية عبر HTTPS للدخول وإرسال البريد ورفع ملف وتنزيله وتوليد تقرير. تحقق من المؤسسة والصلاحيات، لا من رمز HTTP فقط.</p>
 <p>قبل الترقية، احتفظ بنسخة احتياطية واختبر استعادتها. ابنِ الصور المراجعة وشغّل المهاجر صراحة قبل استبدال نسخ API، وسجل رمز خروجه. لا تفترض أن مهمة Compose المكتملة ستعمل مجددًا لمجرد إعادة تشغيل واجهة. خطط للرجوع في قاعدة البيانات بصورة منفصلة عن الرجوع لصورة التطبيق.</p>

@@ -8,6 +8,12 @@ This repository contains the official bilingual website and developer handbook. 
 
 يضم المستودع موقع غيل ودليل المطور بالعربية والإنجليزية. تُحرر المقالات في ملفات Markdown ثم تُولد صفحات HTML وفهارس البحث. عند تعديل موضوع، حدّث نسختيه وراجع الأوامر والروابط وصور الواجهات قبل النشر.
 
+## Release information and upcoming onboarding
+
+**Latest published:** [v1.0.1](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.1), [StarterKit 1.0.1](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.1) and CLI 1.0.0. **The v1.0.2 package is being prepared, not yet published.** Review [Windows + Caddy changes](https://github.com/GhaylStack/ghaylstack/pull/7).
+
+Updated guides: [Windows local setup](https://ghaylstack.github.io/docs/en/quickstart/), [production HTTPS](https://ghaylstack.github.io/docs/en/deployment/), [التشغيل المحلي](https://ghaylstack.github.io/docs/ar/quickstart/) and [النشر الآمن](https://ghaylstack.github.io/docs/ar/deployment/). These guides distinguish the current stable release from the upcoming source changes.
+
 ## Content and generated files
 
 | Path | Purpose |

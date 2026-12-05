@@ -40,7 +40,7 @@ An English fallback can indicate a missing Arabic key, a namespace omitted from 
 
 ## Implementation references
 
-- [Language detection and loading](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/clients/dashboard/src/i18n.ts)
-- [Arabic bundle](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/clients/dashboard/src/locales/ar-OM.ts)
-- [Arabic completeness test](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/clients/dashboard/tests/i18n/ar-completeness.spec.ts)
-- [RTL layout test](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/clients/dashboard/tests/i18n/rtl-layout.spec.ts)
+- [Language detection and loading](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/src/i18n.ts)
+- [Arabic bundle](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/src/locales/ar-OM.ts)
+- [Arabic completeness test](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/tests/i18n/ar-completeness.spec.ts)
+- [RTL layout test](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/tests/i18n/rtl-layout.spec.ts)

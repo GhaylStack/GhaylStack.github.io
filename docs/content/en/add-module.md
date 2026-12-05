@@ -55,9 +55,9 @@ Add an integration test to the existing fixture and verify the new module's data
 
 ## Implementation references
 
-- [Module entry example](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Catalog/Modules.Catalog/CatalogModule.cs)
-- [API composition](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Host/GhaylStack.Api/Program.cs)
-- [Migrator composition](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Host/GhaylStack.DbMigrator/Program.cs)
-- [Migrations project references](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Host/GhaylStack.Migrations.PostgreSQL/GhaylStack.Migrations.PostgreSQL.csproj)
-- [Architecture module discovery](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Tests/Architecture.Tests/ModuleAssemblyDiscovery.cs)
-- [Template verification workflow](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/.github/workflows/template-smoke.yml)
+- [Module entry example](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Catalog/Modules.Catalog/CatalogModule.cs)
+- [API composition](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/Program.cs)
+- [Migrator composition](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.DbMigrator/Program.cs)
+- [Migrations project references](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Migrations.PostgreSQL/GhaylStack.Migrations.PostgreSQL.csproj)
+- [Architecture module discovery](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tests/Architecture.Tests/ModuleAssemblyDiscovery.cs)
+- [Template verification workflow](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/.github/workflows/template-smoke.yml)

@@ -47,7 +47,7 @@ order: 40
 
 ## مراجع التنفيذ
 
-- [عقود الطلبات والاستجابات](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Workflows/Modules.Workflows.Contracts/v1/WorkflowContracts.cs)
-- [فحص تكليف الخطوة والتفويض](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Workflows/Modules.Workflows/Features/WorkflowAccess.cs)
-- [قواعد انتقال حالة الطلب](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Workflows/Modules.Workflows/Features/v1/ActOnWorkflow/ActOnWorkflowCommandHandler.cs)
-- [تسجيل مسارات الموافقات](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Workflows/Modules.Workflows/WorkflowsModule.cs)
+- [عقود الطلبات والاستجابات](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Workflows/Modules.Workflows.Contracts/v1/WorkflowContracts.cs)
+- [فحص تكليف الخطوة والتفويض](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Workflows/Modules.Workflows/Features/WorkflowAccess.cs)
+- [قواعد انتقال حالة الطلب](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Workflows/Modules.Workflows/Features/v1/ActOnWorkflow/ActOnWorkflowCommandHandler.cs)
+- [تسجيل مسارات الموافقات](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Workflows/Modules.Workflows/WorkflowsModule.cs)

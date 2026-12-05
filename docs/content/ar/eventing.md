@@ -43,8 +43,8 @@ order: 40
 
 ## مراجع التنفيذ
 
-- [Eventing registration](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Eventing/ServiceCollectionExtensions.cs)
-- [Eventing defaults](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Eventing/EventingOptions.cs)
-- [Publish-side contract](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Eventing.Abstractions/IOutboxWriter.cs)
-- [Transactional outbox store](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Eventing/Outbox/EfCoreOutboxStore.cs)
-- [Tenant-aware dispatch registration](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)
+- [Eventing registration](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Eventing/ServiceCollectionExtensions.cs)
+- [Eventing defaults](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Eventing/EventingOptions.cs)
+- [Publish-side contract](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Eventing.Abstractions/IOutboxWriter.cs)
+- [Transactional outbox store](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Eventing/Outbox/EfCoreOutboxStore.cs)
+- [Tenant-aware dispatch registration](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)

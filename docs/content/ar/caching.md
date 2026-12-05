@@ -47,8 +47,8 @@ order: 30
 
 ## مراجع التنفيذ
 
-- [Cache options](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Caching/CachingOptions.cs)
-- [Registration and Data Protection](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Caching/Extensions.cs)
-- [Keys and tags](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Caching/CacheKeys.cs)
-- [Observable cache](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Caching/ObservableHybridCache.cs)
-- [Permission invalidation](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)
+- [Cache options](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Caching/CachingOptions.cs)
+- [Registration and Data Protection](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Caching/Extensions.cs)
+- [Keys and tags](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Caching/CacheKeys.cs)
+- [Observable cache](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Caching/ObservableHybridCache.cs)
+- [Permission invalidation](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)

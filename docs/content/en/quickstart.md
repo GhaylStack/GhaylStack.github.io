@@ -79,4 +79,4 @@ Stop AppHost with `Ctrl+C`. Data volumes persist, and the default container life
 
 ## Sources and next steps
 
-[Startup graph](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Host/GhaylStack.AppHost/AppHost.cs), [generated README](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/README-template.md) and [health endpoints](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). Continue to [configuration](configuration.md) or [add a feature](add-feature.md).
+[Startup graph](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.AppHost/AppHost.cs), [generated README](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README-template.md) and [health endpoints](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). Continue to [configuration](configuration.md) or [add a feature](add-feature.md).

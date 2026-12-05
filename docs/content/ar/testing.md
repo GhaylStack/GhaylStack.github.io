@@ -69,9 +69,9 @@ npm --prefix clients/dashboard run test:e2e
 
 ## مراجع التنفيذ
 
-- [Architecture guidance](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Tests/README.md)
-- [Integration factory](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Tests/Integration.Tests/Infrastructure/FshWebApplicationFactory.cs)
-- [Catalog integration example](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Tests/Integration.Tests/Tests/Catalog/BrandsEndpointTests.cs)
-- [Outbox atomicity checks](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Tests/Integration.Tests/Tests/Eventing/OutboxAtomicityTests.cs)
-- [Backend test workflow](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/.github/workflows/backend.yml)
-- [Frontend test workflow](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/.github/workflows/frontend.yml)
+- [Architecture guidance](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Tests/README.md)
+- [Integration factory](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Tests/Integration.Tests/Infrastructure/FshWebApplicationFactory.cs)
+- [Catalog integration example](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Tests/Integration.Tests/Tests/Catalog/BrandsEndpointTests.cs)
+- [Outbox atomicity checks](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Tests/Integration.Tests/Tests/Eventing/OutboxAtomicityTests.cs)
+- [Backend test workflow](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/.github/workflows/backend.yml)
+- [Frontend test workflow](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/.github/workflows/frontend.yml)

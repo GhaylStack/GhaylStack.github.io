@@ -55,7 +55,7 @@ order: 60
 
 ## مراجع التنفيذ
 
-- [عقود التقارير ومعلماتها](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Modules/Reporting/Modules.Reporting.Contracts/ReportContracts.cs)
-- [تعريف التقارير والمرشحات](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Modules/Reporting/Modules.Reporting/ReportCatalog.cs)
-- [التخويل والتصدير والأخطاء](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Modules/Reporting/Modules.Reporting/ReportService.cs)
-- [خيارات السعة](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Modules/Reporting/Modules.Reporting/ReportingOptions.cs)
+- [عقود التقارير ومعلماتها](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Reporting/Modules.Reporting.Contracts/ReportContracts.cs)
+- [تعريف التقارير والمرشحات](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Reporting/Modules.Reporting/ReportCatalog.cs)
+- [التخويل والتصدير والأخطاء](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Reporting/Modules.Reporting/ReportService.cs)
+- [خيارات السعة](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Reporting/Modules.Reporting/ReportingOptions.cs)

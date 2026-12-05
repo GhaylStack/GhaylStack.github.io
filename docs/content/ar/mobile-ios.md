@@ -71,12 +71,12 @@ npx expo export --platform ios --output-dir dist-ios
 
 ## مراجع التنفيذ
 
-- [إعداد الهاتف ونتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/README.md)
-- [أوامر البناء الأصلي](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/package.json)
-- [إعدادات iOS والإضافات المشروطة](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/app.config.ts)
-- [الجلسة والتحقق من عنوان API](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/src/session.ts)
-- [SecureStore ونقل الملفات الأصلي](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/src/native.ts)
-- [مرحلة تصدير الحزم في CI](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/.github/workflows/frontend.yml)
+- [إعداد الهاتف ونتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/clients/mobile/README.md)
+- [أوامر البناء الأصلي](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/clients/mobile/package.json)
+- [إعدادات iOS والإضافات المشروطة](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/clients/mobile/app.config.ts)
+- [الجلسة والتحقق من عنوان API](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/clients/mobile/src/session.ts)
+- [SecureStore ونقل الملفات الأصلي](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/clients/mobile/src/native.ts)
+- [مرحلة تصدير الحزم في CI](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/.github/workflows/frontend.yml)
 - [Expo: البناء الأصلي محليًا](https://docs.expo.dev/guides/local-app-development/)
 - [Apple: التشغيل على المحاكي أو الجهاز](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices)
 - [Apple: التوقيع والإمكانات](https://help.apple.com/xcode/mac/current/en.lproj/dev60b6fbbc7.html)

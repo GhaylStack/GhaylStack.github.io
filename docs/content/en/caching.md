@@ -47,8 +47,8 @@ If stale data persists, inspect the exact key, prefix, tag and configured lifeti
 
 ## Implementation references
 
-- [Cache options](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/BuildingBlocks/Caching/CachingOptions.cs)
-- [Registration and Data Protection](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/BuildingBlocks/Caching/Extensions.cs)
-- [Keys and tags](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/BuildingBlocks/Caching/CacheKeys.cs)
-- [Observable cache](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/BuildingBlocks/Caching/ObservableHybridCache.cs)
-- [Permission invalidation](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)
+- [Cache options](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Caching/CachingOptions.cs)
+- [Registration and Data Protection](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Caching/Extensions.cs)
+- [Keys and tags](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Caching/CacheKeys.cs)
+- [Observable cache](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Caching/ObservableHybridCache.cs)
+- [Permission invalidation](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)

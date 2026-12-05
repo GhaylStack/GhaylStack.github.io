@@ -77,4 +77,4 @@ dotnet run --project src/Host/MyCompany.AppHost --launch-profile https
 
 ## المصادر والخطوة التالية
 
-[تسلسل بدء الخدمات](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Host/GhaylStack.AppHost/AppHost.cs)، و[تعليمات المشروع الناتج](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/README-template.md)، و[نقاط فحص الصحة](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). تابع إلى [الإعدادات](configuration.md) أو [إضافة ميزة](add-feature.md).
+[تسلسل بدء الخدمات](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Host/GhaylStack.AppHost/AppHost.cs)، و[تعليمات المشروع الناتج](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/README-template.md)، و[نقاط فحص الصحة](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). تابع إلى [الإعدادات](configuration.md) أو [إضافة ميزة](add-feature.md).

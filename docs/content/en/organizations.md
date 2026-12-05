@@ -48,7 +48,7 @@ For an empty tree, check the action permission and live grant dates before assum
 
 ## Implementation references
 
-- [Organization routes](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Modules/Organizations/Modules.Organizations/OrganizationsModule.cs)
-- [Scope and duty evaluation](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Modules/Organizations/Modules.Organizations/Authorization/OrganizationAccess.cs)
-- [Write, grant and history rules](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Modules/Organizations/Modules.Organizations/Features/OrganizationWriter.cs)
-- [Cycle-safe hierarchy moves](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Modules/Organizations/Modules.Organizations/Features/v1/MoveUnit/MoveUnitCommandHandler.cs)
+- [Organization routes](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Organizations/Modules.Organizations/OrganizationsModule.cs)
+- [Scope and duty evaluation](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Organizations/Modules.Organizations/Authorization/OrganizationAccess.cs)
+- [Write, grant and history rules](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Organizations/Modules.Organizations/Features/OrganizationWriter.cs)
+- [Cycle-safe hierarchy moves](https://github.com/GhaylStack/ghaylstack/blob/de615e257ca08e50c13a51767d1ab6828328ec27/src/Modules/Organizations/Modules.Organizations/Features/v1/MoveUnit/MoveUnitCommandHandler.cs)

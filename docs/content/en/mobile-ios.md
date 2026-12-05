@@ -71,12 +71,12 @@ Record that result separately from a Simulator launch and an iPhone run. For eac
 
 ## Implementation references
 
-- [Mobile setup and recorded verification](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/README.md)
-- [Native commands](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/package.json)
-- [iOS configuration and conditional plugins](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/app.config.ts)
-- [Session and API-origin validation](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/src/session.ts)
-- [SecureStore and native transfers](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/src/native.ts)
-- [CI bundle-export stage](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/.github/workflows/frontend.yml)
+- [Mobile setup and recorded verification](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/README.md)
+- [Native commands](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/package.json)
+- [iOS configuration and conditional plugins](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/app.config.ts)
+- [Session and API-origin validation](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/src/session.ts)
+- [SecureStore and native transfers](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/src/native.ts)
+- [CI bundle-export stage](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/.github/workflows/frontend.yml)
 - [Expo: local native compilation](https://docs.expo.dev/guides/local-app-development/)
 - [Apple: running on simulated or physical devices](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices)
 - [Apple: signing and capabilities](https://help.apple.com/xcode/mac/current/en.lproj/dev60b6fbbc7.html)

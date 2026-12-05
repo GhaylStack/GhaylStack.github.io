@@ -9,18 +9,16 @@ order: 3
 
 شاهد [شرح خطوات التشغيل في دقيقة](/start/?lang=ar)، مع الأوامر القابلة للنسخ والنص الكامل. ويمكنك فتح [التجربة التفاعلية](/demo/?lang=ar) دون تثبيت أو حساب: تذاكر وموافقات وكتالوج وتخصيص هوية ببيانات توضيحية. تعمل التجربة داخل متصفحك وتحفظ تعديلاتك محليًا؛ ولا تتصل بخادم API أو قاعدة بيانات فعلية. مدّة الفيديو هي مدّة الشرح، أما التثبيت الأول فيعتمد على الجهاز والاتصال.
 
-## Windows بأمر واحد — تحديث 1.0.2 قيد التحضير
+## تشغيل Windows بأمر واحد
 
-تضيف [تغييرات Windows وHTTPS قيد المراجعة](https://github.com/GhaylStack/ghaylstack/pull/7) مشغّلًا يفحص ‎.NET 11 وNode وnpm وDocker ويصلح مسار Docker للجلسة ويثبّت التبعيات عند الحاجة ويشغّل Aspire. **الأرشيف المنشور 1.0.1 لا يحتوي السكربت حتى الآن**؛ استخدم أوامر التشغيل اليدوي أدناه لذلك الإصدار.
-
-في نسخة المصدر التي تتضمن التحديث:
+في **الإصدار 1.0.2** افتح CMD ونفّذ `run-local.cmd`، أو شغّل `.\run-local.ps1` من PowerShell. يفحص السكربت ‎.NET 11 وnpm وDocker Desktop، ويصلح مسار Docker للجلسة الحالية فقط، ثم يثبّت الحزم اللازمة ويشغّل Aspire.
 
 ```powershell
 .\run-local.ps1 -CheckOnly
 .\run-local.ps1 -TrustDevCertificate
 ```
 
-يمكن استخدام `run-local.cmd` من CMD، وخيار `-WebHttps` لتشغيل الواجهتين محليًا عبر HTTPS. قد يمنع المتصفح طلبات RustFS الموقعة عبر HTTP في هذا الوضع. [دليل Windows وحل المشكلات](https://github.com/GhaylStack/ghaylstack/blob/feat/windows-one-command-https-caddy/docs/WINDOWS-LOCAL.md).
+الروابط الافتراضية: [Admin](http://localhost:5173) لإدارة المنصة، و[Dashboard](http://localhost:5174) لعمل المؤسسة، و[Aspire](https://localhost:15888) عبر HTTPS؛ تجد عنوان API الفعلي داخل Aspire. يُفعّل `-WebHttps` تشفير واجهتي Vite اختياريًا، لكن روابط RustFS المحلية الموقعة عبر HTTP قد يُحظر استخدامها. استخدم [نشر Caddy](deployment.md) لتشفير جميع الخدمات. [دليل Windows وحل المشكلات](https://github.com/GhaylStack/ghaylstack/blob/v1.0.2/docs/WINDOWS-LOCAL.md).
 
 ## اختر مسارات مشروعك
 
@@ -38,7 +36,7 @@ order: 3
 ```sh
 git clone https://github.com/GhaylStack/ghaylstack.git
 cd ghaylstack
-git checkout v1.0.1
+git checkout v1.0.2
 npm ci --prefix clients/admin
 npm ci --prefix clients/dashboard
 dotnet build src/GhaylStack.slnx -c Release
@@ -53,7 +51,7 @@ dotnet run --project src/Host/GhaylStack.AppHost --launch-profile https
 لإنشاء تطبيق بالخيارات الافتراضية:
 
 ```sh
-dotnet tool install --global GhaylStack.CLI --version 1.0.0
+dotnet tool install --global GhaylStack.CLI --version 1.0.2
 g new MyCompany
 cd MyCompany
 dotnet build src/MyCompany.slnx -c Release
@@ -79,4 +77,4 @@ dotnet run --project src/Host/MyCompany.AppHost --launch-profile https
 
 ## المصادر والخطوة التالية
 
-[تسلسل بدء الخدمات](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Host/GhaylStack.AppHost/AppHost.cs)، و[تعليمات المشروع الناتج](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/README-template.md)، و[نقاط فحص الصحة](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). تابع إلى [الإعدادات](configuration.md) أو [إضافة ميزة](add-feature.md).
+[تسلسل بدء الخدمات](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.AppHost/AppHost.cs)، و[تعليمات المشروع الناتج](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README-template.md)، و[نقاط فحص الصحة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). تابع إلى [الإعدادات](configuration.md) أو [إضافة ميزة](add-feature.md).

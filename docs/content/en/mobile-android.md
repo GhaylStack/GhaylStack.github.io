@@ -67,10 +67,10 @@ Record the build revision, device, API environment and observed results. If sign
 
 ## Implementation references
 
-- [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/README.md)
-- [Package commands](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/package.json)
-- [Native identifiers, assets and plugins](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/app.config.ts)
-- [Origin validation and session boundary](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/src/session.ts)
-- [Secure storage and file transfers](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/clients/mobile/src/native.ts)
-- [Release bundle export commands](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/.github/workflows/frontend.yml)
+- [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/README.md)
+- [Package commands](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/package.json)
+- [Native identifiers, assets and plugins](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/app.config.ts)
+- [Origin validation and session boundary](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/src/session.ts)
+- [Secure storage and file transfers](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/src/native.ts)
+- [Release bundle export commands](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/.github/workflows/frontend.yml)
 - [Expo: local native compilation](https://docs.expo.dev/guides/local-app-development/)

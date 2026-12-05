@@ -52,4 +52,4 @@ g new MyCompany
 
 ## المصادر والخطوة التالية
 
-يرتكز النطاق على [تعريف المنصة](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/KNOWN-LIMITATIONS.md)، و[تجميع وحدات API](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Host/GhaylStack.Api/Program.cs). تابع إلى [المتطلبات](prerequisites.md)، أو [إضافة ميزة](add-feature.md) بعد نجاح التشغيل الأول.
+يرتكز النطاق على [تعريف المنصة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/KNOWN-LIMITATIONS.md)، و[تجميع وحدات API](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/Program.cs). تابع إلى [المتطلبات](prerequisites.md)، أو [إضافة ميزة](add-feature.md) بعد نجاح التشغيل الأول.

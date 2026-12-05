@@ -5,19 +5,19 @@ section: "reference"
 order: 2
 ---
 
-## Publication status — December 5, 2026
+## GhaylStack v1.0.2 — released on GitHub
 
-The latest **published** GhaylStack and StarterKit remain **v1.0.1**, with the separate **CLI v1.0.0**. The **v1.0.2 candidate is being prepared** with Windows one-command startup, Docker Desktop PATH detection, optional local Vite HTTPS and Caddy deployment for real domains. **There is no published v1.0.2 GitHub release or NuGet package yet**. Check [PR #7](https://github.com/GhaylStack/ghaylstack/pull/7) and its CI jobs. Do not treat a version value in development source as proof of publication.
+The stable **v1.0.2 GitHub release** supplies downloadable `GhaylStack.NET.StarterKit.1.0.2.nupkg` and `GhaylStack.CLI.1.0.2.nupkg`, with SHA-256 checksums. [Open the release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2). NuGet.org availability is verified separately: use its package links only when the new version is actually listed there. The release adds Windows one-command startup and Caddy HTTPS without changing mobile's experimental status.
 
 ## Identify the version you are using
 
-These guides were checked against source revision `0c3f240225453a945dd9dab3c43df26d3a7fab2f`. The version of the CLI is independent of the application and template version.
+These guides were checked against source revision `c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918`. The version of the CLI is independent of the application and template version.
 
 | Component | Version recorded by this source |
 | --- | --- |
-| Application/server | 1.0.1 |
-| `GhaylStack.NET.StarterKit` | 1.0.1 |
-| `GhaylStack.CLI` | 1.0.0 |
+| Application/server | 1.0.2 |
+| `GhaylStack.NET.StarterKit` | 1.0.2 |
+| `GhaylStack.CLI` | 1.0.2 |
 | .NET SDK selection | 11.0.100 with latest patch roll-forward |
 | EF Core | 11.0.0 |
 | Aspire packages | 17.0.0 |
@@ -43,8 +43,8 @@ Those are recorded results for that run, not a guarantee that every later revisi
 
 ```sh
 g info
-dotnet tool update --global GhaylStack.CLI --version 1.0.0
-dotnet new install GhaylStack.NET.StarterKit@1.0.1
+dotnet tool update --global GhaylStack.CLI --version 1.0.2
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 ```
 
 These commands inspect or select the documented tooling versions. `g update` instead requests the latest tool and template available at the time it runs. Neither method merges changes into a previously generated application's source files or database.
@@ -59,4 +59,4 @@ Back up and test restore, run DbMigrator before deploying the matching API, then
 
 ## Sources
 
-[Changelog](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/KNOWN-LIMITATIONS.md).
+[Changelog](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/KNOWN-LIMITATIONS.md).

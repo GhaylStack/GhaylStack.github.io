@@ -8,11 +8,11 @@ This repository contains the official bilingual website and developer handbook. 
 
 يضم المستودع موقع غيل ودليل المطور بالعربية والإنجليزية. تُحرر المقالات في ملفات Markdown ثم تُولد صفحات HTML وفهارس البحث. عند تعديل موضوع، حدّث نسختيه وراجع الأوامر والروابط وصور الواجهات قبل النشر.
 
-## Release information and upcoming onboarding
+## GhaylStack v1.0.2 — current GitHub release
 
-**Latest published:** [v1.0.1](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.1), [StarterKit 1.0.1](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.1) and CLI 1.0.0. **The v1.0.2 package is being prepared, not yet published.** Review [Windows + Caddy changes](https://github.com/GhaylStack/ghaylstack/pull/7).
+**Current GitHub release:** [v1.0.2](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2), including the [StarterKit and CLI packages](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2) and SHA-256 checksums. NuGet availability is verified separately; the downloadable release assets work without the NuGet gallery. See [Windows and Caddy changes](https://github.com/GhaylStack/ghaylstack/pull/7).
 
-Updated guides: [Windows local setup](https://ghaylstack.github.io/docs/en/quickstart/), [production HTTPS](https://ghaylstack.github.io/docs/en/deployment/), [التشغيل المحلي](https://ghaylstack.github.io/docs/ar/quickstart/) and [النشر الآمن](https://ghaylstack.github.io/docs/ar/deployment/). These guides distinguish the current stable release from the upcoming source changes.
+Updated guides: [Windows local setup](https://ghaylstack.github.io/docs/en/quickstart/), [production HTTPS](https://ghaylstack.github.io/docs/en/deployment/), [التشغيل المحلي](https://ghaylstack.github.io/docs/ar/quickstart/) and [النشر الآمن](https://ghaylstack.github.io/docs/ar/deployment/). These guides describe the v1.0.2 Windows launcher and the optional Caddy HTTPS production overlay.
 
 ## Content and generated files
 
@@ -39,7 +39,7 @@ Edit the Markdown or the generator, then rebuild. Direct changes to generated HT
 
 ## Source revision and evidence
 
-The current handbook was reviewed against platform commit [`0c3f240225453a945dd9dab3c43df26d3a7fab2f`](https://github.com/GhaylStack/ghaylstack/commit/0c3f240225453a945dd9dab3c43df26d3a7fab2f), with application/template version **1.0.1** and CLI version **1.0.0**. Article implementation references use that full commit in their GitHub URLs.
+The current handbook was reviewed against platform commit [`c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918`](https://github.com/GhaylStack/ghaylstack/commit/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918), with application/template version **1.0.2** and CLI version **1.0.2**. Article implementation references use that full commit in their GitHub URLs.
 
 When updating the documented release, review the changed source behavior, update affected articles in both languages and align the generator's `SOURCE` and `VERSION` values. Keep commands for the GhaylStack source checkout distinct from commands for a generated application whose solution and host names have changed.
 

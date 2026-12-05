@@ -52,7 +52,7 @@ Then verify the affected endpoint against a running API with a permitted user an
 
 ## Implementation references
 
-- [API composition](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Host/GhaylStack.Api/Program.cs)
-- [Local orchestration](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Host/GhaylStack.AppHost/AppHost.cs)
-- [Migrator composition](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Host/GhaylStack.DbMigrator/Program.cs)
-- [Architecture tests](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Tests/Architecture.Tests/ModuleArchitectureTests.cs)
+- [API composition](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/Program.cs)
+- [Local orchestration](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.AppHost/AppHost.cs)
+- [Migrator composition](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.DbMigrator/Program.cs)
+- [Architecture tests](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tests/Architecture.Tests/ModuleArchitectureTests.cs)

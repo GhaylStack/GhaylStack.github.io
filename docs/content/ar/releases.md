@@ -5,19 +5,19 @@ section: "reference"
 order: 2
 ---
 
-## حالة الإصدار — 5 ديسمبر 2026
+## غَيْل ستاك 1.0.2 — إصدار GitHub
 
-آخر إصدار **منشور** من غَيْل ستاك وحزمة القالب هو **1.0.1**، وإصدار أداة **CLI هو 1.0.0**. يجري تجهيز **1.0.2** للتشغيل بأمر واحد في Windows وفحص Docker PATH وتشفير واجهتَي التطوير اختياريًا ونشر Caddy على نطاق حقيقي. **لم تُنشر حزمة 1.0.2 أو إصدار GitHub جديد بعد**. راجع [طلب #7](https://github.com/GhaylStack/ghaylstack/pull/7) والاختبارات، ولا تعتبر تحديث رقم الإصدار في فرع التطوير إثباتًا للنشر.
+يتضمن [الإصدار 1.0.2 على GitHub](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2) حزمتي `GhaylStack.NET.StarterKit.1.0.2.nupkg` و`GhaylStack.CLI.1.0.2.nupkg` وملف SHA-256 للتحقق من سلامتهما. يُتحقق من توفر الإصدار الجديد على NuGet.org على حدة؛ لا تستخدم رابط NuGet إلا بعد ظهوره فعليًا. يضيف الإصدار تشغيل Windows بأمر واحد ونشر HTTPS عبر Caddy، ويبقى الهاتف تجريبيًا.
 
 ## حدد النسخة التي تستخدمها
 
-رُوجعت هذه الأدلة على المصدر عند `0c3f240225453a945dd9dab3c43df26d3a7fab2f`. إصدار CLI مستقل عن إصدار التطبيق والقالب.
+رُوجعت هذه الأدلة على المصدر عند `c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918`. إصدار CLI مستقل عن إصدار التطبيق والقالب.
 
 | المكوّن | الإصدار المسجل في المصدر |
 | --- | --- |
-| التطبيق والخادم | 1.0.1 |
-| `GhaylStack.NET.StarterKit` | 1.0.1 |
-| `GhaylStack.CLI` | 1.0.0 |
+| التطبيق والخادم | 1.0.2 |
+| `GhaylStack.NET.StarterKit` | 1.0.2 |
+| `GhaylStack.CLI` | 1.0.2 |
 | اختيار .NET SDK | 11.0.100 مع أحدث تصحيح ضمن السياسة |
 | EF Core | 11.0.0 |
 | حزم Aspire | 17.0.0 |
@@ -43,8 +43,8 @@ order: 2
 
 ```sh
 g info
-dotnet tool update --global GhaylStack.CLI --version 1.0.0
-dotnet new install GhaylStack.NET.StarterKit@1.0.1
+dotnet tool update --global GhaylStack.CLI --version 1.0.2
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 ```
 
 تفحص الأوامر الأدوات أو تختار الإصدارات الموثقة. أما `g update` فيطلب أحدث CLI وقالب متاحين وقت تنفيذه. لا تدمج أي من الطريقتين التغييرات في ملفات تطبيق مولد سابقًا أو في قاعدة بياناته.
@@ -59,4 +59,4 @@ dotnet new install GhaylStack.NET.StarterKit@1.0.1
 
 ## المصادر
 
-[سجل التغييرات](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/CHANGELOG.md)، و[خصائص الإصدار](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Directory.Build.props)، و[حزمة القالب](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/templates/GhaylStack.NET.StarterKit.csproj)، و[حزمة CLI](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Tools/CLI/GhaylStack.CLI.csproj)، و[نتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/KNOWN-LIMITATIONS.md).
+[سجل التغييرات](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/CHANGELOG.md)، و[خصائص الإصدار](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Directory.Build.props)، و[حزمة القالب](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/templates/GhaylStack.NET.StarterKit.csproj)، و[حزمة CLI](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/GhaylStack.CLI.csproj)، و[نتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/KNOWN-LIMITATIONS.md).

@@ -43,19 +43,20 @@ The migrator runs `apply --seed`; the API waits for successful migration and sto
 
 The API image installs its matching Chromium build and runs without root. Compose supplies the reporting seccomp profile. Confirm the deployment host supports that sandbox before accepting PDF output.
 
-## Put a TLS edge in front
+## Deploy with Caddy and automatic HTTPS
 
-**Published v1.0.1:** Compose does not include an HTTPS reverse proxy; configure your own secure TLS edge for this release. **Upcoming 1.0.2 candidate:** an optional [Caddy/Compose overlay](https://github.com/GhaylStack/ghaylstack/pull/7) is under review. These new commands do not work with the v1.0.1 archive.
-
-For a source version that contains the Caddy overlay, create DNS A/AAAA records, open TCP 80/443, set your four real domains and strong secrets in `deploy/docker/.env`, then run:
+**Since v1.0.2**, the repository includes `deploy/docker/Caddyfile` and `docker-compose.https.yml` for public HTTPS on four domain names: API, Admin, Dashboard and RustFS S3. First configure real DNS A/AAAA records (AAAA only when IPv6 works), open TCP 80/443, set all `GHAYL_*_DOMAIN` variables, the matching HTTPS `FSH_*_URL` values, `GHAYL_ACME_EMAIL`, and unique production secrets in `deploy/docker/.env`.
 
 ```sh
+cd deploy/docker
 docker compose -f docker-compose.yml -f docker-compose.https.yml config --quiet
 docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+docker compose -f docker-compose.yml -f docker-compose.https.yml logs -f caddy
 ```
 
-The updated base Compose binds application and S3 host ports to `127.0.0.1`. Caddy issues/renews TLS certificates, redirects HTTP to HTTPS and reaches services on a private Docker network. The API already has trusted Forwarded Headers support; the overlay restricts it to the Caddy IP. Keep your real frontend origins in CORS and preserve the original Host header for S3 signed uploads. Read the [full production HTTPS guide](https://github.com/GhaylStack/ghaylstack/blob/feat/windows-one-command-https-caddy/docs/DEPLOY-HTTPS.md).
+Caddy obtains and renews public certificates and redirects HTTP to HTTPS. Backend host ports are bound to `127.0.0.1`; proxy traffic traverses a private Docker network. GhaylStack's existing Forwarded Headers middleware trusts only the configured proxy address. Keep CORS origins exact, and forward the original `Host` header to RustFS for signed uploads. Protect the certificate volumes, never use development credentials or developer certificates in production, and validate uploads, WebSockets and backups before inviting users.
 
+[Complete Caddy/HTTPS deployment guide](https://github.com/GhaylStack/ghaylstack/blob/v1.0.2/docs/DEPLOY-HTTPS.md). For the older v1.0.1 archive, supply your own HTTPS reverse proxy: the Caddy overlay was not included there.
 
 ## Verify and update deliberately
 
@@ -65,4 +66,4 @@ For upgrades, back up and test restore first. Build the reviewed images, run the
 
 ## Sources and related guides
 
-[Compose services](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/deploy/docker/docker-compose.yml), [environment template](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/deploy/docker/.env.example), [API Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Host/GhaylStack.Api/Dockerfile) and [migrator](https://github.com/GhaylStack/ghaylstack/blob/0c3f240225453a945dd9dab3c43df26d3a7fab2f/src/Host/GhaylStack.DbMigrator/Program.cs). Continue with [production preparation](production.md), [migrations](migrations.md) and [observability](observability.md).
+[Compose services](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/deploy/docker/docker-compose.yml), [environment template](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/deploy/docker/.env.example), [API Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/Dockerfile) and [migrator](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.DbMigrator/Program.cs). Continue with [production preparation](production.md), [migrations](migrations.md) and [observability](observability.md).

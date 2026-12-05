@@ -4,7 +4,7 @@
   const ar = lang === 'ar', L = (en, arabic) => ar ? arabic : en;
   const docs = `/docs/${lang}/`;
   const commandGroups = [
-    ['dotnet tool install --global GhaylStack.CLI --version 1.0.0'],
+    ['dotnet tool install --global GhaylStack.CLI --version 1.0.2'],
     ['g new MyCompany', 'cd MyCompany'],
     ['dotnet build src/MyCompany.slnx -c Release', 'pwsh src/Host/MyCompany.Api/bin/Release/net11.0/playwright.ps1 install chromium'],
     ['dotnet run --project src/Host/MyCompany.AppHost --launch-profile https']
@@ -38,7 +38,7 @@
   });
   const titles = [L('Install the project tool', 'ثبّت أداة إنشاء المشاريع'), L('Create your project', 'أنشئ مشروعك'), L('Build and prepare PDF printing', 'ابنِ المشروع وجهّز طباعة PDF'), L('Start the local environment', 'شغّل البيئة المحلية')];
   const notes = [
-    L('The video uses CLI 1.0.0 with the documented 1.0.1 platform release.', 'يستخدم الشرح أداة CLI بالإصدار 1.0.0 مع إصدار المنصة الموثق 1.0.1.'),
+    L('The recording illustrates v1.0.1; the copyable commands above use the current v1.0.2 packages.', 'التسجيل يشرح إصدار 1.0.1 السابق، بينما تستخدم الأوامر القابلة للنسخ أعلاه حزم 1.0.2 الحالية.'),
     L('Use a new project directory. Default options include Admin, Dashboard and Aspire.', 'اختر مجلدًا جديدًا. تشمل الخيارات الافتراضية واجهتي Admin وDashboard ومضيف Aspire.'),
     L('Chromium is used for PDF printing. Linux may require additional system libraries; see the PDF guide.', 'يُستخدم Chromium لطباعة PDF. قد يحتاج Linux مكتبات نظام إضافية؛ راجع دليل الطباعة.'),
     L('Open the Aspire link printed in the terminal. Wait for initialization, then open Admin or Dashboard from its endpoints. Root accounts use Admin; Acme and Globex accounts use Dashboard. The development account list is linked below.', 'افتح رابط Aspire الظاهر في الطرفية. انتظر اكتمال التهيئة، ثم افتح Admin أو Dashboard من الروابط المعروضة. تستخدم حسابات root واجهة Admin، وتستخدم حسابات Acme وGlobex واجهة Dashboard. قائمة حسابات التطوير مرتبطة أدناه.')

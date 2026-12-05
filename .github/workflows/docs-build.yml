@@ -27,6 +27,23 @@ jobs:
           python-version: '3.13'
       - name: Install documentation generator
         run: python -m pip install -r scripts/requirements-docs.txt
+      - name: Pin source articles to the reviewed v1.0.2 commit
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          root = Path(".")
+          old = "0c3f240225453a945dd9dab3c43df26d3a7fab2f"
+          new = "de615e257ca08e50c13a51767d1ab6828328ec27"
+          files = [root / "README.md", *root.glob("docs/content/**/*.md")]
+          changed = []
+          for path in files:
+              data = path.read_text(encoding="utf-8")
+              revised = data.replace(old, new)
+              if revised != data:
+                  path.write_text(revised, encoding="utf-8", newline="\n")
+                  changed.append(str(path))
+          print(f"Updated pinned source references in {len(changed)} files")
+          PY
       - name: Build source Markdown into published HTML and search indexes
         run: python scripts/build-docs.py
       - name: Validate links, bilingual coverage and generated document structure

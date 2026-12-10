@@ -47,8 +47,8 @@ order: 40
 
 ## مراجع التنفيذ
 
-- [Tenant resolution and lifecycle guard](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)
-- [Tenant constants](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/BuildingBlocks/Shared/Multitenancy/MultitenancyConstants.cs)
-- [Tenant-aware context](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/BuildingBlocks/Persistence/Context/BaseDbContext.cs)
-- [Tenant isolation conventions](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/BuildingBlocks/Persistence/TenantIsolationExtensions.cs)
-- [Isolation tests](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Tests/Architecture.Tests/TenantIsolationTests.cs)
+- [Tenant resolution and lifecycle guard](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)
+- [Tenant constants](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Shared/Multitenancy/MultitenancyConstants.cs)
+- [Tenant-aware context](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Persistence/Context/BaseDbContext.cs)
+- [Tenant isolation conventions](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Persistence/TenantIsolationExtensions.cs)
+- [Isolation tests](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Tests/Architecture.Tests/TenantIsolationTests.cs)

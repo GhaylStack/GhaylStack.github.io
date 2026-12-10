@@ -44,8 +44,8 @@ _jobService.Enqueue<TenantProvisioningJob>(
 
 ## مراجع التنفيذ
 
-- [Job abstraction](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/BuildingBlocks/Jobs/Services/IJobService.cs)
-- [Hangfire registration](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/BuildingBlocks/Jobs/Extensions.cs)
-- [Tenant context capture](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/BuildingBlocks/Jobs/FshJobFilter.cs)
-- [Job activation](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/BuildingBlocks/Jobs/FshJobActivator.cs)
-- [Provisioning enqueue example](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioningService.cs)
+- [Job abstraction](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Jobs/Services/IJobService.cs)
+- [Hangfire registration](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Jobs/Extensions.cs)
+- [Tenant context capture](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Jobs/FshJobFilter.cs)
+- [Job activation](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Jobs/FshJobActivator.cs)
+- [Provisioning enqueue example](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioningService.cs)

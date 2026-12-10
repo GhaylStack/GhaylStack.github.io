@@ -47,7 +47,7 @@ order: 100
 
 ## مراجع التنفيذ
 
-- [التحقق وإصدار رابط الرفع](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Files/Modules.Files/Features/v1/RequestUploadUrl/RequestUploadUrlCommandHandler.cs)
-- [إكمال الرفع وتسجيل الاستهلاك](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Files/Modules.Files/Features/v1/FinalizeUpload/FinalizeUploadCommandHandler.cs)
-- [إعدادات الفئات والاحتفاظ](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Host/GhaylStack.Api/appsettings.json)
-- [سلوك الفاحص الافتراضي](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Files/Modules.Files/Services/NoOpFileScanner.cs)
+- [التحقق وإصدار رابط الرفع](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Files/Modules.Files/Features/v1/RequestUploadUrl/RequestUploadUrlCommandHandler.cs)
+- [إكمال الرفع وتسجيل الاستهلاك](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Files/Modules.Files/Features/v1/FinalizeUpload/FinalizeUploadCommandHandler.cs)
+- [إعدادات الفئات والاحتفاظ](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Host/GhaylStack.Api/appsettings.json)
+- [سلوك الفاحص الافتراضي](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Files/Modules.Files/Services/NoOpFileScanner.cs)

@@ -15,7 +15,7 @@ order: 30
 
 ## ماذا يسجل النظام عن الجلسة؟
 
-يحاول إصدار الرموز إنشاء `UserSession` بالمستخدم وبصمة رمز التحديث وعنوان IP ووكيل المستخدم والانتهاء ومعلومات العميل المستخرجة. تعرض `SessionService` الجلسات غير الملغاة وغير المنتهية بترتيب آخر نشاط في العرض الذاتي.
+ينشئ نظام الهوية جلسة عند إصدار رمز عادي جديد. تعرض قائمة المستخدم الجلسات النشطة بحسب آخر نشاط.
 
 تفحص الخدمة المؤسسة قبل القراءة. ولا يستطيع المستخدم عرض جلسات شخص آخر بمجرد استبدال المعرّف. توجد مسارات إدارية منفصلة لمراجعة مستخدم أو المؤسسة وتحمل صلاحياتها الخاصة.
 
@@ -30,13 +30,15 @@ order: 30
 
 تقيّد قائمة المؤسسة حجم الصفحة؛ يعود الحجم إلى 50 عندما يكون خارج المجال 1–200. استخدم ترقيم الصفحات والإجمالي المرسل من الخادم بدل افتراض أن طلبًا واحدًا يعرض كل الجلسات.
 
-## أثر الإلغاء على تحديث الدخول
+## إلغاء الجلسات والاتصالات القائمة
 
-يسجل الإلغاء حالة الجلسة ومن ألغاها والسبب. يفحص معالج تحديث الرموز حالة الجلسة ويرفض تحديث جلسة ملغاة. ويحدّث تدوير الرمز بصمة التحديث وتاريخ الانتهاء في الجلسة الموجودة.
+يمسح تسجيل الخروج من بوابة الويب الجلسة المحلية ويُبلغ التبويبات المرتبطة بها. لإبطال الجلسة على الخادم، ألغِها صراحةً من قائمة الجلسات. يطلب تطبيق الهاتف الإلغاء عند توفر الاتصال. يحافظ خيار الخروج من الأجهزة الأخرى على الجلسة الحالية إذا أمكن تحديدها. إن تعذّر ذلك، سجّل الدخول من جديد بعد الترقية. طلب إلغاء جميع الجلسات عبر الواجهة البرمجية يشمل الجلسة الحالية ما لم يُحدَّد استثناء.
 
-لا تفترض أن إلغاء جلسة عادية يبطل فورًا كل رمز وصول JWT سبق إصداره. يفحص الكود حالة الجلسة عند التحديث، بينما يتضمن تحقق JWT فحص إلغاء مباشرًا منفصلًا لمنح الانتحال. اربط توقعات تأمين الحساب بعمر الرمز وسلوك خروج العميل الفعلي.
+تحمل رموز الدخول العادية الجديدة معرّف جلسة موقّعًا. يحدّد الخادم المستأجر الأصلي ويقرأ سجل الجلسة عند كل مصادقة، ويتحقق من مالكها وصلاحيتها وعدم إلغائها. يرفض الطلب عند تعذّر التحقق. يبقى المعرّف ثابتًا عند تدوير رمز التجديد. ما زال تسجيل دخول جديد قادرًا على منع التجديد من جهاز سابق لوجود رمز تجديد واحد لكل مستخدم. يخضع انتحال الهوية لتفويض مستقل، وتُنشأ جلسة في المستأجر الأصلي عند العودة.
 
-إنشاء الجلسة في معالج الدخول محاولة غير حاسمة لنجاحه؛ قد ينجح الدخول مع تسجيل تحذير عند فشلها. راجع الترحيلات ومخزن الجلسات إذا كان المستخدمون يدخلون باستمرار دون الظهور في قائمتها.
+تظل الرموز القديمة غير المرتبطة بجلسة صالحة حتى انتهاء مدتها ومهلة تفاوت الساعة، وهي دقيقتان افتراضيًا. يربط التجديد الناجح الجلسة بالرمز الجديد. مرّر رمز التجديد كما هو دون تفسيره. تتضمن قيمته الجديدة بادئة إصدار يشملها التحقق، لذلك يرفض الخادم التجديد إذا فُقد سجل الجلسة الجديدة. احسب المهلة وفق أطول مدة مضبوطة بعد ترقية آخر نسخة تصدر رموزًا قديمة. يعيد التراجع إلى خادم أقدم سلوك التحقق السابق. يتطلب الانتقال الفوري خطة لإبطال بيانات الاعتماد وإعادة تسجيل الدخول.
+
+يسري الإلغاء على الطلبات اللاحقة واستدعاءات العميل الجديدة عبر SignalR. قد تكتمل الطلبات الجارية وتستمر الاتصالات الخاملة وتدفّقات الأحداث في تلقّي البيانات حتى قطعها. عند الحاجة إلى احتواء فوري، أغلق هذه الاتصالات على جميع النسخ وتحقق من رفض المصادقة مجددًا. قد يظل المحتوى المخزّن ظاهرًا إلى حين التحقق التالي.
 
 ## تحقق من عميلين
 
@@ -46,9 +48,9 @@ order: 30
 
 ## مراجع التنفيذ
 
-- [Enrollment endpoint](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/Enroll/EnrollTwoFactorEndpoint.cs)
-- [Enrollment verification](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/VerifyEnroll/VerifyEnrollTwoFactorEndpoint.cs)
-- [Session service](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Identity/Modules.Identity/Services/SessionService.cs)
-- [Current sessions endpoint](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Identity/Modules.Identity/Features/v1/Sessions/GetMySessions/GetMySessionsEndpoint.cs)
-- [Refresh session validation](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/RefreshToken/RefreshTokenCommandHandler.cs)
-- [JWT validation behavior](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Identity/Modules.Identity/Authorization/Jwt/ConfigureJwtBearerOptions.cs)
+- [Enrollment endpoint](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/Enroll/EnrollTwoFactorEndpoint.cs)
+- [Enrollment verification](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/VerifyEnroll/VerifyEnrollTwoFactorEndpoint.cs)
+- [Session service](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Services/SessionService.cs)
+- [Current sessions endpoint](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/Sessions/GetMySessions/GetMySessionsEndpoint.cs)
+- [Refresh session validation](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/RefreshToken/RefreshTokenCommandHandler.cs)
+- [JWT validation behavior](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Authorization/Jwt/ConfigureJwtBearerOptions.cs)

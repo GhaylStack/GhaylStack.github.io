@@ -7,6 +7,8 @@ order: 50
 
 ## النطاق والتحقق المسجل
 
+على نسخة موقّعة ومفعّلة للإشعارات، أغلق التطبيق إغلاقًا عاديًا ثم اضغط على تنبيه جديد. ينتظر التطبيق استعادة الجلسة ويتحقق من صلاحية عرض الصندوق قبل فتح صندوق الحساب الحالي. يتجاهل المسارات ومعرّفات الحساب الواردة في الحمولة. كرّر التجربة بعد رفض الإذن وتبديل الحساب وإلغاء الجلسة. تحقّق على جهاز فعلي من الوصول والفتح كلّ على حدة.
+
 تطبيق الهاتف اختياري وتجريبي. في مراجعة المعاينة `e964163` اختبر [محاكي Android](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265605/job/149416288711) تسجيل الدخول بخادم مؤقت وتغيير اللغة والمظهر والعودة من الخلفية والرجوع إلى اختيار المؤسسة. جُرّبت المصادقة بعاملين والتذاكر والمرفقات والدردشة وإعادة الاتصال على بناء أقدم. أعد هذه الفحوص على النسخة المستهدفة وتحقّق بصورة مستقلة من الأجهزة الحقيقية والإشعارات بعد إغلاق التطبيق.
 
 أنشئ مشروعًا بالأمر `g new AcmeDesk --mobile`، أو استخدم مجلد `clients/mobile` الموجود. راجع [البداية السريعة](quickstart.md) لتشغيل الخادم الذي سيتصل به التطبيق.
@@ -69,10 +71,10 @@ export EXPO_PUBLIC_API_URL="http://127.0.0.1:15099"
 
 ## مراجع التنفيذ
 
-- [إعداد الهاتف والتحقق وحسابات الاختبار](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/mobile/README.md)
-- [أوامر الحزمة](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/mobile/package.json)
-- [معرّفات التطبيق والصور والإضافات](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/mobile/app.config.ts)
-- [التحقق من العنوان وحدود الجلسة](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/mobile/src/session.ts)
-- [التخزين الآمن ونقل الملفات](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/mobile/src/native.ts)
-- [أوامر تصدير حزم الإصدار](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/.github/workflows/frontend.yml)
+- [إعداد الهاتف والتحقق وحسابات الاختبار](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/clients/mobile/README.md)
+- [أوامر الحزمة](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/clients/mobile/package.json)
+- [معرّفات التطبيق والصور والإضافات](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/clients/mobile/app.config.ts)
+- [التحقق من العنوان وحدود الجلسة](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/clients/mobile/src/session.ts)
+- [التخزين الآمن ونقل الملفات](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/clients/mobile/src/native.ts)
+- [أوامر تصدير حزم الإصدار](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/.github/workflows/frontend.yml)
 - [Expo: البناء الأصلي محليًا](https://docs.expo.dev/guides/local-app-development/)

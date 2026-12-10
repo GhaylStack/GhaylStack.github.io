@@ -47,8 +47,8 @@ Investigate missing tables in migrator output, missing records in tenant context
 
 ## Implementation references
 
-- [Base context](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/BuildingBlocks/Persistence/Context/BaseDbContext.cs)
-- [Catalog model](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Catalog/Modules.Catalog/Data/CatalogDbContext.cs)
-- [Scoped connection provider](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/BuildingBlocks/Persistence/ScopedDbConnectionProvider.cs)
-- [Database configuration](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/BuildingBlocks/Persistence/OptionsBuilderExtensions.cs)
-- [Catalog initializer](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Catalog/Modules.Catalog/Data/CatalogDbInitializer.cs)
+- [Base context](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Persistence/Context/BaseDbContext.cs)
+- [Catalog model](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Catalog/Modules.Catalog/Data/CatalogDbContext.cs)
+- [Scoped connection provider](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Persistence/ScopedDbConnectionProvider.cs)
+- [Database configuration](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Persistence/OptionsBuilderExtensions.cs)
+- [Catalog initializer](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Catalog/Modules.Catalog/Data/CatalogDbInitializer.cs)

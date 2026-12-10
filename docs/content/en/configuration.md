@@ -46,6 +46,8 @@ For a separate development dataset, set `LocalResources__Prefix` on the AppHost 
 
 `DevelopmentTools__PgAdmin=true` and `DevelopmentTools__RedisInsight=true` opt into local administration tools only during a Development run. The cache itself does not require RedisInsight. Changing a resource prefix does not move existing records; see [migrations](migrations.md).
 
+The review build reconstructs the runtime filesystems for the local tools so superseded parent layers are not shipped in those final stages. pgAdmin 9.20 removes the global pip installer and its bootstrap wheel. RedisInsight leaves the analytics write key unset. Before redistributing any image, check the exact platform digest, outstanding advisories and the upstream source and notice obligations in THIRD-PARTY-NOTICES.md.
+
 ## Verify effective settings safely
 
 In Compose, the shipped public interface still uses variables such as `FSH_API_URL`, `FSH_ADMIN_URL` and `FSH_DASHBOARD_URL`. Keep those exact names: the compose file maps them to API and frontend settings. Renaming them cosmetically breaks the mapping.
@@ -54,4 +56,4 @@ Validate Compose syntax with `docker compose config --quiet`, inspect frontend `
 
 ## Sources and related guides
 
-[Base API settings](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Host/GhaylStack.Api/appsettings.json), [Production settings](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Host/GhaylStack.Api/appsettings.Production.json), [startup requirements](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Host/GhaylStack.Api/Program.cs), [AppHost](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Host/GhaylStack.AppHost/AppHost.cs) and [Compose mappings](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/deploy/docker/docker-compose.yml). Continue with [mailing](mailing.md), [caching](caching.md) or [deployment](deployment.md).
+[Base API settings](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Host/GhaylStack.Api/appsettings.json), [Production settings](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Host/GhaylStack.Api/appsettings.Production.json), [startup requirements](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Host/GhaylStack.Api/Program.cs), [AppHost](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Host/GhaylStack.AppHost/AppHost.cs) and [Compose mappings](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/deploy/docker/docker-compose.yml). Continue with [mailing](mailing.md), [caching](caching.md) or [deployment](deployment.md).

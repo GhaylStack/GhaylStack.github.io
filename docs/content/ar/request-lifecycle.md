@@ -56,8 +56,8 @@ Idempotency-Key: create-brand-training-001
 
 ## مراجع التنفيذ
 
-- [HTTP pipeline](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Web/Extensions.cs)
-- [Create brand endpoint](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/CreateBrand/CreateBrandEndpoint.cs)
-- [Input validator](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/CreateBrand/CreateBrandCommandValidator.cs)
-- [Business handler](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/CreateBrand/CreateBrandCommandHandler.cs)
-- [Idempotency defaults](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Web/Idempotency/IdempotencyOptions.cs)
+- [HTTP pipeline](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/BuildingBlocks/Web/Extensions.cs)
+- [Create brand endpoint](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/CreateBrand/CreateBrandEndpoint.cs)
+- [Input validator](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/CreateBrand/CreateBrandCommandValidator.cs)
+- [Business handler](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/CreateBrand/CreateBrandCommandHandler.cs)
+- [Idempotency defaults](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/BuildingBlocks/Web/Idempotency/IdempotencyOptions.cs)

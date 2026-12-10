@@ -7,7 +7,7 @@ order: 2
 
 ## Compare the preview with the public release
 
-The 1.1.0 preview follows [this source revision](https://github.com/GhaylStack/ghaylstack/commit/e9641636f591ae10d983db847f6fe73fd10736d5). Use the [source checkout](quickstart.md) to try it. The preview adds `g run` for Aspire projects. Its package version is reserved for local candidate builds.
+The 1.1.0 preview follows [this source revision](https://github.com/GhaylStack/ghaylstack/commit/d6db87f010eb9bbe80ce5b0cb218b1adc243a595). Use the [source checkout](quickstart.md) to try it. The preview adds `g run` for Aspire projects. Its package version is reserved for local candidate builds.
 
 The public [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2), [CLI on NuGet](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) and [template on NuGet](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) are **1.0.2**. Use the public commands below to install that version. Updating the CLI leaves existing generated projects unchanged.
 
@@ -23,13 +23,13 @@ The public [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/ta
 
 ## Understand the stable scope
 
-The optional mobile client remains experimental. At the preview revision, the [Android emulator](mobile-android.md) exercised sign-in against a disposable backend. The [iOS Simulator](mobile-ios.md) reached the English sign-in form. Authenticated iOS journeys, physical devices and closed-app notifications need separate verification.
+The optional mobile client remains experimental. At the earlier revision `e964163`, the [Android emulator](mobile-android.md) exercised sign-in against a disposable backend. The [iOS Simulator](mobile-ios.md) reached the English sign-in form. Authenticated iOS journeys, physical devices and closed-app notifications need separate verification.
 
 PDF printing requires a supported sandboxed Chromium environment. The private worker is an experimental deployment option, and its AWS deployment is unverified. These constraints belong to the installation decision, not only the release announcement.
 
 ## Read evidence with its revision
 
-For the linked preview revision, [native Linux](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265409/job/149416287395) exercised both web endpoints, synthetic API sign-in, a disposable database restore and shutdown. The [Windows consumer check](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265209/job/149416287159) installed locally built packages and tested project generation. Each job built its own packages. For a changed installation, repeat [testing](testing.md) and [CI](ci.md).
+At the earlier revision `e964163`, [native Linux](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265409/job/149416287395) exercised both web endpoints, synthetic API sign-in, a disposable database restore and shutdown. The [Windows consumer check](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265209/job/149416287159) installed locally built packages and tested project generation. Each job built its own packages. For a changed installation, repeat [testing](testing.md) and [CI](ci.md).
 
 ## Update tooling deliberately
 
@@ -51,4 +51,4 @@ Back up and test restore, run DbMigrator before deploying the matching API, then
 
 ## Sources
 
-[Changelog](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/KNOWN-LIMITATIONS.md).
+[Changelog](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/KNOWN-LIMITATIONS.md).

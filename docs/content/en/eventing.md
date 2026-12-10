@@ -43,8 +43,8 @@ For ordinary delayed work, compare the [background-job path](background-jobs.md)
 
 ## Implementation references
 
-- [Eventing registration](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Eventing/ServiceCollectionExtensions.cs)
-- [Eventing defaults](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Eventing/EventingOptions.cs)
-- [Publish-side contract](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Eventing.Abstractions/IOutboxWriter.cs)
-- [Transactional outbox store](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Eventing/Outbox/EfCoreOutboxStore.cs)
-- [Tenant-aware dispatch registration](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)
+- [Eventing registration](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/BuildingBlocks/Eventing/ServiceCollectionExtensions.cs)
+- [Eventing defaults](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/BuildingBlocks/Eventing/EventingOptions.cs)
+- [Publish-side contract](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/BuildingBlocks/Eventing.Abstractions/IOutboxWriter.cs)
+- [Transactional outbox store](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/BuildingBlocks/Eventing/Outbox/EfCoreOutboxStore.cs)
+- [Tenant-aware dispatch registration](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)

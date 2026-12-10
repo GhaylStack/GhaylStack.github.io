@@ -45,6 +45,8 @@ docker compose logs api
 
 ## النشر باستخدام Caddy وHTTPS تلقائيًا
 
+يعيد [ملف بناء صور الصيانة](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/deploy/docker/maintenance/Dockerfile) في المعاينة بناء Caddy 2.11.9 باعتماديات Go محدّثة، منها مراجعة محددة من Smallstep. سجّل بصمة الصورة المحلية مع رقم الإصدار، واختبر إصدار الشهادات وتجديدها في بيئة النشر.
+
 **بدءًا من الإصدار 1.0.2** يتضمن غَيْل ملفي `deploy/docker/Caddyfile` و`docker-compose.https.yml` لتشغيل API وAdmin وDashboard وRustFS S3 على أربعة نطاقات بشهادات HTTPS تُجدَّد تلقائيًا. اضبط سجلات DNS ‏A/AAAA (عند توفر IPv6) وافتح المنفذين TCP 80/443، وأدخل النطاقات الحقيقية في `GHAYL_*_DOMAIN` وروابط HTTPS المطابقة في `FSH_*_URL` وبريد `GHAYL_ACME_EMAIL` والأسرار الآمنة في `deploy/docker/.env`.
 
 ```sh
@@ -56,7 +58,7 @@ docker compose -f docker-compose.yml -f docker-compose.https.yml logs -f caddy
 
 يصدر Caddy الشهادات ويجددها ويوجه HTTP إلى HTTPS، وتبقى منافذ الخدمات الخلفية على `127.0.0.1`، ويثق الخادم بعنوان البروكسي المحدد فقط. اضبط CORS للدومينات الصحيحة وحافظ على ترويسة `Host` لطلبات S3 الموقعة. لا تستخدم شهادات التطوير أو بيانات التجربة في الإنتاج، واختبر رفع الملفات وWebSocket والنسخ الاحتياطي.
 
-[دليل Caddy وHTTPS الكامل](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/docs/DEPLOY-HTTPS.md). لا يشمل أرشيف 1.0.1 القديم هذه الملفات؛ يحتاج بروكسي خارجيًا.
+[دليل Caddy وHTTPS الكامل](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/docs/DEPLOY-HTTPS.md). لا يشمل أرشيف 1.0.1 القديم هذه الملفات؛ يحتاج بروكسي خارجيًا.
 
 ## تحقق وحدّث بصورة مقصودة
 
@@ -66,4 +68,4 @@ docker compose -f docker-compose.yml -f docker-compose.https.yml logs -f caddy
 
 ## المصادر والأدلة المرتبطة
 
-[خدمات Compose](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/deploy/docker/docker-compose.yml)، و[قالب المتغيرات](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/deploy/docker/.env.example)، و[صورة API](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Host/GhaylStack.Api/Dockerfile)، و[المهاجر](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Host/GhaylStack.DbMigrator/Program.cs). تابع إلى [تجهيز الإنتاج](production.md) و[الترحيلات](migrations.md) و[المراقبة](observability.md).
+[خدمات Compose](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/deploy/docker/docker-compose.yml)، و[قالب المتغيرات](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/deploy/docker/.env.example)، و[صورة API](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Host/GhaylStack.Api/Dockerfile)، و[المهاجر](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Host/GhaylStack.DbMigrator/Program.cs). تابع إلى [تجهيز الإنتاج](production.md) و[الترحيلات](migrations.md) و[المراقبة](observability.md).

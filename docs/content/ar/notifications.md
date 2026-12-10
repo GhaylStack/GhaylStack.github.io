@@ -44,7 +44,7 @@ order: 110
 
 ## مراجع التنفيذ
 
-- [تسجيل المسارات](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Notifications/Modules.Notifications/NotificationsModule.cs)
-- [قائمة المستلم وتقسيم الصفحات](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Notifications/Modules.Notifications/Features/v1/ListNotifications/ListNotificationsQueryHandler.cs)
-- [منع التكرار والتسليم المباشر](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/NotificationDelivery.cs)
-- [مثال إشعار الموافقات](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/WorkflowNotificationEventHandler.cs)
+- [تسجيل المسارات](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Notifications/Modules.Notifications/NotificationsModule.cs)
+- [قائمة المستلم وتقسيم الصفحات](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Notifications/Modules.Notifications/Features/v1/ListNotifications/ListNotificationsQueryHandler.cs)
+- [منع التكرار والتسليم المباشر](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/NotificationDelivery.cs)
+- [مثال إشعار الموافقات](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/WorkflowNotificationEventHandler.cs)

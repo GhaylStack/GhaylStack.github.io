@@ -55,7 +55,7 @@ Compare a small preview to its CSV and XLSX exports. Check Arabic labels and dir
 
 ## Implementation references
 
-- [Report contracts and parameter validation](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Reporting/Modules.Reporting.Contracts/ReportContracts.cs)
-- [Report definitions and filters](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Reporting/Modules.Reporting/ReportCatalog.cs)
-- [Authorization, export and error behavior](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Reporting/Modules.Reporting/ReportService.cs)
-- [Capacity options](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Reporting/Modules.Reporting/ReportingOptions.cs)
+- [Report contracts and parameter validation](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Reporting/Modules.Reporting.Contracts/ReportContracts.cs)
+- [Report definitions and filters](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Reporting/Modules.Reporting/ReportCatalog.cs)
+- [Authorization, export and error behavior](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Reporting/Modules.Reporting/ReportService.cs)
+- [Capacity options](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Reporting/Modules.Reporting/ReportingOptions.cs)

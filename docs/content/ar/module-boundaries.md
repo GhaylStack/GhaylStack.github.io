@@ -49,8 +49,8 @@ dotnet test src/Tests/Architecture.Tests -c Release
 
 ## مراجع التنفيذ
 
-- [Module contract](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Web/Modules/IModule.cs)
-- [Module discovery](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Web/Modules/ModuleLoader.cs)
-- [Catalog project references](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Catalog/Modules.Catalog/Modules.Catalog.csproj)
-- [Contracts purity tests](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tests/Architecture.Tests/ContractsPurityTests.cs)
-- [Dependency rules](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tests/Architecture.Tests/ModuleArchitectureTests.cs)
+- [Module contract](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/BuildingBlocks/Web/Modules/IModule.cs)
+- [Module discovery](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/BuildingBlocks/Web/Modules/ModuleLoader.cs)
+- [Catalog project references](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Catalog/Modules.Catalog/Modules.Catalog.csproj)
+- [Contracts purity tests](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Tests/Architecture.Tests/ContractsPurityTests.cs)
+- [Dependency rules](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Tests/Architecture.Tests/ModuleArchitectureTests.cs)

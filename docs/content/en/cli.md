@@ -15,8 +15,11 @@ The install commands below select public 1.0.2. Use `run-local.cmd` on Windows o
 
 The package is `GhaylStack.CLI`; its executable is `g`. This documented CLI version targets .NET 11 and is separate from the project-template package.
 
+Use a fresh .NET profile for the published pair. If you have other templates, [check the active version](project-generation.md) before generating your project.
+
 ```sh
 dotnet tool install --global GhaylStack.CLI --version 1.0.2
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 g --help
 g info
 ```

@@ -3,7 +3,10 @@
 </style><header><img src="/a/mark.svg" width="43" height="46" alt="">GhaylStack</header><main><h1>Downloads · <span lang="ar">تنزيلات غَيْل</span></h1>
 <p><strong>Stable v1.0.2 is available from NuGet.org and GitHub Releases.</strong> Install the .NET 11 SDK, Node.js with npm and Docker Desktop with Linux containers before running a generated web application. No manual package downloads are needed for the recommended installation.</p>
 <p dir="rtl" lang="ar"><strong>يتوفر غَيْل 1.0.2 رسميًا في NuGet.org وعلى GitHub.</strong> ثبّت حزمة تطوير ‎.NET 11 وNode.js مع npm وDocker Desktop في وضع Linux قبل التشغيل. لا يلزم تنزيل الحزم يدويًا بالطريقة الموصى بها.</p>
+<p>Use a clean .NET profile for 1.0.2. Install both packages before running <code>g new</code>. The CLI can reuse newer or local templates. <a href="/docs/en/project-generation/">Check the template</a>.</p>
+<p lang="ar" dir="rtl">استخدم ملف مستخدم نظيفًا لتجربة 1.0.2 وثبّت الحزمتين قبل تشغيل <code>g new</code>. قد تعيد الأداة استخدام قالب أحدث أو قالب محلي. <a href="/docs/ar/project-generation/">تحقّق من القالب</a>.</p>
 <section><h2>01　Quick install · التثبيت السريع</h2><a href="https://www.nuget.org/packages/GhaylStack.CLI/1.0.2">GhaylStack.CLI 1.0.2 on NuGet.org</a><pre>dotnet tool install --global GhaylStack.CLI --version 1.0.2
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 g new MyCompany
 cd MyCompany
 .\run-local.cmd</pre><p lang="ar" dir="rtl">تقوم أداة <code>g</code> بتثبيت قالب غَيْل المطابق عند الحاجة. يشغّل الملف <code>run-local.cmd</code> فحوصات Windows ثم يبدأ التطبيق.</p></section>

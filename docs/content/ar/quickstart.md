@@ -50,8 +50,11 @@ dotnet run --project src/Host/GhaylStack.AppHost --launch-profile https
 
 لإنشاء تطبيق بالخيارات الافتراضية:
 
+استخدم ملف مستخدم جديدًا لتثبيت الحزمتين المنشورتين. إذا سبق أن ثبّتّ قوالب أخرى، [فتحقّق من الإصدار المستخدم](project-generation.md) قبل توليد المشروع.
+
 ```sh
 dotnet tool install --global GhaylStack.CLI --version 1.0.2
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 g new MyCompany
 cd MyCompany
 dotnet build src/MyCompany.slnx -c Release

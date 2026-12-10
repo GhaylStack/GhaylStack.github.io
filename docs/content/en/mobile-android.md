@@ -7,7 +7,7 @@ order: 50
 
 ## Scope and recorded verification
 
-The optional mobile client is experimental. The repository records an earlier Android APK run on an x86_64 emulator, covering two-factor sign-in, workspace switching, tickets and attachments, notifications, chat, reconnecting and sign-out. Release checks subsequently passed 13 mobile tests, started Expo and exported Android and iOS bundles. The emulator run predates that release build; physical devices and closed-app push delivery need their own evidence.
+The optional mobile client is experimental. For preview revision `e964163`, the [Android emulator job](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265605/job/149416288711) exercised sign-in against a disposable backend, language and theme changes, return from the background and switching back to organization selection. Two-factor sign-in, tickets, attachments, chat and reconnect were exercised on an earlier build. Repeat those flows for your target and verify physical devices and closed-app notifications separately.
 
 Generate a project with `g new AcmeDesk --mobile`, or use the existing `clients/mobile` directory. See [Quick start](quickstart.md) for the backend that the client will call.
 

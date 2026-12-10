@@ -21,9 +21,7 @@ The public [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/ta
 
 ## Understand the stable scope
 
-The release scope covers the server, Admin, Dashboard and the project template. The optional mobile client is experimental. The recorded earlier Android acceptance used an x86_64 emulator; it is not a claim of physical-device acceptance for the current release.
-
-The release checks include mobile automated tests and Android/iOS bundle exports. Physical devices, the iOS simulator and closed-app remote push delivery require their own validation. See [Android](mobile-android.md) and [iOS](mobile-ios.md) for distinct setup paths.
+The optional mobile client remains experimental. At the preview revision, the [Android emulator](mobile-android.md) exercised sign-in against a disposable backend. The [iOS Simulator](mobile-ios.md) reached the English sign-in form. Authenticated iOS journeys, physical devices and closed-app notifications need separate verification.
 
 PDF printing requires a supported sandboxed Chromium environment. The private worker is an experimental deployment option, and its AWS deployment is unverified. These constraints belong to the installation decision, not only the release announcement.
 

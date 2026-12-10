@@ -263,3 +263,5 @@ html:not(.light) :is(.m13,.m15) .badge img,html:not(.light) .white-mark{filter:i
 @keyframes gs-sheet{33%{transform:translateY(-2px) rotate(2deg)}67%{transform:translateY(1px) rotate(-1deg)}}
 @keyframes gs-node{33%{transform:rotate(3deg)}67%{transform:translateY(-3px) rotate(-3deg)}}
 @keyframes gs-octocat{33%{transform:translateY(-3px) rotate(4deg)}67%{transform:rotate(-3deg)}}
+#tour p a,#modules p a{text-decoration:underline;text-underline-offset:.18em}
+.advance{min-width:1.35em;min-height:1.35em}

@@ -7,7 +7,7 @@ order: 60
 
 ## Read the existing evidence correctly
 
-The optional mobile client is experimental. The release workflow exports an iOS bundle and the mobile README records automated session checks, but it does not record a verified iOS Simulator or physical-device run. Bundle export validates packaging; native installation and user interaction require separate evidence. The steps below describe that verification on your own Mac.
+The optional mobile client is experimental. For preview revision `e964163`, the [iOS Simulator job](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265445/job/149441579681) built and installed an unsigned Release app on a simulated iPhone 17 running iOS 26.4. It launched the app and checked the English sign-in form. The app declares Arabic and English. Verify the Arabic layout, authenticated workflows, signing, physical devices and push delivery separately. The steps below explain how to test on a Mac.
 
 Use `g new AcmeDesk --mobile` to include the client in a generated project. Start its backend using [Quick start](quickstart.md) before checking authenticated screens.
 

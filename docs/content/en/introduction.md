@@ -37,8 +37,11 @@ For example, [workflows](workflows.md) explains approvals and delegation; [ticke
 
 After completing [prerequisites](prerequisites.md), use the CLI to create a project with your solution name:
 
+Use a fresh .NET profile for the published pair. If you have other templates, [check the active version](project-generation.md) before generating your project.
+
 ```sh
 dotnet tool install --global GhaylStack.CLI --version 1.0.2
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 g new MyCompany
 ```
 

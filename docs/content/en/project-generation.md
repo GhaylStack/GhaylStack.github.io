@@ -11,12 +11,13 @@ These commands use the published 1.0.2 packages. To inspect the 1.1.0 preview, f
 
 Use `g` for guided creation and development setup. Use `dotnet new` when you want the template engine directly, including its contact and mail parameters. Both generate files from the GhaylStack template. A Git clone instead creates a working copy of GhaylStack itself.
 
+Use a fresh .NET profile for this example. The public CLI can reuse a newer template or a local folder installation. After the two install commands, check the CLI with `g --version`. Run `dotnet new uninstall` without arguments to list installed templates. Before running `g new`, verify that the CLI and the only GhaylStack template are both version 1.0.2. Keep other versions in a separate profile.
+
 ```sh
 dotnet tool install --global GhaylStack.CLI --version 1.0.2
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 g new MyCompany --non-interactive
 ```
-
-For a reproducible template selection, install version 1.0.2 explicitly before generation. The CLI accepts an already-installed compatible or newer template; it does not downgrade it.
 
 ## Use the template directly
 

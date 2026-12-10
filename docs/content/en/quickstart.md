@@ -50,8 +50,11 @@ This checkout selects the preview. For the public release, use `git checkout v1.
 
 For a new default application:
 
+Use a fresh .NET profile for the published pair. If you have other templates, [check the active version](project-generation.md) before generating your project.
+
 ```sh
 dotnet tool install --global GhaylStack.CLI --version 1.0.2
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 g new MyCompany
 cd MyCompany
 dotnet build src/MyCompany.slnx -c Release

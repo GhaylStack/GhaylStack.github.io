@@ -33,7 +33,10 @@ bind('filter',(i,b)=>all('[data-group]').forEach(c=>c.hidden=!!i&&tr(c.dataset.g
 bind('layer',i=>$('#explain').innerHTML='<small>'+L('Layer ','الطبقة ')+'0'+(i+1)+' / 04</small><h3>'+tr(layers[i][0])+'</h3><p>'+tr(layers[i][1])+'</p>');$('[data-layer]').click();
 all('.copy').forEach(b=>b.onclick=async()=>{let p=b.nextElementSibling;try{await navigator.clipboard.writeText(p.textContent);b.textContent=L('Copied','تم النسخ')}catch{getSelection().selectAllChildren(p);b.textContent=L('Selected · copy manually','تم التحديد، انسخ يدويًا')}setTimeout(()=>b.textContent=L('Copy','نسخ'),2200)});
 const icon=body=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'+body+'</svg>';
-$('#search').innerHTML=icon('<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>')+' <kbd>Ctrl K</kbd>';
+$('#search').innerHTML=icon('<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>')+' <kbd dir="ltr"></kbd>';
+const searchShortcut=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K';
+$('#search kbd').textContent=searchShortcut;
+$('#search').setAttribute('aria-label',L('Search documentation','البحث في التوثيق')+' '+searchShortcut);
 function drawTheme(){$('#theme').innerHTML=icon(light?'<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')}
 drawTheme();$('#theme').addEventListener('click',drawTheme);
 const parts=[['Admin','Dashboard','Android','iOS target'],['Tenant','Identity','Permissions'],['Workflows','Tickets','Reporting','+ 10 modules'],['PostgreSQL','Valkey','RustFS']];

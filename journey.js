@@ -26,9 +26,9 @@ section.innerHTML='<small>GHAYLSTACK &nbsp; / &nbsp; '+t('WORKSPACE','مساحة
 function select(i){const d=data[i];section.querySelectorAll('[data-sc]').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));q('#scDetail').innerHTML='<h3>'+d[3]+'</h3><p>'+d[4]+'</p><a href="'+docsBase+d[1]+'/">'+d[5]+' '+arrow+'</a>';const image=q('.scShot img');image.src=asset('a/'+d[0]+'.webp');image.alt=d[2];q('.scShot span').textContent=t('Enlarge screenshot','تكبير الصورة')+' ↗';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:290})}
 section.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>select(+b.dataset.sc));select(0);
 q('.scShot').onclick=()=>{let a=q('#zoom img'),b=q('.scShot img');a.src=b.src;a.alt=b.alt;q('#zoom').showModal()};
-const pause=document.createElement('button');pause.className='motionToggle';pause.setAttribute('aria-label',t('Pause decorative motion','إيقاف الحركات الزخرفية'));pause.title=pause.getAttribute('aria-label');q('#technology h2').after(pause);
+const pause=document.createElement('button');pause.className='motionToggle';q('#technology h2').after(pause);
 let stopped=matchMedia('(prefers-reduced-motion: reduce)').matches;try{stopped=stopped||localStorage.ghaylStill==='1'}catch{}
-function motion(){document.body.classList.toggle('still',stopped);pause.textContent=stopped?t('Resume motion','تشغيل الحركات'):t('Pause motion','إيقاف الحركات');pause.title=pause.textContent;pause.setAttribute('aria-label',pause.textContent)}
+function motion(){document.body.classList.toggle('still',stopped);pause.textContent=stopped?t('Resume motion','تشغيل الحركات'):t('Pause motion','إيقاف الحركات')}
 pause.onclick=()=>{stopped=!stopped;try{localStorage.ghaylStill=stopped?'1':'0'}catch{}motion()};motion();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){pause.disabled=true;pause.textContent=t('Reduced motion follows your device','الحركة مخفّضة حسب إعداد جهازك')}
 // Keep these rules aligned with the CLI's ProjectNameValidator and GhaylConstants.

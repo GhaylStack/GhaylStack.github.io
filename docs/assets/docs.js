@@ -56,7 +56,11 @@
   }));
 
   const shortCutHint = $('.header-search kbd');
-  if (shortCutHint && !/Mac|iPhone|iPad/.test(navigator.platform)) shortCutHint.textContent = 'Ctrl K';
+  if (shortCutHint) {
+    if (!/Mac|iPhone|iPad/.test(navigator.platform)) shortCutHint.textContent = 'Ctrl K';
+    const button = shortCutHint.closest('button');
+    button.setAttribute('aria-label', button.querySelector('span').textContent + ' ' + shortCutHint.textContent);
+  }
 
   const dialog = $('#doc-search'), input = $('#search-input'), results = $('#search-results'), status = $('#search-status');
   let catalog = null, pendingCatalog = null, opener = null, debounce;

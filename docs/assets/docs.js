@@ -55,6 +55,9 @@
     setTimeout(() => { text.textContent = labels.copy; }, 2200);
   }));
 
+  const shortCutHint = $('.header-search kbd');
+  if (shortCutHint && !/Mac|iPhone|iPad/.test(navigator.platform)) shortCutHint.textContent = 'Ctrl K';
+
   const dialog = $('#doc-search'), input = $('#search-input'), results = $('#search-results'), status = $('#search-status');
   let catalog = null, pendingCatalog = null, opener = null, debounce;
   function normalize(s) {
@@ -109,6 +112,11 @@
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (dialog.open) dialog.close(); else openSearch(); }
     if (!dialog.open) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      dialog.close();
+      return;
+    }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       const links = Array.from(results.querySelectorAll('a')), at = links.indexOf(document.activeElement);
       if (!links.length) return;

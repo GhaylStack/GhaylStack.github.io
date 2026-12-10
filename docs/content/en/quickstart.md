@@ -46,6 +46,14 @@ dotnet run --project src/Host/GhaylStack.AppHost --launch-profile https
 
 This checkout selects the preview. For the public release, use `git checkout v1.0.2` instead. The browser installation is for PDF printing; consult [PDF rendering](pdf.md) for Linux dependencies and runtime identity requirements.
 
+If the preview build reports `MSB5002` because the first Aspire CLI restore through DNX exceeded 120 seconds, run this command from the checkout with the same .NET profile.
+
+```sh
+dotnet dnx --yes aspire.cli@17.0.1 -- --version
+```
+
+Once it prints the version, retry the failed build. If the restore fails, check access to your configured NuGet feeds and read the restore error.
+
 ## Generate an application with published 1.0.2
 
 For a new default application:

@@ -47,6 +47,10 @@ pwsh src/Host/GhaylStack.Api/bin/Release/net11.0/playwright.ps1 install chromium
 dotnet run --project src/Host/GhaylStack.AppHost --launch-profile https
 </code></pre></div>
 <p>تختار هذه الخطوات مصدر المعاينة. لاستخدام الإصدار المنشور اختر <code dir="ltr">git checkout v1.0.2</code> بدلًا من ذلك. تثبيت المتصفح مخصص لطباعة PDF؛ راجع <a href="/docs/ar/pdf/">دليل الطباعة</a> لمكتبات Linux وحساب التشغيل المناسب.</p>
+<p>إذا ظهر الخطأ <code dir="ltr">MSB5002</code> عند بناء المعاينة لأن جلب أداة Aspire لأول مرة عبر DNX تجاوز مهلة 120 ثانية، فنفّذ الأمر التالي من جذر المستودع وبملف مستخدم .NET نفسه.</p>
+<div class="code-block"><div class="code-toolbar"><span dir="ltr">sh</span><button type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v14h2"/></svg><span>نسخ</span></button></div><pre tabindex="0" dir="ltr"><code class="language-sh">dotnet dnx --yes aspire.cli@17.0.1 -- --version
+</code></pre></div>
+<p>بعد ظهور رقم الإصدار أعد تنفيذ أمر البناء الذي تعثّر. إذا تعذّر جلب الأداة، راجع رسالة الخطأ وتحقّق من إمكانية الوصول إلى مصادر NuGet المضبوطة.</p>
 <h2 id="إنشاء-تطبيق-بالإصدار-المنشور-102">إنشاء تطبيق بالإصدار المنشور 1.0.2</h2>
 <p>لإنشاء تطبيق بالخيارات الافتراضية:</p>
 <p>استخدم ملف مستخدم جديدًا لتثبيت الحزمتين المنشورتين. إذا سبق أن ثبّتّ قوالب أخرى، <a href="/docs/ar/project-generation/">فتحقّق من الإصدار المستخدم</a> قبل توليد المشروع.</p>

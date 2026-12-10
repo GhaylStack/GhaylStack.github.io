@@ -37,6 +37,8 @@ For example, [workflows](workflows.md) explains approvals and delegation; [ticke
 
 After completing [prerequisites](prerequisites.md), use the CLI to create a project with your solution name:
 
+**The default 1.0.2 build can fail NuGet audit.** Keep auditing enabled. [See the advisories and preview setup](quickstart.md).
+
 Use a fresh .NET profile for the published pair. If you have other templates, [check the active version](project-generation.md) before generating your project.
 
 ```sh

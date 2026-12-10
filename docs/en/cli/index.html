@@ -9,6 +9,7 @@
 <p>The install commands below select public 1.0.2. Use <code dir="ltr">run-local.cmd</code> on Windows or start AppHost as shown in <a href="/docs/en/quickstart/">quickstart</a>.</p>
 <h2 id="install-and-inspect-the-tool">Install and inspect the tool</h2>
 <p>The package is <code dir="ltr">GhaylStack.CLI</code>; its executable is <code dir="ltr">g</code>. This documented CLI version targets .NET 11 and is separate from the project-template package.</p>
+<p><strong>The default 1.0.2 build can fail NuGet audit.</strong> Keep auditing enabled. <a href="/docs/en/quickstart/">See the advisories and preview setup</a>.</p>
 <p>Use a fresh .NET profile for the published pair. If you have other templates, <a href="/docs/en/project-generation/">check the active version</a> before generating your project.</p>
 <div class="code-block"><div class="code-toolbar"><span dir="ltr">sh</span><button type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v14h2"/></svg><span>Copy</span></button></div><pre tabindex="0" dir="ltr"><code class="language-sh">dotnet tool install --global GhaylStack.CLI --version 1.0.2
 dotnet new install GhaylStack.NET.StarterKit@1.0.2

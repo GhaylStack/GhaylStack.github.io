@@ -11,6 +11,8 @@ The 1.1.0 preview follows [this source revision](https://github.com/GhaylStack/g
 
 The public [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2), [CLI on NuGet](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) and [template on NuGet](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) are **1.0.2**. Use the public commands below to install that version. Updating the CLI leaves existing generated projects unchanged.
 
+**The default 1.0.2 build can fail NuGet audit.** Keep auditing enabled. [See the advisories and preview setup](quickstart.md).
+
 ## Preview dependencies
 
 | Component | Preview version |

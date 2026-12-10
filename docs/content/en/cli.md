@@ -15,6 +15,8 @@ The install commands below select public 1.0.2. Use `run-local.cmd` on Windows o
 
 The package is `GhaylStack.CLI`; its executable is `g`. This documented CLI version targets .NET 11 and is separate from the project-template package.
 
+**The default 1.0.2 build can fail NuGet audit.** Keep auditing enabled. [See the advisories and preview setup](quickstart.md).
+
 Use a fresh .NET profile for the published pair. If you have other templates, [check the active version](project-generation.md) before generating your project.
 
 ```sh

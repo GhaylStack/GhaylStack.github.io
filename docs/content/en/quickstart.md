@@ -5,6 +5,8 @@ section: "getting-started"
 order: 3
 ---
 
+**The default 1.0.2 build can fail NuGet audit.** Keep auditing enabled. [Review the build warning](#generate-an-application-with-published-102).
+
 ## Watch the steps or try it now
 
 Watch the [one-minute setup explanation](/start/?lang=en), with copyable commands and a complete transcript. Or open the [interactive demo](/demo/?lang=en) without installing or signing in: tickets, approvals, a catalog and workspace branding with sample data. The demo runs in your browser and saves changes locally; it has no live API or database. The video duration describes the explanation, while first installation time depends on your computer and connection.
@@ -56,7 +58,7 @@ Once it prints the version, retry the failed build. If the restore fails, check 
 
 ## Generate an application with published 1.0.2
 
-For a new default application:
+**Build warning for 1.0.2.** The published packages generated a project, but its clean default build stopped when NuGet audit reported [NU1902](https://github.com/advisories/GHSA-47j5-f64q-w7xc) and [NU1903](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) as errors. Keep auditing enabled. To try the updated dependencies, [run the e964163 source preview](#run-the-110-preview-from-source).
 
 Use a fresh .NET profile for the published pair. If you have other templates, [check the active version](project-generation.md) before generating your project.
 

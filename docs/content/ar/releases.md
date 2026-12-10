@@ -11,6 +11,8 @@ order: 2
 
 الإصدار المنشور على [GitHub](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2) وعلى NuGet لكل من [الأداة](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) و[القالب](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) هو **1.0.2**. استخدم أوامر التثبيت أدناه للحصول عليه. تبقى ملفات المشاريع المولّدة سابقًا كما هي عند تحديث الأداة.
 
+**قد يتوقّف بناء الإصدار 1.0.2 عند تدقيق NuGet.** أبقِ التدقيق مفعّلًا. [راجع التنبيهين وطريقة تشغيل المعاينة](quickstart.md).
+
 ## اعتماديات المعاينة
 
 | المكوّن | إصدار المعاينة |

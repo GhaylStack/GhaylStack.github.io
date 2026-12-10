@@ -52,6 +52,7 @@
 <p>For example, <a href="/docs/en/workflows/">workflows</a> explains approvals and delegation; <a href="/docs/en/tickets/">tickets</a> explains service work; <a href="/docs/en/reporting/">reporting</a> explains scoped reports. Your application still defines the business connection between an approved request and a ticket. The presence of both modules does not automatically create that integration.</p>
 <h2 id="start-an-independent-application">Start an independent application</h2>
 <p>After completing <a href="/docs/en/prerequisites/">prerequisites</a>, use the CLI to create a project with your solution name:</p>
+<p><strong>The default 1.0.2 build can fail NuGet audit.</strong> Keep auditing enabled. <a href="/docs/en/quickstart/">See the advisories and preview setup</a>.</p>
 <p>Use a fresh .NET profile for the published pair. If you have other templates, <a href="/docs/en/project-generation/">check the active version</a> before generating your project.</p>
 <div class="code-block"><div class="code-toolbar"><span dir="ltr">sh</span><button type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v14h2"/></svg><span>Copy</span></button></div><pre tabindex="0" dir="ltr"><code class="language-sh">dotnet tool install --global GhaylStack.CLI --version 1.0.2
 dotnet new install GhaylStack.NET.StarterKit@1.0.2

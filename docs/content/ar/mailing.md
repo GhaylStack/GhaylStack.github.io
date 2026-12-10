@@ -48,8 +48,8 @@ order: 50
 
 ## مراجع التنفيذ
 
-- [Mail options](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Mailing/MailOptions.cs)
-- [Provider registration](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Mailing/Extensions.cs)
-- [Message contract](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Mailing/MailRequest.cs)
-- [HTML helpers](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Mailing/HtmlEmail.cs)
-- [Frontend-origin validation](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Web/Extensions.cs)
+- [Mail options](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Mailing/MailOptions.cs)
+- [Provider registration](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Mailing/Extensions.cs)
+- [Message contract](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Mailing/MailRequest.cs)
+- [HTML helpers](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Mailing/HtmlEmail.cs)
+- [Frontend-origin validation](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Web/Extensions.cs)

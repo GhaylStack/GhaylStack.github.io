@@ -38,7 +38,7 @@ For example, [workflows](workflows.md) explains approvals and delegation; [ticke
 After completing [prerequisites](prerequisites.md), use the CLI to create a project with your solution name:
 
 ```sh
-dotnet tool install --global GhaylStack.CLI --version 1.0.0
+dotnet tool install --global GhaylStack.CLI --version 1.0.2
 g new MyCompany
 ```
 
@@ -46,10 +46,10 @@ This creates a new application directory. It does not rename an existing checkou
 
 ## Understand the documented release
 
-These guides follow source revision `0c3f240`, with the server and template at version 1.0.1 and the CLI at 1.0.0. The server, web applications and template are the stable release scope. The optional mobile client is experimental; Android and iOS verification have different limits, documented in [release status](releases.md).
+The source links follow the 1.1.0 preview. The public CLI and template are both 1.0.2. Mobile remains experimental. See [releases](releases.md) before choosing a version.
 
 A useful first acceptance check is to sign into Admin with the root account, then open Acme and Globex in separate browser profiles. Confirm the selected tenant, change the interface language and inspect a module you plan to extend. Completing that exercise establishes a working development environment, not production acceptance.
 
 ## Sources and next steps
 
-[Platform README](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README.md), [release limitations](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/KNOWN-LIMITATIONS.md) and [API composition](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/Program.cs) establish the scope above. Continue with [prerequisites](prerequisites.md), or follow [add a feature](add-feature.md) after your first successful run.
+[Platform README](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/README.md), [release limitations](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/KNOWN-LIMITATIONS.md) and [API composition](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Host/GhaylStack.Api/Program.cs) establish the scope above. Continue with [prerequisites](prerequisites.md), or follow [add a feature](add-feature.md) after your first successful run.

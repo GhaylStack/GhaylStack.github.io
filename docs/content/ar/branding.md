@@ -49,9 +49,9 @@ order: 30
 
 ## مراجع التنفيذ
 
-- [محرر الهوية وطلبات الحفظ](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/src/pages/settings/branding.tsx)
-- [استعلام الهوية ودورة تطبيق CSS](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/src/components/theme/use-tenant-branding.ts)
-- [عقود البيانات وطلبات API](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/src/api/tenants.ts)
-- [التحقق من الصور وتجهيز الرفع](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/src/lib/branding-assets.ts)
-- [إعدادات وقت التشغيل](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/src/env.ts)
-- [التحقق من الهوية في الخادم](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Multitenancy/Modules.Multitenancy/Features/v1/UpdateTenantTheme/UpdateTenantThemeCommandValidator.cs)
+- [محرر الهوية وطلبات الحفظ](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/clients/dashboard/src/pages/settings/branding.tsx)
+- [استعلام الهوية ودورة تطبيق CSS](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/clients/dashboard/src/components/theme/use-tenant-branding.ts)
+- [عقود البيانات وطلبات API](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/clients/dashboard/src/api/tenants.ts)
+- [التحقق من الصور وتجهيز الرفع](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/clients/dashboard/src/lib/branding-assets.ts)
+- [إعدادات وقت التشغيل](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/clients/dashboard/src/env.ts)
+- [التحقق من الهوية في الخادم](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Multitenancy/Modules.Multitenancy/Features/v1/UpdateTenantTheme/UpdateTenantThemeCommandValidator.cs)

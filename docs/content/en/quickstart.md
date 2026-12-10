@@ -18,9 +18,7 @@ In **v1.0.2**, Windows users can run `run-local.cmd` from CMD or `.\run-local.ps
 .\run-local.ps1 -TrustDevCertificate
 ```
 
-The default web URLs are **http://localhost:5173** (Admin) and **http://localhost:5174** (Dashboard). Aspire runs at **https://localhost:15888**; obtain the API's actual HTTPS URL from Aspire. `-WebHttps` optionally uses HTTPS for Vite. Development uploads to RustFS over signed HTTP can be blocked as mixed content; use the [production Caddy HTTPS proxy](deployment.md) for complete TLS. See [Windows troubleshooting](https://github.com/GhaylStack/ghaylstack/blob/v1.0.2/docs/WINDOWS-LOCAL.md).
-
-For a **verified GitHub release asset** before NuGet.org indexing is complete, download the signed-off `.nupkg` packages from the release page and install them from a trusted local directory. This avoids assuming the NuGet gallery has already listed the same version.
+The default web URLs are **http://localhost:5173** (Admin) and **http://localhost:5174** (Dashboard). Aspire runs at **https://localhost:15888**; obtain the API's actual HTTPS URL from Aspire. `-WebHttps` optionally uses HTTPS for Vite. Development uploads to RustFS over signed HTTP can be blocked as mixed content; use the [production Caddy HTTPS proxy](deployment.md) for complete TLS. See [Windows troubleshooting](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/docs/WINDOWS-LOCAL.md).
 
 ## Choose the correct project paths
 
@@ -33,12 +31,12 @@ Complete [prerequisites](prerequisites.md) and start Docker. The two paths below
 
 A source clone retains GhaylStack names. Use [project generation](project-generation.md) when you want your own application names. All following commands run from the corresponding project root.
 
-## Run a source checkout
+## Run the 1.1.0 preview from source
 
 ```sh
 git clone https://github.com/GhaylStack/ghaylstack.git
 cd ghaylstack
-git checkout v1.0.2
+git checkout --detach e9641636f591ae10d983db847f6fe73fd10736d5
 npm ci --prefix clients/admin
 npm ci --prefix clients/dashboard
 dotnet build src/GhaylStack.slnx -c Release
@@ -46,9 +44,9 @@ pwsh src/Host/GhaylStack.Api/bin/Release/net11.0/playwright.ps1 install chromium
 dotnet run --project src/Host/GhaylStack.AppHost --launch-profile https
 ```
 
-The tag selects the documented release rather than whatever the default branch later contains. The browser installation is for PDF printing; consult [PDF rendering](pdf.md) for Linux dependencies and runtime identity requirements.
+This checkout selects the preview. For the public release, use `git checkout v1.0.2` instead. The browser installation is for PDF printing; consult [PDF rendering](pdf.md) for Linux dependencies and runtime identity requirements.
 
-## Run a generated application
+## Generate an application with published 1.0.2
 
 For a new default application:
 
@@ -79,4 +77,4 @@ Stop AppHost with `Ctrl+C`. Data volumes persist, and the default container life
 
 ## Sources and next steps
 
-[Startup graph](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.AppHost/AppHost.cs), [generated README](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README-template.md) and [health endpoints](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). Continue to [configuration](configuration.md) or [add a feature](add-feature.md).
+[Startup graph](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Host/GhaylStack.AppHost/AppHost.cs), [generated README](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/README-template.md) and [health endpoints](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). Continue to [configuration](configuration.md) or [add a feature](add-feature.md).

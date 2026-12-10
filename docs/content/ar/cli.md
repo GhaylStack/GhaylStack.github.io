@@ -5,17 +5,23 @@ section: "reference"
 order: 1
 ---
 
+## التشغيل بأداة المعاينة
+
+تضيف معاينة 1.1.0 الأمر `g run`. عند استخدام أداة المعاينة المطابقة مع مشروع Aspire، تحقّق من المسار بالأمر `g run MyCompany --dry-run` ثم شغّل `g run MyCompany`. أوقف التشغيل بالضغط على Ctrl+C. تحفظ المشاريع الجديدة في المعاينة مفتاح توقيع التطوير في ملف API المستبعد من Git باسم `appsettings.Development.local.json`. أبقِه وملف Compose المسمّى `.env` خاصّين.
+
+تثبّت الأوامر التالية الإصدار المنشور 1.0.2. استخدم `run-local.cmd` على Windows أو شغّل AppHost وفق [دليل البدء](quickstart.md).
+
 ## تثبيت الأداة وفحصها
 
 اسم الحزمة هو `GhaylStack.CLI`، والأمر التنفيذي هو `g`. تستهدف النسخة الموثقة .NET 11، وهي حزمة مستقلة عن حزمة قالب المشاريع.
 
 ```sh
-dotnet tool install --global GhaylStack.CLI --version 1.0.0
+dotnet tool install --global GhaylStack.CLI --version 1.0.2
 g --help
 g info
 ```
 
-إذا كانت الأداة مثبتة، استخدم `dotnet tool update --global GhaylStack.CLI --version 1.0.0` لاختيار هذه النسخة. يعرض `g info` إصدار الأداة والقالب وSDK، ويحاول الاستعلام عن إصدارات NuGet. تعذر الاستعلام عبر الشبكة لا يعني أن التثبيت المحلي معطل.
+إذا كانت الأداة مثبتة، استخدم `dotnet tool update --global GhaylStack.CLI --version 1.0.2` لاختيار هذه النسخة. يعرض `g info` إصدار الأداة والقالب وSDK، ويحاول الاستعلام عن إصدارات NuGet. تعذر الاستعلام عبر الشبكة لا يعني أن التثبيت المحلي معطل.
 
 ## إنشاء تطبيق
 
@@ -42,7 +48,7 @@ g new MobileDesk --mobile --skip-install
 
 ## ما الذي ينفذه أمر الإنشاء؟
 
-يتأكد الأمر من وجود قالب بإصدار 1.0.1 على الأقل، ويحتفظ بتثبيت أحدث أو تثبيت محلي. ثم يولد المشروع وأسرار التطوير وملف Compose `.env`، ويحاول تثبيت حزم npm وتهيئة Git، ويعرض الخطوات التالية.
+يتأكد الأمر من وجود قالب متوافق، ويحتفظ بتثبيت أحدث أو تثبيت محلي. ثم يولد المشروع وأسرار التطوير وملف Compose `.env`، ويحاول تثبيت حزم npm وتهيئة Git، ويعرض الخطوات التالية.
 
 قد يظهر فشل npm كتحذير دون أن يفشل `g new` كله. اقرأ المخرجات ونفّذ `npm ci` يدويًا عند الحاجة. نجاح التوليد يعني إنشاء الملفات؛ وتبقى عملية البناء والترحيل والتحقق من التطبيق خطوات مستقلة في [التشغيل السريع](quickstart.md).
 
@@ -62,4 +68,4 @@ g doctor
 
 ## المصادر
 
-[تسجيل الأوامر](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Program.cs)، و[الإنشاء](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/NewCommand.cs)، و[الفحص](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/DoctorCommand.cs)، و[التحديث](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/UpdateCommand.cs)، و[هوية الحزمة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/GhaylStack.CLI.csproj).
+[تسجيل الأوامر](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Program.cs)، و[الإنشاء](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Commands/NewCommand.cs)، و[الفحص](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Commands/DoctorCommand.cs)، و[التحديث](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Commands/UpdateCommand.cs)، و[هوية الحزمة](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/GhaylStack.CLI.csproj).

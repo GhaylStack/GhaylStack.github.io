@@ -43,7 +43,7 @@
   };
   const cards = [
     ['run', base + 'quickstart/', t('Quick start', 'البدء السريع'), t('Install dependencies, start the services and verify your first sign-in.', 'ثبّت التبعيات وشغّل الخدمات وتحقق من أول تسجيل دخول.')],
-    ['book', base, t('Documentation', 'التوثيق'), t('51 practical guides covering the platform from setup to production.', '٥١ دليلًا عمليًا تغطي المنصة من الإعداد إلى النشر.')],
+    ['book', base, t('Documentation', 'التوثيق'), t('Preview the 1.1.0 source in 51 guides. Public packages remain at 1.0.2.', 'استكشف مصدر المعاينة 1.1.0 في ٥١ دليلًا. الإصدار المنشور للحزم هو 1.0.2.')],
     ['code', base + 'add-feature/', t('Your first feature', 'ميزتك الأولى'), t('Follow a feature through its contract, handler, permissions and interface.', 'تتبّع الميزة من العقد والمعالج إلى الصلاحيات والواجهة.')],
     ['box', base + '#section-modules', t('Platform modules', 'وحدات المنصة'), t('Understand each module’s API, permissions, data and failure cases.', 'افهم واجهات كل وحدة وصلاحياتها وبياناتها وحالات الخطأ.')],
     ['layers', base + 'architecture/', t('Architecture', 'المعمارية'), t('Trace requests, tenant isolation, persistence and background work.', 'تتبّع الطلبات وعزل المؤسسات وحفظ البيانات والعمل الخلفي.')],

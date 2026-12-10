@@ -5,17 +5,23 @@ section: "reference"
 order: 1
 ---
 
+## Launch with the preview CLI
+
+The 1.1.0 preview adds `g run`. With the matching preview tool and an Aspire project, use `g run MyCompany --dry-run` to check the target, then `g run MyCompany`. Stop with Ctrl+C. New preview projects keep the development signing key in the ignored API file `appsettings.Development.local.json`. Keep it and the Compose `.env` private.
+
+The install commands below select public 1.0.2. Use `run-local.cmd` on Windows or start AppHost as shown in [quickstart](quickstart.md).
+
 ## Install and inspect the tool
 
 The package is `GhaylStack.CLI`; its executable is `g`. This documented CLI version targets .NET 11 and is separate from the project-template package.
 
 ```sh
-dotnet tool install --global GhaylStack.CLI --version 1.0.0
+dotnet tool install --global GhaylStack.CLI --version 1.0.2
 g --help
 g info
 ```
 
-If the tool is already installed, use `dotnet tool update --global GhaylStack.CLI --version 1.0.0` to select this version. `g info` displays the installed CLI, installed template and SDK, and attempts NuGet version lookups. An unavailable online lookup does not establish that your local installation is broken.
+If the tool is already installed, use `dotnet tool update --global GhaylStack.CLI --version 1.0.2` to select this version. `g info` displays the installed CLI, installed template and SDK, and attempts NuGet version lookups. An unavailable online lookup does not establish that your local installation is broken.
 
 ## Create an application
 
@@ -42,7 +48,7 @@ Unknown options are rejected. Template-engine switches such as `--frontend false
 
 ## Know what creation performs
 
-The command ensures a template of at least 1.0.1 is installed, preserves a newer or local template installation, generates the project, and creates development secrets and a Compose `.env`. It attempts npm installation and Git initialization, then prints next steps.
+The command ensures a compatible template is installed, preserves a newer or local template installation, generates the project, and creates development secrets and a Compose `.env`. It attempts npm installation and Git initialization, then prints next steps.
 
 An npm failure is reported as a warning and does not necessarily make `g new` fail. Read the output and run `npm ci` manually where required. Generation succeeds when files are created; compilation, migrations and application acceptance remain separate steps in [quick start](quickstart.md).
 
@@ -62,4 +68,4 @@ A shell alias may already occupy `g`. Inspect command resolution in your shell, 
 
 ## Sources
 
-[Command registration](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Program.cs), [new](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/NewCommand.cs), [doctor](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/DoctorCommand.cs), [update](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/UpdateCommand.cs) and [package identity](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/GhaylStack.CLI.csproj).
+[Command registration](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Program.cs), [new](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Commands/NewCommand.cs), [doctor](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Commands/DoctorCommand.cs), [update](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Commands/UpdateCommand.cs) and [package identity](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/GhaylStack.CLI.csproj).

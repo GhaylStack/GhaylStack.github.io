@@ -56,7 +56,7 @@ docker compose -f docker-compose.yml -f docker-compose.https.yml logs -f caddy
 
 يصدر Caddy الشهادات ويجددها ويوجه HTTP إلى HTTPS، وتبقى منافذ الخدمات الخلفية على `127.0.0.1`، ويثق الخادم بعنوان البروكسي المحدد فقط. اضبط CORS للدومينات الصحيحة وحافظ على ترويسة `Host` لطلبات S3 الموقعة. لا تستخدم شهادات التطوير أو بيانات التجربة في الإنتاج، واختبر رفع الملفات وWebSocket والنسخ الاحتياطي.
 
-[دليل Caddy وHTTPS الكامل](https://github.com/GhaylStack/ghaylstack/blob/v1.0.2/docs/DEPLOY-HTTPS.md). لا يشمل أرشيف 1.0.1 القديم هذه الملفات؛ يحتاج بروكسي خارجيًا.
+[دليل Caddy وHTTPS الكامل](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/docs/DEPLOY-HTTPS.md). لا يشمل أرشيف 1.0.1 القديم هذه الملفات؛ يحتاج بروكسي خارجيًا.
 
 ## تحقق وحدّث بصورة مقصودة
 
@@ -66,4 +66,4 @@ docker compose -f docker-compose.yml -f docker-compose.https.yml logs -f caddy
 
 ## المصادر والأدلة المرتبطة
 
-[خدمات Compose](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/deploy/docker/docker-compose.yml)، و[قالب المتغيرات](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/deploy/docker/.env.example)، و[صورة API](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/Dockerfile)، و[المهاجر](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.DbMigrator/Program.cs). تابع إلى [تجهيز الإنتاج](production.md) و[الترحيلات](migrations.md) و[المراقبة](observability.md).
+[خدمات Compose](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/deploy/docker/docker-compose.yml)، و[قالب المتغيرات](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/deploy/docker/.env.example)، و[صورة API](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Host/GhaylStack.Api/Dockerfile)، و[المهاجر](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Host/GhaylStack.DbMigrator/Program.cs). تابع إلى [تجهيز الإنتاج](production.md) و[الترحيلات](migrations.md) و[المراقبة](observability.md).

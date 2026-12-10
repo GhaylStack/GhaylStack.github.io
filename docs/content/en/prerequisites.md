@@ -5,13 +5,19 @@ section: "getting-started"
 order: 2
 ---
 
+## Choose the container engine
+
+Native Linux Docker Engine is the tested route without Desktop. If Podman is also installed, run `export ASPIRE_CONTAINER_RUNTIME=docker` in the launch shell. On Windows, Docker Desktop in Linux mode requires eligibility under its license. Check your organization’s terms. A standalone Engine inside WSL2 still needs runtime verification.
+
+On Windows, use a short project and NuGet cache path. If MSBuild reports MSB3106 for an existing assembly deep in the cache, point `NUGET_PACKAGES` at a short writable directory for this shell, restore again and rebuild.
+
 ## Match the checked-in tool versions
 
 Run version checks from the repository root. The selected .NET SDK depends on the nearest `global.json`; a successful check in another directory may select a different SDK.
 
 | Tool | Requirement for this revision | Verify |
 | --- | --- | --- |
-| .NET SDK | `11.0.100`, with `latestPatch` roll-forward and prereleases disabled | `dotnet --version` |
+| .NET SDK | `11.0.101`, with `latestPatch` roll-forward and prereleases disabled | `dotnet --version` |
 | Node.js | Client manifests allow `^20.19.0 \|\| >=22.13.0`; use a maintained compatible LTS | `node --version` |
 | npm | Available with Node; use the checked-in lockfiles | `npm --version` |
 | Git | Required for cloning and normal contribution workflow | `git --version` |
@@ -58,4 +64,4 @@ Expected preparation results are a matching SDK, a responding Docker daemon and 
 
 ## Sources
 
-[SDK selection](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/global.json), [Admin manifest](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/admin/package.json), [Dashboard manifest](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/package.json), [central packages](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Directory.Packages.props), [doctor checks](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/DoctorCommand.cs) and [PostgreSQL recipe guide](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/deploy/docker/postgres/README.md).
+[SDK selection](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/global.json), [Admin manifest](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/clients/admin/package.json), [Dashboard manifest](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/clients/dashboard/package.json), [central packages](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Directory.Packages.props), [doctor checks](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Commands/DoctorCommand.cs) and [PostgreSQL recipe guide](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/deploy/docker/postgres/README.md).

@@ -18,7 +18,7 @@ order: 3
 .\run-local.ps1 -TrustDevCertificate
 ```
 
-الروابط الافتراضية: [Admin](http://localhost:5173) لإدارة المنصة، و[Dashboard](http://localhost:5174) لعمل المؤسسة، و[Aspire](https://localhost:15888) عبر HTTPS؛ تجد عنوان API الفعلي داخل Aspire. يُفعّل `-WebHttps` تشفير واجهتي Vite اختياريًا، لكن روابط RustFS المحلية الموقعة عبر HTTP قد يُحظر استخدامها. استخدم [نشر Caddy](deployment.md) لتشفير جميع الخدمات. [دليل Windows وحل المشكلات](https://github.com/GhaylStack/ghaylstack/blob/v1.0.2/docs/WINDOWS-LOCAL.md).
+الروابط الافتراضية: [Admin](http://localhost:5173) لإدارة المنصة، و[Dashboard](http://localhost:5174) لعمل المؤسسة، و[Aspire](https://localhost:15888) عبر HTTPS؛ تجد عنوان API الفعلي داخل Aspire. يُفعّل `-WebHttps` تشفير واجهتي Vite اختياريًا، لكن روابط RustFS المحلية الموقعة عبر HTTP قد يُحظر استخدامها. استخدم [نشر Caddy](deployment.md) لتشفير جميع الخدمات. [دليل Windows وحل المشكلات](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/docs/WINDOWS-LOCAL.md).
 
 ## اختر مسارات مشروعك
 
@@ -31,12 +31,12 @@ order: 3
 
 يحافظ الاستنساخ على أسماء غيل الأصلية. استخدم [إنشاء المشاريع](project-generation.md) للحصول على أسماء تطبيقك. نفّذ الأوامر التالية من جذر المشروع المناسب.
 
-## تشغيل نسخة المصدر
+## تشغيل معاينة 1.1.0 من المصدر
 
 ```sh
 git clone https://github.com/GhaylStack/ghaylstack.git
 cd ghaylstack
-git checkout v1.0.2
+git checkout --detach e9641636f591ae10d983db847f6fe73fd10736d5
 npm ci --prefix clients/admin
 npm ci --prefix clients/dashboard
 dotnet build src/GhaylStack.slnx -c Release
@@ -44,9 +44,9 @@ pwsh src/Host/GhaylStack.Api/bin/Release/net11.0/playwright.ps1 install chromium
 dotnet run --project src/Host/GhaylStack.AppHost --launch-profile https
 ```
 
-يحدد الوسم الإصدار الموثق بدل الاعتماد على محتوى الفرع الافتراضي بعد تحديثه. تثبيت المتصفح مخصص لطباعة PDF؛ راجع [دليل الطباعة](pdf.md) لمكتبات Linux وحساب التشغيل المناسب.
+تختار هذه الخطوات مصدر المعاينة. لاستخدام الإصدار المنشور اختر `git checkout v1.0.2` بدلًا من ذلك. تثبيت المتصفح مخصص لطباعة PDF؛ راجع [دليل الطباعة](pdf.md) لمكتبات Linux وحساب التشغيل المناسب.
 
-## تشغيل التطبيق المولد
+## إنشاء تطبيق بالإصدار المنشور 1.0.2
 
 لإنشاء تطبيق بالخيارات الافتراضية:
 
@@ -77,4 +77,4 @@ dotnet run --project src/Host/MyCompany.AppHost --launch-profile https
 
 ## المصادر والخطوة التالية
 
-[تسلسل بدء الخدمات](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.AppHost/AppHost.cs)، و[تعليمات المشروع الناتج](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README-template.md)، و[نقاط فحص الصحة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). تابع إلى [الإعدادات](configuration.md) أو [إضافة ميزة](add-feature.md).
+[تسلسل بدء الخدمات](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Host/GhaylStack.AppHost/AppHost.cs)، و[تعليمات المشروع الناتج](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/README-template.md)، و[نقاط فحص الصحة](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). تابع إلى [الإعدادات](configuration.md) أو [إضافة ميزة](add-feature.md).

@@ -56,7 +56,7 @@ docker compose -f docker-compose.yml -f docker-compose.https.yml logs -f caddy
 
 Caddy obtains and renews public certificates and redirects HTTP to HTTPS. Backend host ports are bound to `127.0.0.1`; proxy traffic traverses a private Docker network. GhaylStack's existing Forwarded Headers middleware trusts only the configured proxy address. Keep CORS origins exact, and forward the original `Host` header to RustFS for signed uploads. Protect the certificate volumes, never use development credentials or developer certificates in production, and validate uploads, WebSockets and backups before inviting users.
 
-[Complete Caddy/HTTPS deployment guide](https://github.com/GhaylStack/ghaylstack/blob/v1.0.2/docs/DEPLOY-HTTPS.md). For the older v1.0.1 archive, supply your own HTTPS reverse proxy: the Caddy overlay was not included there.
+[Complete Caddy/HTTPS deployment guide](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/docs/DEPLOY-HTTPS.md). For the older v1.0.1 archive, supply your own HTTPS reverse proxy: the Caddy overlay was not included there.
 
 ## Verify and update deliberately
 
@@ -66,4 +66,4 @@ For upgrades, back up and test restore first. Build the reviewed images, run the
 
 ## Sources and related guides
 
-[Compose services](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/deploy/docker/docker-compose.yml), [environment template](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/deploy/docker/.env.example), [API Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/Dockerfile) and [migrator](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.DbMigrator/Program.cs). Continue with [production preparation](production.md), [migrations](migrations.md) and [observability](observability.md).
+[Compose services](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/deploy/docker/docker-compose.yml), [environment template](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/deploy/docker/.env.example), [API Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Host/GhaylStack.Api/Dockerfile) and [migrator](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Host/GhaylStack.DbMigrator/Program.cs). Continue with [production preparation](production.md), [migrations](migrations.md) and [observability](observability.md).

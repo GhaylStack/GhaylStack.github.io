@@ -5,25 +5,19 @@ section: "reference"
 order: 2
 ---
 
-## GhaylStack v1.0.2 — released on GitHub
+## Compare the preview with the public release
 
-The stable **v1.0.2 GitHub release** supplies downloadable `GhaylStack.NET.StarterKit.1.0.2.nupkg` and `GhaylStack.CLI.1.0.2.nupkg`, with SHA-256 checksums. [Open the release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2). NuGet.org availability is verified separately: use its package links only when the new version is actually listed there. The release adds Windows one-command startup and Caddy HTTPS without changing mobile's experimental status.
+The 1.1.0 preview follows [this source revision](https://github.com/GhaylStack/ghaylstack/commit/e9641636f591ae10d983db847f6fe73fd10736d5). Use the [source checkout](quickstart.md) to try it. The preview adds `g run` for Aspire projects. Its package version is reserved for local candidate builds.
 
-## Identify the version you are using
+The public [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2), [CLI on NuGet](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) and [template on NuGet](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) are **1.0.2**. Use the public commands below to install that version. Updating the CLI leaves existing generated projects unchanged.
 
-These guides were checked against source revision `c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918`. The version of the CLI is independent of the application and template version.
+## Preview dependencies
 
-| Component | Version recorded by this source |
+| Component | Preview version |
 | --- | --- |
-| Application/server | 1.0.2 |
-| `GhaylStack.NET.StarterKit` | 1.0.2 |
-| `GhaylStack.CLI` | 1.0.2 |
-| .NET SDK selection | 11.0.100 with latest patch roll-forward |
-| EF Core | 11.0.0 |
-| Aspire packages | 17.0.0 |
-| Bundled PostgreSQL recipe | 18.7 |
-
-Use the source files and the package version you actually installed when diagnosing an issue. A generated application can retain an earlier template even after you update your global CLI.
+| .NET SDK | 11.0.101 (`latestPatch`) |
+| EF Core | 11.0.1 |
+| Aspire AppHost | 17.0.1 |
 
 ## Understand the stable scope
 
@@ -35,9 +29,7 @@ PDF printing requires a supported sandboxed Chromium environment. The private wo
 
 ## Read evidence with its revision
 
-The source README records 3,118 passing tests for tested commit `e2710247697f8425a13eaedbea7a0e473847f769` and links the corresponding jobs. Its 641 web E2E tests use mocked API responses; a separate archive run checks generated-project startup and real sign-in.
-
-Those are recorded results for that run, not a guarantee that every later revision or deployment has passed them. Review the linked jobs, commit and environment rather than carrying a count forward without evidence. Follow [testing](testing.md) and [CI](ci.md) to validate your changes.
+For the linked preview revision, [native Linux](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265409/job/149416287395) exercised both web endpoints, synthetic API sign-in, a disposable database restore and shutdown. The [Windows consumer check](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265209/job/149416287159) installed locally built packages and tested project generation. Each job built its own packages. For a changed installation, repeat [testing](testing.md) and [CI](ci.md).
 
 ## Update tooling deliberately
 
@@ -59,4 +51,4 @@ Back up and test restore, run DbMigrator before deploying the matching API, then
 
 ## Sources
 
-[Changelog](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/KNOWN-LIMITATIONS.md).
+[Changelog](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/KNOWN-LIMITATIONS.md).

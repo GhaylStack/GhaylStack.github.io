@@ -7,9 +7,9 @@ order: 10
 
 ## حدّد المؤسسة والواجهة
 
-تستخدم واجهة API مصادقة Bearer التي تضبطها Identity. الدخول مرتبط بالمؤسسة. يدخل مستخدم المؤسسة إلى Dashboard، بينما يستخدم مسؤول Root لوحة Admin. يفحص مسار إصدار الرموز الترويسة الموجودة `X-FSH-App`؛ يُرفض طلب يحمل `dashboard` مع `tenant: root` بالرمز 403.
+تصدر خدمة الهوية رموز Bearer لكل مؤسسة. استخدم Admin للمؤسسة الجذر وDashboard للمؤسسات الأخرى. يرفض الخادم طلب Dashboard للمؤسسة الجذر بالرمز 403.
 
-اسم الترويسة معرّف تكامل موجود في المصدر، وليس مفتاح ترجمة أو سرًا. استخدم تكامل الواجهات الحالي، ولا تغير اسمه في طرف واحد فتتعطل الجهة الأخرى.
+تقبل المعاينة ترويسة التطبيق الاختيارية `X-Ghayl-App` واسمها الأقدم `X-FSH-App`. إذا تعارضت القيمتان يعيد الخادم 400. استخدم الاسم الأقدم كما في المثال التالي ما دام أحد الخوادم يحتاج إليه. تحقّق من الصلاحيات على الخادم دائمًا.
 
 ## إصدار الرموز بالعقد الفعلي
 
@@ -49,9 +49,9 @@ Content-Type: application/json
 
 ## مراجع التنفيذ
 
-- [Token endpoint](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/TokenGeneration/GenerateTokenEndpoint.cs)
-- [Token response contract](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity.Contracts/DTOs/TokenResponse.cs)
-- [Refresh contract](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity.Contracts/v1/Tokens/RefreshToken/RefreshTokenCommand.cs)
-- [Refresh handler](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/RefreshToken/RefreshTokenCommandHandler.cs)
-- [JWT options](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Authorization/Jwt/JwtOptions.cs)
-- [Identity registration](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/IdentityModule.cs)
+- [Token endpoint](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/TokenGeneration/GenerateTokenEndpoint.cs)
+- [Token response contract](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Identity/Modules.Identity.Contracts/DTOs/TokenResponse.cs)
+- [Refresh contract](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Identity/Modules.Identity.Contracts/v1/Tokens/RefreshToken/RefreshTokenCommand.cs)
+- [Refresh handler](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/RefreshToken/RefreshTokenCommandHandler.cs)
+- [JWT options](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Identity/Modules.Identity/Authorization/Jwt/JwtOptions.cs)
+- [Identity registration](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Identity/Modules.Identity/IdentityModule.cs)

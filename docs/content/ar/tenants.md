@@ -46,7 +46,7 @@ order: 20
 
 ## مراجع التنفيذ
 
-- [عقد إنشاء المؤسسة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Multitenancy/Modules.Multitenancy.Contracts/v1/CreateTenant/CreateTenantCommand.cs)
-- [تسلسل الإنشاء والتهيئة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Multitenancy/Modules.Multitenancy/Features/v1/CreateTenant/CreateTenantCommandHandler.cs)
-- [المسارات ومهمة الصلاحية](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)
-- [حفظ الهوية والتخزين المؤقت](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs)
+- [عقد إنشاء المؤسسة](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Multitenancy/Modules.Multitenancy.Contracts/v1/CreateTenant/CreateTenantCommand.cs)
+- [تسلسل الإنشاء والتهيئة](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Multitenancy/Modules.Multitenancy/Features/v1/CreateTenant/CreateTenantCommandHandler.cs)
+- [المسارات ومهمة الصلاحية](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)
+- [حفظ الهوية والتخزين المؤقت](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs)

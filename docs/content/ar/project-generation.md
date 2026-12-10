@@ -5,21 +5,23 @@ section: "getting-started"
 order: 4
 ---
 
+تستخدم هذه الأوامر حزمتَي 1.0.2 المنشورتين. لتجربة معاينة 1.1.0 اتبع [خطوات تشغيل المصدر](quickstart.md).
+
 ## اختر طريقة الإنشاء
 
 استخدم `g` للإنشاء الموجّه وتجهيز إعدادات التطوير. واستخدم `dotnet new` للتعامل المباشر مع القالب، بما في ذلك بيانات التواصل والبريد. تنشئ الطريقتان ملفات من قالب غيل؛ أما استنساخ Git فينتج نسخة من مشروع غيل نفسه.
 
 ```sh
-dotnet tool install --global GhaylStack.CLI --version 1.0.0
+dotnet tool install --global GhaylStack.CLI --version 1.0.2
 g new MyCompany --non-interactive
 ```
 
-إذا احتجت تثبيت نسخة القالب المستخدمة بدقة، ثبّت 1.0.1 صراحة قبل التوليد. يقبل CLI قالبًا متوافقًا أو أحدث مثبتًا مسبقًا، ولا يخفض إصداره تلقائيًا.
+إذا احتجت تثبيت نسخة القالب المستخدمة بدقة، ثبّت 1.0.2 صراحة قبل التوليد. يقبل CLI قالبًا متوافقًا أو أحدث مثبتًا مسبقًا، ولا يخفض إصداره تلقائيًا.
 
 ## استخدم القالب مباشرة
 
 ```sh
-dotnet new install GhaylStack.NET.StarterKit@1.0.1
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 dotnet new ghaylstack -n MyCompany -o MyCompany
 cd MyCompany
 ```
@@ -45,6 +47,8 @@ cd MyCompany
 
 يولد CLI مفتاح JWT خاصًا بتطوير المشروع، وينشئ `deploy/docker/.env` ببيانات اعتماد عشوائية وروابط محلية عندما يتوفر ملف المثال. يخص هذا الملف تلك النسخة؛ راجعه قبل النشر واحتفظ به خارج commits.
 
+قبل مشاركة المشروع، راجع الملفات المعدّة للحفظ وسجل Git بحثًا عن بيانات اعتماد التطوير. افحص خصوصًا إعدادات تطوير API في المشاريع المولّدة بالأداة المنشورة. احتفظ بالمفاتيح الفعلية محليًا وبدّل أي بيانات اعتماد انكشفت. تستخدم المشاريع الجديدة في المعاينة الملف المستبعد من Git المسمّى `appsettings.Development.local.json`.
+
 لا ينفذ `dotnet new` المباشر خطوات توليد الأسرار الخاصة بـCLI. وفي الطريقتين تحتاج نطاقات الإنتاج وإرسال البريد وهوية التطبيق وبيانات التشغيل إلى ضبط. راجع [الإعدادات](configuration.md) و[النشر](deployment.md) قبل تحويل المشروع إلى خدمة فعلية.
 
 ## تحقق من الناتج
@@ -59,4 +63,4 @@ dotnet build src/MyCompany.slnx -c Release
 
 ## المصادر
 
-[تعريف القالب](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/.template.config/template.json)، و[أمر التوليد](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/NewCommand.cs)، و[التحقق من الأسماء](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Infrastructure/ProjectNameValidator.cs)، و[إرشادات التغليف](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/DEVELOPMENT.md).
+[تعريف القالب](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/.template.config/template.json)، و[أمر التوليد](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Commands/NewCommand.cs)، و[التحقق من الأسماء](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/src/Tools/CLI/Infrastructure/ProjectNameValidator.cs)، و[إرشادات التغليف](https://github.com/GhaylStack/ghaylstack/blob/e9641636f591ae10d983db847f6fe73fd10736d5/DEVELOPMENT.md).

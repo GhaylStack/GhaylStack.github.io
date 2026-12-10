@@ -39,9 +39,9 @@ Edit the Markdown or the generator, then rebuild. Direct changes to generated HT
 
 ## Source revision and evidence
 
-The current handbook was reviewed against platform commit [`c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918`](https://github.com/GhaylStack/ghaylstack/commit/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918), with application/template version **1.0.2** and CLI version **1.0.2**. Article implementation references use that full commit in their GitHub URLs.
+The handbook previews [platform source e964163](https://github.com/GhaylStack/ghaylstack/commit/e9641636f591ae10d983db847f6fe73fd10736d5) for the proposed **1.1.0** release. Implementation links use that exact revision. The published CLI and template remain **1.0.2**. The public installation path and historical setup video retain their own version labels. Preview source links establish which files to inspect. They do not certify every documented deployment or device.
 
-When updating the documented release, review the changed source behavior, update affected articles in both languages and align the generator's `SOURCE` and `VERSION` values. Keep commands for the GhaylStack source checkout distinct from commands for a generated application whose solution and host names have changed.
+When updating the documented release, review the changed source behavior, update affected articles in both languages and align the generator's `SOURCE`, `VERSION` and `PUBLISHED` values. Keep commands for the GhaylStack source checkout distinct from commands for a generated application whose solution and host names have changed.
 
 Documentation generation and validation check this website. They do not run the platform's backend, database, browser or device test suites. Attribute release results to the revision and recorded run that produced them; describe an unexecuted command as an instruction, not a successful test.
 

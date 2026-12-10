@@ -65,6 +65,8 @@ For repeatable UI checks, configure `ANDROID_SERIAL`, `MOBILE_TEST_PACKAGE` and 
 
 Record the build revision, device, API environment and observed results. If sign-in works but files fail, inspect storage reachability and URL validity. If a build fails before launch, inspect SDK/JDK and native logs. On Windows, the README recommends short project and `GRADLE_USER_HOME` paths when the NDK is involved.
 
+If Expo prebuild stalls while scanning dependencies on Windows, run `npm ci` inside `clients/mobile` in a regular checkout and confirm its `node_modules` is a physical directory. A junction reused from another checkout can stall dependency discovery. Try prebuild in that checkout before starting Gradle.
+
 ## Implementation references
 
 - [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/README.md)

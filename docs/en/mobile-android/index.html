@@ -59,6 +59,7 @@ export EXPO_PUBLIC_API_URL=&quot;http://127.0.0.1:15099&quot;
 </table></div>
 <p>For repeatable UI checks, configure <code dir="ltr">ANDROID_SERIAL</code>, <code dir="ltr">MOBILE_TEST_PACKAGE</code> and synthetic fixture credentials, then use <code dir="ltr">python tests/android-smoke.py</code> from a signed-out English app as described in the README. Its live API companion writes test data and requires a disposable seeded database and private S3 bucket.</p>
 <p>Record the build revision, device, API environment and observed results. If sign-in works but files fail, inspect storage reachability and URL validity. If a build fails before launch, inspect SDK/JDK and native logs. On Windows, the README recommends short project and <code dir="ltr">GRADLE_USER_HOME</code> paths when the NDK is involved.</p>
+<p>If Expo prebuild stalls while scanning dependencies on Windows, run <code dir="ltr">npm ci</code> inside <code dir="ltr">clients/mobile</code> in a regular checkout and confirm its <code dir="ltr">node_modules</code> is a physical directory. A junction reused from another checkout can stall dependency discovery. Try prebuild in that checkout before starting Gradle.</p>
 <h2 id="implementation-references">Implementation references</h2>
 <ul>
 <li><a href="https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/README.md" rel="noopener noreferrer">Mobile setup, verification and fixtures</a></li>

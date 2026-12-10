@@ -7,7 +7,9 @@ order: 2
 
 ## Compare the preview with the public release
 
-The 1.1.0 preview follows [this source revision](https://github.com/GhaylStack/ghaylstack/commit/d6db87f010eb9bbe80ce5b0cb218b1adc243a595). Use the [source checkout](quickstart.md) to try it. The preview adds `g run` for Aspire projects. Its package version is reserved for local candidate builds.
+The 1.1.0 preview follows [this source revision](https://github.com/GhaylStack/ghaylstack/commit/56f55bf9d7c77675cf770fff941fe68273618271). Use the [source checkout](quickstart.md) to try it. The preview adds `g run` for Aspire projects. Its package version is reserved for local candidate builds.
+
+When another tab changes the signed-in user or tenant, Admin and Dashboard clear cached queries and reopen private views. Dashboard also does this when the impersonating operator changes. Save edits before switching accounts. Server authorization and session revocation still apply separately.
 
 The public [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2), [CLI on NuGet](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) and [template on NuGet](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) are **1.0.2**. Use the public commands below to install that version. Updating the CLI leaves existing generated projects unchanged.
 
@@ -51,4 +53,4 @@ Back up and test restore, run DbMigrator before deploying the matching API, then
 
 ## Sources
 
-[Changelog](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/KNOWN-LIMITATIONS.md).
+[Changelog](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/KNOWN-LIMITATIONS.md).

@@ -69,10 +69,10 @@ If Expo prebuild stalls while scanning dependencies on Windows, run `npm ci` ins
 
 ## Implementation references
 
-- [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/clients/mobile/README.md)
-- [Package commands](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/clients/mobile/package.json)
-- [Native identifiers, assets and plugins](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/clients/mobile/app.config.ts)
-- [Origin validation and session boundary](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/clients/mobile/src/session.ts)
-- [Secure storage and file transfers](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/clients/mobile/src/native.ts)
-- [Release bundle export commands](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/.github/workflows/frontend.yml)
+- [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/mobile/README.md)
+- [Package commands](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/mobile/package.json)
+- [Native identifiers, assets and plugins](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/mobile/app.config.ts)
+- [Origin validation and session boundary](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/mobile/src/session.ts)
+- [Secure storage and file transfers](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/mobile/src/native.ts)
+- [Release bundle export commands](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/.github/workflows/frontend.yml)
 - [Expo: local native compilation](https://docs.expo.dev/guides/local-app-development/)

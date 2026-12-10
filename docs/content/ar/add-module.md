@@ -53,9 +53,9 @@ order: 20
 
 ## مراجع التنفيذ
 
-- [Module entry example](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Catalog/Modules.Catalog/CatalogModule.cs)
-- [API composition](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Host/GhaylStack.Api/Program.cs)
-- [Migrator composition](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Host/GhaylStack.DbMigrator/Program.cs)
-- [Migrations project references](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Host/GhaylStack.Migrations.PostgreSQL/GhaylStack.Migrations.PostgreSQL.csproj)
-- [Architecture module discovery](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Tests/Architecture.Tests/ModuleAssemblyDiscovery.cs)
-- [Template verification workflow](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/.github/workflows/template-smoke.yml)
+- [Module entry example](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Catalog/Modules.Catalog/CatalogModule.cs)
+- [API composition](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Host/GhaylStack.Api/Program.cs)
+- [Migrator composition](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Host/GhaylStack.DbMigrator/Program.cs)
+- [Migrations project references](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Host/GhaylStack.Migrations.PostgreSQL/GhaylStack.Migrations.PostgreSQL.csproj)
+- [Architecture module discovery](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Tests/Architecture.Tests/ModuleAssemblyDiscovery.cs)
+- [Template verification workflow](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/.github/workflows/template-smoke.yml)

@@ -43,8 +43,8 @@ order: 130
 
 ## مراجع التنفيذ
 
-- [مسار التدقيق ومهمة الاحتفاظ](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Auditing/Modules.Auditing/AuditingModule.cs)
-- [الفترات وتخويل عبور المؤسسات](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Auditing/Modules.Auditing/Features/v1/GetAudits/GetAuditsQueryHandler.cs)
-- [افتراضات التقاط HTTP](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Auditing/Modules.Auditing.Contracts/AuditHttpOptions.cs)
-- [افتراضات الاحتفاظ](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Auditing/Modules.Auditing.Contracts/AuditRetentionOptions.cs)
-- [إخفاء الحقول بحسب الاسم](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Auditing/Modules.Auditing/Infrastructure/Serialization/JsonMaskingService.cs)
+- [مسار التدقيق ومهمة الاحتفاظ](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Auditing/Modules.Auditing/AuditingModule.cs)
+- [الفترات وتخويل عبور المؤسسات](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Auditing/Modules.Auditing/Features/v1/GetAudits/GetAuditsQueryHandler.cs)
+- [افتراضات التقاط HTTP](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Auditing/Modules.Auditing.Contracts/AuditHttpOptions.cs)
+- [افتراضات الاحتفاظ](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Auditing/Modules.Auditing.Contracts/AuditRetentionOptions.cs)
+- [إخفاء الحقول بحسب الاسم](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Auditing/Modules.Auditing/Infrastructure/Serialization/JsonMaskingService.cs)

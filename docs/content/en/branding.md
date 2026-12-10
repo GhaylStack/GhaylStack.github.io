@@ -49,9 +49,9 @@ For an absent editor, inspect hydrated permissions. For a failed save, inspect t
 
 ## Implementation references
 
-- [Theme editor and mutations](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/clients/dashboard/src/pages/settings/branding.tsx)
-- [Tenant-aware query and CSS lifecycle](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/clients/dashboard/src/components/theme/use-tenant-branding.ts)
-- [DTOs and API calls](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/clients/dashboard/src/api/tenants.ts)
-- [Asset validation and upload encoding](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/clients/dashboard/src/lib/branding-assets.ts)
-- [Runtime configuration](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/clients/dashboard/src/env.ts)
-- [Server theme validation](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Multitenancy/Modules.Multitenancy/Features/v1/UpdateTenantTheme/UpdateTenantThemeCommandValidator.cs)
+- [Theme editor and mutations](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/dashboard/src/pages/settings/branding.tsx)
+- [Tenant-aware query and CSS lifecycle](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/dashboard/src/components/theme/use-tenant-branding.ts)
+- [DTOs and API calls](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/dashboard/src/api/tenants.ts)
+- [Asset validation and upload encoding](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/dashboard/src/lib/branding-assets.ts)
+- [Runtime configuration](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/clients/dashboard/src/env.ts)
+- [Server theme validation](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Multitenancy/Modules.Multitenancy/Features/v1/UpdateTenantTheme/UpdateTenantThemeCommandValidator.cs)

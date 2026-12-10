@@ -48,7 +48,7 @@ order: 30
 
 ## مراجع التنفيذ
 
-- [مسارات الهيكل التنظيمي](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Organizations/Modules.Organizations/OrganizationsModule.cs)
-- [تقييم النطاق والتكليف](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Organizations/Modules.Organizations/Authorization/OrganizationAccess.cs)
-- [قواعد التعديل والمنح والسجل](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Organizations/Modules.Organizations/Features/OrganizationWriter.cs)
-- [منع الحلقات عند نقل الوحدة](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Organizations/Modules.Organizations/Features/v1/MoveUnit/MoveUnitCommandHandler.cs)
+- [مسارات الهيكل التنظيمي](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Organizations/Modules.Organizations/OrganizationsModule.cs)
+- [تقييم النطاق والتكليف](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Organizations/Modules.Organizations/Authorization/OrganizationAccess.cs)
+- [قواعد التعديل والمنح والسجل](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Organizations/Modules.Organizations/Features/OrganizationWriter.cs)
+- [منع الحلقات عند نقل الوحدة](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Organizations/Modules.Organizations/Features/v1/MoveUnit/MoveUnitCommandHandler.cs)

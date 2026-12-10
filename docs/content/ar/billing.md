@@ -44,7 +44,7 @@ order: 80
 
 ## مراجع التنفيذ
 
-- [المسارات والمهمة الشهرية](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Billing/Modules.Billing/BillingModule.cs)
-- [قواعد الفاتورة](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Billing/Modules.Billing/Domain/Invoice.cs)
-- [خدمة الفواتير والمحافظ](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Billing/Modules.Billing/Services/BillingService.cs)
-- [سلوك العملة الافتراضية](https://github.com/GhaylStack/ghaylstack/blob/d6db87f010eb9bbe80ce5b0cb218b1adc243a595/src/Modules/Billing/Modules.Billing/BillingCurrencyOptions.cs)
+- [المسارات والمهمة الشهرية](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Billing/Modules.Billing/BillingModule.cs)
+- [قواعد الفاتورة](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Billing/Modules.Billing/Domain/Invoice.cs)
+- [خدمة الفواتير والمحافظ](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Billing/Modules.Billing/Services/BillingService.cs)
+- [سلوك العملة الافتراضية](https://github.com/GhaylStack/ghaylstack/blob/56f55bf9d7c77675cf770fff941fe68273618271/src/Modules/Billing/Modules.Billing/BillingCurrencyOptions.cs)

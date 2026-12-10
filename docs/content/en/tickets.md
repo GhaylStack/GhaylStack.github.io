@@ -45,7 +45,7 @@ Test resolution, closure and reopening; verify that a reporter's own comment doe
 
 ## Implementation references
 
-- [Ticket state transitions](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Tickets/Modules.Tickets/Domain/Ticket.cs)
-- [SLA policy contracts](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Tickets/Modules.Tickets.Contracts/v1/Tickets/TicketSlaContracts.cs)
-- [Policy matching and responder checks](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Tickets/Modules.Tickets/Sla/TicketServiceLevels.cs)
-- [Breach scanning and recipient selection](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Tickets/Modules.Tickets/Sla/TicketSlaScanner.cs)
+- [Ticket state transitions](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Tickets/Modules.Tickets/Domain/Ticket.cs)
+- [SLA policy contracts](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Tickets/Modules.Tickets.Contracts/v1/Tickets/TicketSlaContracts.cs)
+- [Policy matching and responder checks](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Tickets/Modules.Tickets/Sla/TicketServiceLevels.cs)
+- [Breach scanning and recipient selection](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Tickets/Modules.Tickets/Sla/TicketSlaScanner.cs)

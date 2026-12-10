@@ -40,7 +40,7 @@ npx playwright test tests/i18n/ar-completeness.spec.ts tests/i18n/rtl-layout.spe
 
 ## مراجع التنفيذ
 
-- [اختيار اللغة وتحميلها](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/clients/dashboard/src/i18n.ts)
-- [حزمة العربية](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/clients/dashboard/src/locales/ar-OM.ts)
-- [اختبار اكتمال العربية](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/clients/dashboard/tests/i18n/ar-completeness.spec.ts)
-- [اختبار تخطيط RTL](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/clients/dashboard/tests/i18n/rtl-layout.spec.ts)
+- [اختيار اللغة وتحميلها](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/src/i18n.ts)
+- [حزمة العربية](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/src/locales/ar-OM.ts)
+- [اختبار اكتمال العربية](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/tests/i18n/ar-completeness.spec.ts)
+- [اختبار تخطيط RTL](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/tests/i18n/rtl-layout.spec.ts)

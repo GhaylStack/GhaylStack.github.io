@@ -38,7 +38,7 @@ New ordinary access tokens carry a signed session identifier. Each new bearer au
 
 Previously issued unbound access tokens remain usable until their own expiry plus validation skew (two minutes by default). A valid older refresh credential gains a binding on successful rotation. Keep refresh credentials opaque. New values have an authenticated version prefix so that a missing modern session fails closed. Upgrade all API replicas before counting down this window from the last old issuer, allowing for the longest configured lifetime. Rolling back to older validators restores the old behavior. For an immediate cutover, plan an explicit credential invalidation and reauthentication window. Signing out locally alone cannot invalidate copies.
 
-Revocation affects subsequent authenticated requests and client calls on the application hub. An already running request can finish. Idle SignalR subscribers and existing event streams can continue receiving data until disconnected. For urgent containment close those connections across replicas and verify fresh authentication. A browser can still display cached content until its next authentication check.
+Revocation affects subsequent authenticated requests and client calls on the application hub. An already running request can finish. The application hub closes a connection at authentication expiry, subject to the server check interval. An idle subscriber can still receive data between revocation and disconnect. Existing event streams can continue until disconnected. For urgent containment close those connections across replicas and verify fresh authentication. A browser can still display cached content until its next authentication check.
 
 ## Verify across two clients
 
@@ -48,9 +48,9 @@ Check TOTP with a wrong code and a correct current code, and confirm enrollment 
 
 ## Implementation references
 
-- [Enrollment endpoint](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/Enroll/EnrollTwoFactorEndpoint.cs)
-- [Enrollment verification](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/VerifyEnroll/VerifyEnrollTwoFactorEndpoint.cs)
-- [Session service](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Services/SessionService.cs)
-- [Current sessions endpoint](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/Sessions/GetMySessions/GetMySessionsEndpoint.cs)
-- [Refresh session validation](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/RefreshToken/RefreshTokenCommandHandler.cs)
-- [JWT validation behavior](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Authorization/Jwt/ConfigureJwtBearerOptions.cs)
+- [Enrollment endpoint](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/Enroll/EnrollTwoFactorEndpoint.cs)
+- [Enrollment verification](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/VerifyEnroll/VerifyEnrollTwoFactorEndpoint.cs)
+- [Session service](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Services/SessionService.cs)
+- [Current sessions endpoint](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Features/v1/Sessions/GetMySessions/GetMySessionsEndpoint.cs)
+- [Refresh session validation](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/RefreshToken/RefreshTokenCommandHandler.cs)
+- [JWT validation behavior](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Authorization/Jwt/ConfigureJwtBearerOptions.cs)

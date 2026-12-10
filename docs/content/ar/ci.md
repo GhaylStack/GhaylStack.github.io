@@ -51,8 +51,8 @@ order: 20
 
 ## مراجع التنفيذ
 
-- [Backend workflow](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/.github/workflows/backend.yml)
-- [Frontend workflow](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/.github/workflows/frontend.yml)
-- [Template workflow](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/.github/workflows/template-smoke.yml)
-- [Archive verification](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/.github/workflows/source-archive.yml)
-- [CodeQL definition](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/.github/workflows/codeql.yml)
+- [Backend workflow](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/.github/workflows/backend.yml)
+- [Frontend workflow](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/.github/workflows/frontend.yml)
+- [Template workflow](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/.github/workflows/template-smoke.yml)
+- [Archive verification](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/.github/workflows/source-archive.yml)
+- [CodeQL definition](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/.github/workflows/codeql.yml)

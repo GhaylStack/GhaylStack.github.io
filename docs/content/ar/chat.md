@@ -46,7 +46,7 @@ order: 90
 
 ## مراجع التنفيذ
 
-- [مسارات المحادثات](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Chat/Modules.Chat/ChatModule.cs)
-- [أنواع القنوات والعضويات والأرشفة](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Chat/Modules.Chat/Domain/ChatChannel.cs)
-- [الرسائل والردود والإشارات](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Chat/Modules.Chat/Features/v1/Messages/SendMessage/SendMessageCommandHandler.cs)
-- [العضوية والانضمام المباشر للقنوات](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/BuildingBlocks/Web/Realtime/AppHub.cs)
+- [مسارات المحادثات](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Chat/Modules.Chat/ChatModule.cs)
+- [أنواع القنوات والعضويات والأرشفة](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Chat/Modules.Chat/Domain/ChatChannel.cs)
+- [الرسائل والردود والإشارات](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Chat/Modules.Chat/Features/v1/Messages/SendMessage/SendMessageCommandHandler.cs)
+- [العضوية والانضمام المباشر للقنوات](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/BuildingBlocks/Web/Realtime/AppHub.cs)

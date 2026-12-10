@@ -38,7 +38,7 @@ order: 30
 
 تظل الرموز القديمة غير المرتبطة بجلسة صالحة حتى انتهاء مدتها ومهلة تفاوت الساعة، وهي دقيقتان افتراضيًا. يربط التجديد الناجح الجلسة بالرمز الجديد. مرّر رمز التجديد كما هو دون تفسيره. تتضمن قيمته الجديدة بادئة إصدار يشملها التحقق، لذلك يرفض الخادم التجديد إذا فُقد سجل الجلسة الجديدة. احسب المهلة وفق أطول مدة مضبوطة بعد ترقية آخر نسخة تصدر رموزًا قديمة. يعيد التراجع إلى خادم أقدم سلوك التحقق السابق. يتطلب الانتقال الفوري خطة لإبطال بيانات الاعتماد وإعادة تسجيل الدخول.
 
-يسري الإلغاء على الطلبات اللاحقة واستدعاءات العميل الجديدة عبر SignalR. قد تكتمل الطلبات الجارية وتستمر الاتصالات الخاملة وتدفّقات الأحداث في تلقّي البيانات حتى قطعها. عند الحاجة إلى احتواء فوري، أغلق هذه الاتصالات على جميع النسخ وتحقق من رفض المصادقة مجددًا. قد يظل المحتوى المخزّن ظاهرًا إلى حين التحقق التالي.
+يسري الإلغاء على الطلبات اللاحقة واستدعاءات العميل الجديدة عبر SignalR. قد تكتمل الطلبات الجارية. يغلق خادم SignalR الاتصال عند انتهاء صلاحية المصادقة وفق دورية الفحص. قد يظل المشترك الخامل يتلقّى البيانات بين الإلغاء وقطع الاتصال. وقد تستمر تدفّقات الأحداث القائمة حتى قطعها. عند الحاجة إلى احتواء فوري، أغلق هذه الاتصالات على جميع النسخ وتحقق من رفض المصادقة مجددًا. قد يظل المحتوى المخزّن ظاهرًا إلى حين التحقق التالي.
 
 ## تحقق من عميلين
 
@@ -48,9 +48,9 @@ order: 30
 
 ## مراجع التنفيذ
 
-- [Enrollment endpoint](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/Enroll/EnrollTwoFactorEndpoint.cs)
-- [Enrollment verification](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/VerifyEnroll/VerifyEnrollTwoFactorEndpoint.cs)
-- [Session service](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Services/SessionService.cs)
-- [Current sessions endpoint](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/Sessions/GetMySessions/GetMySessionsEndpoint.cs)
-- [Refresh session validation](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/RefreshToken/RefreshTokenCommandHandler.cs)
-- [JWT validation behavior](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Modules/Identity/Modules.Identity/Authorization/Jwt/ConfigureJwtBearerOptions.cs)
+- [Enrollment endpoint](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/Enroll/EnrollTwoFactorEndpoint.cs)
+- [Enrollment verification](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/VerifyEnroll/VerifyEnrollTwoFactorEndpoint.cs)
+- [Session service](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Services/SessionService.cs)
+- [Current sessions endpoint](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Features/v1/Sessions/GetMySessions/GetMySessionsEndpoint.cs)
+- [Refresh session validation](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/RefreshToken/RefreshTokenCommandHandler.cs)
+- [JWT validation behavior](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Authorization/Jwt/ConfigureJwtBearerOptions.cs)

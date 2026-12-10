@@ -45,7 +45,7 @@ The API image installs its matching Chromium build and runs without root. Compos
 
 ## Deploy with Caddy and automatic HTTPS
 
-The preview [maintenance Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/deploy/docker/maintenance/Dockerfile) rebuilds Caddy 2.11.9 with updated Go dependencies, including a pinned Smallstep revision. Record the local image digest alongside the version string. Test certificate issuance and renewal in your deployment.
+The preview [maintenance Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/deploy/docker/maintenance/Dockerfile) rebuilds Caddy 2.11.9 with updated Go dependencies, including a pinned Smallstep revision. Record the local image digest alongside the version string. Test certificate issuance and renewal in your deployment.
 
 The final image starts from Alpine and copies the upstream default configuration and welcome page. Its label identifies the custom build. The optional RedisInsight image updates qs and zlib. Review the complete image and its inherited layers before redistribution.
 
@@ -60,7 +60,7 @@ docker compose -f docker-compose.yml -f docker-compose.https.yml logs -f caddy
 
 Caddy obtains and renews public certificates and redirects HTTP to HTTPS. Backend host ports are bound to `127.0.0.1`; proxy traffic traverses a private Docker network. GhaylStack's existing Forwarded Headers middleware trusts only the configured proxy address. Keep CORS origins exact, and forward the original `Host` header to RustFS for signed uploads. Protect the certificate volumes, never use development credentials or developer certificates in production, and validate uploads, WebSockets and backups before inviting users.
 
-[Complete Caddy/HTTPS deployment guide](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/docs/DEPLOY-HTTPS.md). For the older v1.0.1 archive, supply your own HTTPS reverse proxy: the Caddy overlay was not included there.
+[Complete Caddy/HTTPS deployment guide](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/docs/DEPLOY-HTTPS.md). For the older v1.0.1 archive, supply your own HTTPS reverse proxy: the Caddy overlay was not included there.
 
 ## Verify and update deliberately
 
@@ -70,4 +70,4 @@ For upgrades, back up and test restore first. Build the reviewed images, run the
 
 ## Sources and related guides
 
-[Compose services](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/deploy/docker/docker-compose.yml), [environment template](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/deploy/docker/.env.example), [API Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Host/GhaylStack.Api/Dockerfile) and [migrator](https://github.com/GhaylStack/ghaylstack/blob/e6727d445f762841a928725c0b85c7ac84850012/src/Host/GhaylStack.DbMigrator/Program.cs). Continue with [production preparation](production.md), [migrations](migrations.md) and [observability](observability.md).
+[Compose services](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/deploy/docker/docker-compose.yml), [environment template](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/deploy/docker/.env.example), [API Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Host/GhaylStack.Api/Dockerfile) and [migrator](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Host/GhaylStack.DbMigrator/Program.cs). Continue with [production preparation](production.md), [migrations](migrations.md) and [observability](observability.md).

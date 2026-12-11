@@ -54,9 +54,9 @@ Run architecture checks and the relevant integration tests. Use Catalog's permis
 
 ## Implementation references
 
-- [Permission definition and registry](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/BuildingBlocks/Shared/Identity/PermissionConstants.cs)
-- [Catalog permission pattern](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Catalog/Modules.Catalog.Contracts/Authorization/CatalogPermissions.cs)
-- [Cumulative permission handling](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Authorization/RequiredPermissionAuthorizationHandler.cs)
-- [Workflow scope provider](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Workflows/Modules.Workflows/WorkflowsModule.cs)
-- [Permission registration integration tests](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Tests/Integration.Tests/Tests/Catalog/PermissionRegistrationTests.cs)
-- [Role synchronization](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)
+- [Permission definition and registry](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/BuildingBlocks/Shared/Identity/PermissionConstants.cs)
+- [Catalog permission pattern](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Catalog/Modules.Catalog.Contracts/Authorization/CatalogPermissions.cs)
+- [Cumulative permission handling](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Identity/Modules.Identity/Authorization/RequiredPermissionAuthorizationHandler.cs)
+- [Workflow scope provider](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Workflows/Modules.Workflows/WorkflowsModule.cs)
+- [Permission registration integration tests](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Tests/Integration.Tests/Tests/Catalog/PermissionRegistrationTests.cs)
+- [Role synchronization](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)

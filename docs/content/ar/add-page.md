@@ -80,11 +80,11 @@ const TicketsPage = lazyNamed(
 
 ## مراجع التنفيذ
 
-- [صفحة التذاكر الموجودة](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/src/pages/tickets/tickets.tsx)
-- [عميل API للتذاكر](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/src/api/tickets.ts)
-- [المسارات والتحميل المؤجل والترجمة](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/src/routes.tsx)
-- [تسجيل كتالوجات الترجمة وتحميلها](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/src/i18n.ts)
-- [بيانات التنقل ومرشحات الصلاحيات](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/src/components/layout/nav-data.ts)
-- [حماية المسار بتسجيل الدخول](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/src/auth/protected-route.tsx)
-- [عقد أخطاء API](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/src/lib/api-client.ts)
-- [أوامر البناء والفحص واختبارات المتصفح](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/dashboard/package.json)
+- [صفحة التذاكر الموجودة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/pages/tickets/tickets.tsx)
+- [عميل API للتذاكر](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/api/tickets.ts)
+- [المسارات والتحميل المؤجل والترجمة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/routes.tsx)
+- [تسجيل كتالوجات الترجمة وتحميلها](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/i18n.ts)
+- [بيانات التنقل ومرشحات الصلاحيات](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/components/layout/nav-data.ts)
+- [حماية المسار بتسجيل الدخول](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/auth/protected-route.tsx)
+- [عقد أخطاء API](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/lib/api-client.ts)
+- [أوامر البناء والفحص واختبارات المتصفح](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/package.json)

@@ -46,7 +46,7 @@ If users cannot enter an existing workspace, inspect activation, validity and th
 
 ## Implementation references
 
-- [Tenant creation contract](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Multitenancy/Modules.Multitenancy.Contracts/v1/CreateTenant/CreateTenantCommand.cs)
-- [Creation and provisioning sequence](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Multitenancy/Modules.Multitenancy/Features/v1/CreateTenant/CreateTenantCommandHandler.cs)
-- [Tenant routes and expiry job](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)
-- [Theme persistence and cache](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs)
+- [Tenant creation contract](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Multitenancy/Modules.Multitenancy.Contracts/v1/CreateTenant/CreateTenantCommand.cs)
+- [Creation and provisioning sequence](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Multitenancy/Modules.Multitenancy/Features/v1/CreateTenant/CreateTenantCommandHandler.cs)
+- [Tenant routes and expiry job](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)
+- [Theme persistence and cache](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs)

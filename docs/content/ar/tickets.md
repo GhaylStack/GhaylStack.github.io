@@ -45,7 +45,7 @@ order: 50
 
 ## مراجع التنفيذ
 
-- [انتقالات حالة التذكرة](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Tickets/Modules.Tickets/Domain/Ticket.cs)
-- [عقود سياسة مستوى الخدمة](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Tickets/Modules.Tickets.Contracts/v1/Tickets/TicketSlaContracts.cs)
-- [مطابقة السياسة وأهلية المستجيب](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Tickets/Modules.Tickets/Sla/TicketServiceLevels.cs)
-- [فحص التجاوز واختيار المستلم](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Modules/Tickets/Modules.Tickets/Sla/TicketSlaScanner.cs)
+- [انتقالات حالة التذكرة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Tickets/Modules.Tickets/Domain/Ticket.cs)
+- [عقود سياسة مستوى الخدمة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Tickets/Modules.Tickets.Contracts/v1/Tickets/TicketSlaContracts.cs)
+- [مطابقة السياسة وأهلية المستجيب](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Tickets/Modules.Tickets/Sla/TicketServiceLevels.cs)
+- [فحص التجاوز واختيار المستلم](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Tickets/Modules.Tickets/Sla/TicketSlaScanner.cs)

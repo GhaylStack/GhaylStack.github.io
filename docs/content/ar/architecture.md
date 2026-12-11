@@ -52,7 +52,7 @@ dotnet test src/Tests/Architecture.Tests -c Release
 
 ## مراجع التنفيذ
 
-- [API composition](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Host/GhaylStack.Api/Program.cs)
-- [Local orchestration](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Host/GhaylStack.AppHost/AppHost.cs)
-- [Migrator composition](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Host/GhaylStack.DbMigrator/Program.cs)
-- [Architecture tests](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/src/Tests/Architecture.Tests/ModuleArchitectureTests.cs)
+- [API composition](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Host/GhaylStack.Api/Program.cs)
+- [Local orchestration](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Host/GhaylStack.AppHost/AppHost.cs)
+- [Migrator composition](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Host/GhaylStack.DbMigrator/Program.cs)
+- [Architecture tests](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Tests/Architecture.Tests/ModuleArchitectureTests.cs)

@@ -39,7 +39,7 @@ Edit the Markdown or the generator, then rebuild. Direct changes to generated HT
 
 ## Source revision and evidence
 
-The handbook previews [platform source 78f17b9](https://github.com/GhaylStack/ghaylstack/commit/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000) for the proposed **1.1.0** release. Implementation links use that exact revision. The published CLI and template remain **1.0.2**. The public installation path and historical setup video retain their own version labels. Preview source links establish which files to inspect. They do not certify every documented deployment or device.
+The handbook previews [platform source fa7b60f](https://github.com/GhaylStack/ghaylstack/commit/fa7b60f88571e04b3d927e082e794dcb8246dfe3) for the proposed **1.1.0** release. Implementation links use that exact revision. The published CLI and template remain **1.0.2**. The public installation path and historical setup video retain their own version labels. Preview source links establish which files to inspect. They do not certify every documented deployment or device.
 
 When updating the documented release, review the changed source behavior, update affected articles in both languages and align the generator's `SOURCE`, `VERSION` and `PUBLISHED` values. Keep commands for the GhaylStack source checkout distinct from commands for a generated application whose solution and host names have changed.
 

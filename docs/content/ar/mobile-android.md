@@ -71,10 +71,10 @@ export EXPO_PUBLIC_API_URL="http://127.0.0.1:15099"
 
 ## مراجع التنفيذ
 
-- [إعداد الهاتف والتحقق وحسابات الاختبار](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/mobile/README.md)
-- [أوامر الحزمة](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/mobile/package.json)
-- [معرّفات التطبيق والصور والإضافات](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/mobile/app.config.ts)
-- [التحقق من العنوان وحدود الجلسة](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/mobile/src/session.ts)
-- [التخزين الآمن ونقل الملفات](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/clients/mobile/src/native.ts)
-- [أوامر تصدير حزم الإصدار](https://github.com/GhaylStack/ghaylstack/blob/78f17b9a6ac5023b5af4f2372c8b2c9530a0e000/.github/workflows/frontend.yml)
+- [إعداد الهاتف والتحقق وحسابات الاختبار](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/README.md)
+- [أوامر الحزمة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/package.json)
+- [معرّفات التطبيق والصور والإضافات](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/app.config.ts)
+- [التحقق من العنوان وحدود الجلسة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/src/session.ts)
+- [التخزين الآمن ونقل الملفات](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/src/native.ts)
+- [أوامر تصدير حزم الإصدار](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/.github/workflows/frontend.yml)
 - [Expo: البناء الأصلي محليًا](https://docs.expo.dev/guides/local-app-development/)

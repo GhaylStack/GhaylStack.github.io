@@ -51,7 +51,7 @@ This creates a new application directory. It does not rename an existing checkou
 
 ## Understand the documented release
 
-The source links follow the 1.1.0 preview. The public CLI and template are both 1.0.2. The mobile client is available as source with emulator and Simulator coverage. See [releases](releases.md) before choosing a version.
+The source links follow the 1.1.0 release. The public CLI and template are both 1.0.2. The mobile client is available as source with emulator and Simulator coverage. See [releases](releases.md) before choosing a version.
 
 A useful first acceptance check is to sign into Admin with the root account, then open Acme and Globex in separate browser profiles. Confirm the selected tenant, change the interface language and inspect a module you plan to extend. Completing that exercise establishes a working development environment, not production acceptance.
 

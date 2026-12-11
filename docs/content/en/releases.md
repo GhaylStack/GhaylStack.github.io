@@ -5,9 +5,9 @@ section: "reference"
 order: 2
 ---
 
-## Compare the preview with the public release
+## Release and package availability
 
-The 1.1.0 preview follows [this source revision](https://github.com/GhaylStack/ghaylstack/commit/b8990e533c7f44ed6600815cbd8f89303c225a0c). Use the [source checkout](quickstart.md) to try it. The preview adds `g run` for Aspire projects. Its package version is reserved for local candidate builds.
+GhaylStack **1.1.0** uses [this source revision](https://github.com/GhaylStack/ghaylstack/commit/b8990e533c7f44ed6600815cbd8f89303c225a0c). Follow the [source setup](quickstart.md) while NuGet indexing completes. The older package channel and its audit warning are documented below.
 
 When another tab changes the signed-in user or tenant, Admin and Dashboard clear cached queries and reopen private views. Dashboard also does this when the impersonating operator changes. Save edits before switching accounts. Server authorization and session revocation still apply separately.
 

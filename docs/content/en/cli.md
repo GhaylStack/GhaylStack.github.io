@@ -7,7 +7,7 @@ order: 1
 
 ## Launch with the preview CLI
 
-The 1.1.0 preview adds `g run`. With the matching preview tool and an Aspire project, use `g run MyCompany --dry-run` to check the target, then `g run MyCompany`. Stop with Ctrl+C. New preview projects keep the development signing key in the ignored API file `appsettings.Development.local.json`. Keep it and the Compose `.env` private.
+The 1.1.0 release adds `g run`. With the matching preview tool and an Aspire project, use `g run MyCompany --dry-run` to check the target, then `g run MyCompany`. Stop with Ctrl+C. New preview projects keep the development signing key in the ignored API file `appsettings.Development.local.json`. Keep it and the Compose `.env` private.
 
 The install commands below select public 1.0.2. Use `run-local.cmd` on Windows or start AppHost as shown in [quickstart](quickstart.md).
 

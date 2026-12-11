@@ -5,7 +5,7 @@ section: "getting-started"
 order: 4
 ---
 
-These commands use the published 1.0.2 packages. To inspect the 1.1.0 preview, follow the [source checkout](quickstart.md).
+These commands use the published 1.0.2 packages. To inspect the 1.1.0 release, follow the [source checkout](quickstart.md).
 
 ## Choose a generation path
 

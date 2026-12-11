@@ -131,8 +131,8 @@ def shell(pages, lang, page=None):
  description = page['description'] if page else labels['intro']
  preview = 'معاينة' if rtl else 'Preview'
  release_note = (
-  f'هذه معاينة للمصدر <bdi>v{VERSION}</bdi>. الإصدار المنشور على NuGet هو <bdi>v{PUBLISHED}</bdi>.'
-  if rtl else f'This handbook previews the v{VERSION} source. NuGet packages are available at v{PUBLISHED}.'
+  f'هذا دليل غيل <bdi>v{VERSION}</bdi>. إلى حين اكتمال فهرسة الحزمتين يمكن استخدام المصدر. آخر نسخة تحققنا من حزمتَيها هي <bdi>v{PUBLISHED}</bdi>.'
+  if rtl else f'GhaylStack v{VERSION}. Use the source checkout while package indexing completes. The last verified NuGet package pair is v{PUBLISHED}.'
  )
  release_link = 'الفرق بين النسختين' if rtl else 'Compare versions'
  notice = f'<p class="release-note">{release_note} <a href="/docs/{lang}/releases/">{release_link}</a></p>'

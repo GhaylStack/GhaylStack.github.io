@@ -33,7 +33,7 @@ Complete [prerequisites](prerequisites.md) and start Docker. The two paths below
 
 A source clone retains GhaylStack names. Use [project generation](project-generation.md) when you want your own application names. All following commands run from the corresponding project root.
 
-## Run the 1.1.0 preview from source
+## Run the 1.1.0 release from source
 
 ```sh
 git clone https://github.com/GhaylStack/ghaylstack.git
@@ -46,7 +46,7 @@ pwsh src/Host/GhaylStack.Api/bin/Release/net11.0/playwright.ps1 install chromium
 dotnet run --project src/Host/GhaylStack.AppHost --launch-profile https
 ```
 
-This checkout selects the preview. For the public release, use `git checkout v1.0.2` instead. The browser installation is for PDF printing; consult [PDF rendering](pdf.md) for Linux dependencies and runtime identity requirements.
+This checkout selects 1.1.0. For the older 1.0.2, use `git checkout v1.0.2` instead. The browser installation is for PDF printing; consult [PDF rendering](pdf.md) for Linux dependencies and runtime identity requirements.
 
 If the preview build reports `MSB5002` because the first Aspire CLI restore through DNX exceeded 120 seconds, run this command from the checkout with the same .NET profile.
 
@@ -58,7 +58,7 @@ Once it prints the version, retry the failed build. If the restore fails, check 
 
 ## Generate an application with published 1.0.2
 
-**Build warning for 1.0.2.** The published packages generated a project, but its clean default build stopped when NuGet audit reported [NU1902](https://github.com/advisories/GHSA-47j5-f64q-w7xc) and [NU1903](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) as errors. Keep auditing enabled. To try the updated dependencies, [run the fa7b60f source preview](#run-the-110-preview-from-source).
+**Build warning for 1.0.2.** The published packages generated a project, but its clean default build stopped when NuGet audit reported [NU1902](https://github.com/advisories/GHSA-47j5-f64q-w7xc) and [NU1903](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) as errors. Keep auditing enabled. To try the updated dependencies, [run the b8990e5 release source](#run-the-110-release-from-source).
 
 Use a fresh .NET profile for the published pair. If you have other templates, [check the active version](project-generation.md) before generating your project.
 

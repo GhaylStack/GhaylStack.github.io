@@ -7,7 +7,7 @@ order: 2
 
 ## Compare the preview with the public release
 
-The 1.1.0 preview follows [this source revision](https://github.com/GhaylStack/ghaylstack/commit/fa7b60f88571e04b3d927e082e794dcb8246dfe3). Use the [source checkout](quickstart.md) to try it. The preview adds `g run` for Aspire projects. Its package version is reserved for local candidate builds.
+The 1.1.0 preview follows [this source revision](https://github.com/GhaylStack/ghaylstack/commit/b8990e533c7f44ed6600815cbd8f89303c225a0c). Use the [source checkout](quickstart.md) to try it. The preview adds `g run` for Aspire projects. Its package version is reserved for local candidate builds.
 
 When another tab changes the signed-in user or tenant, Admin and Dashboard clear cached queries and reopen private views. Dashboard also does this when the impersonating operator changes. Save edits before switching accounts. Server authorization and session revocation still apply separately.
 
@@ -25,7 +25,9 @@ The public [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/ta
 
 ## Understand the stable scope
 
-The optional mobile client remains experimental. At the earlier revision `e964163`, the [Android emulator](mobile-android.md) exercised sign-in against a disposable backend. The [iOS Simulator](mobile-ios.md) reached the English sign-in form. Authenticated iOS journeys, physical devices and closed-app notifications need separate verification.
+For preview `fa7b60f`, [native launch](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) built an Android debug APK for the x86_64 emulator and an unsigned app for iOS Simulator. The [Android backend check](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) exercised sign-in, Arabic and English, both themes and foreground restoration. Release signing and store distribution still require separate evidence. Physical Android and iPhone journeys, push delivery and opening after termination, screen-reader speech that needs an unavailable device, and native ARM64 execution are deferred until the relevant hardware is available.
+
+The optional mobile client is distributed as source. At the earlier revision `e964163`, the [Android emulator](mobile-android.md) exercised sign-in against a disposable backend. The [iOS Simulator](mobile-ios.md) reached the English sign-in form. Authenticated iOS journeys, physical devices and closed-app notifications need separate verification.
 
 PDF printing requires a supported sandboxed Chromium environment. The private worker is an experimental deployment option, and its AWS deployment is unverified. These constraints belong to the installation decision, not only the release announcement.
 
@@ -53,4 +55,4 @@ Back up and test restore, run DbMigrator before deploying the matching API, then
 
 ## Sources
 
-[Changelog](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/KNOWN-LIMITATIONS.md).
+[Changelog](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/KNOWN-LIMITATIONS.md).

@@ -7,7 +7,7 @@ order: 2
 
 ## الفرق بين المعاينة والإصدار المنشور
 
-تعتمد معاينة 1.1.0 على [هذه المراجعة من المصدر](https://github.com/GhaylStack/ghaylstack/commit/fa7b60f88571e04b3d927e082e794dcb8246dfe3). لتجربتها اتبع [خطوات تشغيل المصدر](quickstart.md). تضيف المعاينة الأمر `g run` لمشاريع Aspire، ويُستخدم رقمها حاليًا للحزم المبنية محليًا للاختبار.
+تعتمد معاينة 1.1.0 على [هذه المراجعة من المصدر](https://github.com/GhaylStack/ghaylstack/commit/b8990e533c7f44ed6600815cbd8f89303c225a0c). لتجربتها اتبع [خطوات تشغيل المصدر](quickstart.md). تضيف المعاينة الأمر `g run` لمشاريع Aspire، ويُستخدم رقمها حاليًا للحزم المبنية محليًا للاختبار.
 
 عند تغيير المستخدم أو المستأجر من علامة تبويب أخرى، يمسح تطبيقَا الإدارة ولوحة التحكم نتائج الاستعلامات المخزنة ويعيدان فتح الصفحات الخاصة. تفعل لوحة التحكم ذلك أيضًا عند تغيّر المشغّل الذي يعمل بالنيابة عن المستخدم. احفظ تعديلاتك قبل تبديل الحساب. يظل التحقق من الصلاحيات وإبطال الجلسات من مسؤولية الخادم.
 
@@ -25,7 +25,9 @@ order: 2
 
 ## افهم النطاق المستقر
 
-يبقى تطبيق الهاتف اختياريًا وتجريبيًا. في المراجعة السابقة `e964163` اختبر [محاكي Android](mobile-android.md) تسجيل الدخول بخادم مؤقت، ووصل [محاكي iOS](mobile-ios.md) إلى شاشة الدخول الإنجليزية. ما زلنا بحاجة إلى التحقق من الاستخدام بعد تسجيل الدخول على iOS ومن الأجهزة الحقيقية والإشعارات بعد إغلاق التطبيق.
+في المعاينة `fa7b60f`، بنى [اختبار التشغيل](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) ملف APK تجريبيًا لمحاكي Android بمعمارية x86_64 وتطبيقًا غير موقّع لمحاكي iOS. وتحقق [اختبار Android مع الخادم](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) من تسجيل الدخول والعربية والإنجليزية والمظهرين واستعادة التطبيق في المقدمة. ما زال توقيع إصدارات التوزيع والنشر في المتاجر بحاجة إلى دليل مستقل. أُجّلت تجارب أجهزة Android وiPhone الفعلية، ووصول إشعارات الدفع وفتحها بعد إنهاء التطبيق، ونطق قارئ الشاشة عندما يتطلب جهازًا غير متاح، والتشغيل الأصلي على ARM64 إلى حين توافر العتاد المعني.
+
+يُتاح تطبيق الهاتف الاختياري بصيغته المصدرية. في المراجعة السابقة `e964163` اختبر [محاكي Android](mobile-android.md) تسجيل الدخول بخادم مؤقت، ووصل [محاكي iOS](mobile-ios.md) إلى شاشة الدخول الإنجليزية. ما زلنا بحاجة إلى التحقق من الاستخدام بعد تسجيل الدخول على iOS ومن الأجهزة الحقيقية والإشعارات بعد إغلاق التطبيق.
 
 تحتاج طباعة PDF بيئة تسمح بـChromium المعزول. وخدمة الطباعة الخاصة خيار نشر تجريبي لم يتحقق على AWS. تؤثر هذه الحدود في قرار التثبيت نفسه، وينبغي مراجعتها مع متطلبات التشغيل.
 
@@ -53,4 +55,4 @@ dotnet new install GhaylStack.NET.StarterKit@1.0.2
 
 ## المصادر
 
-[سجل التغييرات](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/CHANGELOG.md)، و[خصائص الإصدار](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Directory.Build.props)، و[حزمة القالب](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/templates/GhaylStack.NET.StarterKit.csproj)، و[حزمة CLI](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Tools/CLI/GhaylStack.CLI.csproj)، و[نتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/KNOWN-LIMITATIONS.md).
+[سجل التغييرات](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/CHANGELOG.md)، و[خصائص الإصدار](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Directory.Build.props)، و[حزمة القالب](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/templates/GhaylStack.NET.StarterKit.csproj)، و[حزمة CLI](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Tools/CLI/GhaylStack.CLI.csproj)، و[نتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/KNOWN-LIMITATIONS.md).

@@ -54,7 +54,7 @@ valid = hmac.compare_digest(expected, signature_header)
 
 ## مراجع التنفيذ
 
-- [مطابقة الحدث وتوزيعه داخل المؤسسة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookFanoutHandler.cs)
-- [صيغة التوقيع](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookPayloadSigner.cs)
-- [الترويسات والسجلات والمحاولات](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookDispatchJob.cs)
-- [فحص عناوين الوجهة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookUrlGuard.cs)
+- [مطابقة الحدث وتوزيعه داخل المؤسسة](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookFanoutHandler.cs)
+- [صيغة التوقيع](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookPayloadSigner.cs)
+- [الترويسات والسجلات والمحاولات](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookDispatchJob.cs)
+- [فحص عناوين الوجهة](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookUrlGuard.cs)

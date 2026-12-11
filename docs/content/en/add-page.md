@@ -80,11 +80,11 @@ Use the existing `npm run test:e2e` setup for meaningful behavior checks. A rout
 
 ## Implementation references
 
-- [Existing Tickets page](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/pages/tickets/tickets.tsx)
-- [Typed Tickets API client](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/api/tickets.ts)
-- [Lazy routing and namespaces](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/routes.tsx)
-- [Catalog registration and loading](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/i18n.ts)
-- [Navigation and permission filters](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/components/layout/nav-data.ts)
-- [Authentication route boundary](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/auth/protected-route.tsx)
-- [API error contract](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/src/lib/api-client.ts)
-- [Build, lint and browser-test scripts](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/dashboard/package.json)
+- [Existing Tickets page](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/dashboard/src/pages/tickets/tickets.tsx)
+- [Typed Tickets API client](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/dashboard/src/api/tickets.ts)
+- [Lazy routing and namespaces](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/dashboard/src/routes.tsx)
+- [Catalog registration and loading](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/dashboard/src/i18n.ts)
+- [Navigation and permission filters](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/dashboard/src/components/layout/nav-data.ts)
+- [Authentication route boundary](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/dashboard/src/auth/protected-route.tsx)
+- [API error contract](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/dashboard/src/lib/api-client.ts)
+- [Build, lint and browser-test scripts](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/dashboard/package.json)

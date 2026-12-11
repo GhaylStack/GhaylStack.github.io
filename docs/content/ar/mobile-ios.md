@@ -9,7 +9,9 @@ order: 60
 
 على نسخة موقّعة ومفعّلة للإشعارات، أغلق التطبيق إغلاقًا عاديًا ثم اضغط على تنبيه جديد. ينتظر التطبيق استعادة الجلسة ويتحقق من صلاحية عرض الصندوق قبل فتح صندوق الحساب الحالي. يتجاهل المسارات ومعرّفات الحساب الواردة في الحمولة. كرّر التجربة بعد رفض الإذن وتبديل الحساب وإلغاء الجلسة. تحقّق على جهاز فعلي من الوصول والفتح كلّ على حدة.
 
-تطبيق الهاتف اختياري وتجريبي. في مراجعة المعاينة `e964163` بنى [اختبار محاكي iOS](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265445/job/149441579681) نسخة Release بلا توقيع وثبّتها على محاكي iPhone 17 بنظام iOS 26.4. شغّل الاختبار التطبيق وتحقّق من ظهور نموذج الدخول بالإنجليزية. يعلن التطبيق دعم العربية والإنجليزية في إعداداته. يلزم التحقق بصورة مستقلة من العرض العربي، والاستخدام بعد تسجيل الدخول، والتوقيع، والأجهزة الحقيقية، ووصول الإشعارات. تشرح الخطوات التالية طريقة الاختبار على Mac.
+في المعاينة `fa7b60f`، بنى [اختبار التشغيل](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) ملف APK تجريبيًا لمحاكي Android بمعمارية x86_64 وتطبيقًا غير موقّع لمحاكي iOS. وتحقق [اختبار Android مع الخادم](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) من تسجيل الدخول والعربية والإنجليزية والمظهرين واستعادة التطبيق في المقدمة. ما زال توقيع إصدارات التوزيع والنشر في المتاجر بحاجة إلى دليل مستقل. أُجّلت تجارب أجهزة Android وiPhone الفعلية، ووصول إشعارات الدفع وفتحها بعد إنهاء التطبيق، ونطق قارئ الشاشة عندما يتطلب جهازًا غير متاح، والتشغيل الأصلي على ARM64 إلى حين توافر العتاد المعني.
+
+يتاح مصدر تطبيق الهاتف ضمن العميل الاختياري. في مراجعة المعاينة `e964163` بنى [اختبار محاكي iOS](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265445/job/149441579681) نسخة Release بلا توقيع وثبّتها على محاكي iPhone 17 بنظام iOS 26.4. شغّل الاختبار التطبيق وتحقّق من ظهور نموذج الدخول بالإنجليزية. يعلن التطبيق دعم العربية والإنجليزية في إعداداته. يلزم التحقق بصورة مستقلة من العرض العربي، والاستخدام بعد تسجيل الدخول، والتوقيع، والأجهزة الحقيقية، ووصول الإشعارات. تشرح الخطوات التالية طريقة الاختبار على Mac.
 
 استخدم `g new AcmeDesk --mobile` لتضمين العميل في مشروع مولّد. شغّل خادمه باتباع [البداية السريعة](quickstart.md) قبل تجربة الشاشات التي تتطلب الدخول.
 
@@ -73,12 +75,12 @@ npx expo export --platform ios --output-dir dist-ios
 
 ## مراجع التنفيذ
 
-- [إعداد الهاتف ونتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/README.md)
-- [أوامر البناء الأصلي](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/package.json)
-- [إعدادات iOS والإضافات المشروطة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/app.config.ts)
-- [الجلسة والتحقق من عنوان API](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/src/session.ts)
-- [SecureStore ونقل الملفات الأصلي](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/src/native.ts)
-- [مرحلة تصدير الحزم في CI](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/.github/workflows/frontend.yml)
+- [إعداد الهاتف ونتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/mobile/README.md)
+- [أوامر البناء الأصلي](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/mobile/package.json)
+- [إعدادات iOS والإضافات المشروطة](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/mobile/app.config.ts)
+- [الجلسة والتحقق من عنوان API](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/mobile/src/session.ts)
+- [SecureStore ونقل الملفات الأصلي](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/mobile/src/native.ts)
+- [مرحلة تصدير الحزم في CI](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/.github/workflows/frontend.yml)
 - [Expo: البناء الأصلي محليًا](https://docs.expo.dev/guides/local-app-development/)
 - [Apple: التشغيل على المحاكي أو الجهاز](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices)
 - [Apple: التوقيع والإمكانات](https://help.apple.com/xcode/mac/current/en.lproj/dev60b6fbbc7.html)

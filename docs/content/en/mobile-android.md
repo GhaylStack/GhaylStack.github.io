@@ -9,7 +9,9 @@ order: 50
 
 On a signed build with push enabled, tap a new alert after closing the app normally. The app waits for session restoration and checks inbox permission before opening the current account’s inbox. It ignores routes and account identifiers in the payload. Repeat after denying permission, switching accounts and revoking the session. Verify delivery and opening separately on a physical device.
 
-The optional mobile client is experimental. For preview revision `e964163`, the [Android emulator job](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265605/job/149416288711) exercised sign-in against a disposable backend, language and theme changes, return from the background and switching back to organization selection. Two-factor sign-in, tickets, attachments, chat and reconnect were exercised on an earlier build. Repeat those flows for your target and verify physical devices and closed-app notifications separately.
+For preview `fa7b60f`, [native launch](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) built an Android debug APK for the x86_64 emulator and an unsigned app for iOS Simulator. The [Android backend check](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) exercised sign-in, Arabic and English, both themes and foreground restoration. Release signing and store distribution still require separate evidence. Physical Android and iPhone journeys, push delivery and opening after termination, screen-reader speech that needs an unavailable device, and native ARM64 execution are deferred until the relevant hardware is available.
+
+The mobile source is available in the optional client. For preview revision `e964163`, the [Android emulator job](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265605/job/149416288711) exercised sign-in against a disposable backend, language and theme changes, return from the background and switching back to organization selection. Two-factor sign-in, tickets, attachments, chat and reconnect were exercised on an earlier build. Repeat those flows for your target and verify physical devices and closed-app notifications separately.
 
 Generate a project with `g new AcmeDesk --mobile`, or use the existing `clients/mobile` directory. See [Quick start](quickstart.md) for the backend that the client will call.
 
@@ -71,10 +73,10 @@ If Expo prebuild stalls while scanning dependencies on Windows, run `npm ci` ins
 
 ## Implementation references
 
-- [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/README.md)
-- [Package commands](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/package.json)
-- [Native identifiers, assets and plugins](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/app.config.ts)
-- [Origin validation and session boundary](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/src/session.ts)
-- [Secure storage and file transfers](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/clients/mobile/src/native.ts)
-- [Release bundle export commands](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/.github/workflows/frontend.yml)
+- [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/mobile/README.md)
+- [Package commands](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/mobile/package.json)
+- [Native identifiers, assets and plugins](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/mobile/app.config.ts)
+- [Origin validation and session boundary](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/mobile/src/session.ts)
+- [Secure storage and file transfers](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/clients/mobile/src/native.ts)
+- [Release bundle export commands](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/.github/workflows/frontend.yml)
 - [Expo: local native compilation](https://docs.expo.dev/guides/local-app-development/)

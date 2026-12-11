@@ -46,7 +46,7 @@ Upload managed attachments using [Files](files.md) and retain their file associa
 
 ## Implementation references
 
-- [Chat endpoints](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Chat/Modules.Chat/ChatModule.cs)
-- [Channel types, membership and archive behavior](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Chat/Modules.Chat/Domain/ChatChannel.cs)
-- [Message creation, replies and mentions](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Modules/Chat/Modules.Chat/Features/v1/Messages/SendMessage/SendMessageCommandHandler.cs)
-- [Realtime membership and channel joining](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/BuildingBlocks/Web/Realtime/AppHub.cs)
+- [Chat endpoints](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Chat/Modules.Chat/ChatModule.cs)
+- [Channel types, membership and archive behavior](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Chat/Modules.Chat/Domain/ChatChannel.cs)
+- [Message creation, replies and mentions](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Chat/Modules.Chat/Features/v1/Messages/SendMessage/SendMessageCommandHandler.cs)
+- [Realtime membership and channel joining](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/BuildingBlocks/Web/Realtime/AppHub.cs)

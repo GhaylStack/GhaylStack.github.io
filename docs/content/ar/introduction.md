@@ -51,10 +51,10 @@ g new MyCompany
 
 ## افهم نطاق الإصدار الموثق
 
-تشير روابط المصدر إلى معاينة 1.1.0. إصدار الأداة والقالب المنشور هو 1.0.2، وما زال تطبيق الهاتف تجريبيًا. راجع [الإصدارات](releases.md) لاختيار النسخة.
+تشير روابط المصدر إلى معاينة 1.1.0. إصدار الأداة والقالب المنشور هو 1.0.2، ويتاح مصدر تطبيق الهاتف مع اختبارات على المحاكيات. راجع [الإصدارات](releases.md) لاختيار النسخة.
 
 للتأكد من البداية، سجّل الدخول إلى Admin بحساب الجذر، ثم افتح Acme وGlobex في ملفي متصفح منفصلين. تحقق من اسم المؤسسة، وبدّل اللغة، وافتح الوحدة التي تريد تطويرها. تثبت هذه الخطوات أن بيئة التطوير تعمل؛ وتبقى مراجعة الإعدادات والنشر مهمة مستقلة قبل استقبال مستخدمين فعليين.
 
 ## المصادر والخطوة التالية
 
-يرتكز النطاق على [تعريف المنصة](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/KNOWN-LIMITATIONS.md)، و[تجميع وحدات API](https://github.com/GhaylStack/ghaylstack/blob/fa7b60f88571e04b3d927e082e794dcb8246dfe3/src/Host/GhaylStack.Api/Program.cs). تابع إلى [المتطلبات](prerequisites.md)، أو [إضافة ميزة](add-feature.md) بعد نجاح التشغيل الأول.
+يرتكز النطاق على [تعريف المنصة](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/KNOWN-LIMITATIONS.md)، و[تجميع وحدات API](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Host/GhaylStack.Api/Program.cs). تابع إلى [المتطلبات](prerequisites.md)، أو [إضافة ميزة](add-feature.md) بعد نجاح التشغيل الأول.

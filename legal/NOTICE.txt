@@ -32,7 +32,12 @@ Chromium credits — https://www.chromium.org/developers/how-tos/credits/
 RedisInsight 3.10.2 — https://github.com/redis/RedisInsight/blob/3.10.2/LICENSE
 gosu — https://github.com/tianon/gosu/tree/29b939aa5bd4dc588af765b8248f6e39150d2565
 
-Next presentation assets
+Current presentation / العرض الحالي
+The landscape backgrounds are original geometric illustrations rendered by scripts/render-abstract-strata.py. The standalone technology badges use ordinary text labels rendered by scripts/render-technology-labels.py. Raster labels use the bundled Tajawal font. The project mark in the homepage hero is the separately supplied GhaylStack vector from the official source distribution.
+
+رُسمت خلفيات المناظر من منحنيات وألوان في سكربت الموقع. وتعرض شارات التقنيات أسماء مختصرة بخط عادي، وتستخدم صور الشارات خط تجوّل المرفق. يظهر شعار غيل المتجهي المورّد مع المصدر الرسمي فوق منظر الصفحة الرئيسية.
+
+Earlier presentation credits / إشعارات العرض السابق
 The English site retains the original attribution text above. Product names and marks belong to their respective owners and identify the technologies used. No endorsement is implied.
 Docker Moby — docker.com
 PostgreSQL elephant — postgresql.org/media/img/about/press/elephant.png

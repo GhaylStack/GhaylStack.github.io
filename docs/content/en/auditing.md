@@ -43,8 +43,8 @@ If recent entries are absent, inspect the background worker, database health and
 
 ## Implementation references
 
-- [Audit pipeline and scheduled retention](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Auditing/Modules.Auditing/AuditingModule.cs)
-- [Search windows and cross-tenant authorization](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Auditing/Modules.Auditing/Features/v1/GetAudits/GetAuditsQueryHandler.cs)
-- [HTTP capture defaults](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Auditing/Modules.Auditing.Contracts/AuditHttpOptions.cs)
-- [Retention defaults](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Auditing/Modules.Auditing.Contracts/AuditRetentionOptions.cs)
-- [Field-name masking](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Auditing/Modules.Auditing/Infrastructure/Serialization/JsonMaskingService.cs)
+- [Audit pipeline and scheduled retention](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Auditing/Modules.Auditing/AuditingModule.cs)
+- [Search windows and cross-tenant authorization](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Auditing/Modules.Auditing/Features/v1/GetAudits/GetAuditsQueryHandler.cs)
+- [HTTP capture defaults](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Auditing/Modules.Auditing.Contracts/AuditHttpOptions.cs)
+- [Retention defaults](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Auditing/Modules.Auditing.Contracts/AuditRetentionOptions.cs)
+- [Field-name masking](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Auditing/Modules.Auditing/Infrastructure/Serialization/JsonMaskingService.cs)

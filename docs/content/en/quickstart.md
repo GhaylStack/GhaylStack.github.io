@@ -20,7 +20,7 @@ In **v1.0.2**, Windows users can run `run-local.cmd` from CMD or `.\run-local.ps
 .\run-local.ps1 -TrustDevCertificate
 ```
 
-The default web URLs are **http://localhost:5173** (Admin) and **http://localhost:5174** (Dashboard). Aspire runs at **https://localhost:15888**; obtain the API's actual HTTPS URL from Aspire. `-WebHttps` optionally uses HTTPS for Vite. Development uploads to RustFS over signed HTTP can be blocked as mixed content; use the [production Caddy HTTPS proxy](deployment.md) for complete TLS. See [Windows troubleshooting](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/docs/WINDOWS-LOCAL.md).
+The default web URLs are **http://localhost:5173** (Admin) and **http://localhost:5174** (Dashboard). Aspire runs at **https://localhost:15888**; obtain the API's actual HTTPS URL from Aspire. `-WebHttps` optionally uses HTTPS for Vite. Development uploads to RustFS over signed HTTP can be blocked as mixed content; use the [production Caddy HTTPS proxy](deployment.md) for complete TLS. See [Windows troubleshooting](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/docs/WINDOWS-LOCAL.md).
 
 ## Choose the correct project paths
 
@@ -38,7 +38,7 @@ A source clone retains GhaylStack names. Use [project generation](project-genera
 ```sh
 git clone https://github.com/GhaylStack/ghaylstack.git
 cd ghaylstack
-git checkout --detach b8990e533c7f44ed6600815cbd8f89303c225a0c
+git checkout --detach 7093c64dcd0aaef12a7598b7080b17d4cae63831
 npm ci --prefix clients/admin
 npm ci --prefix clients/dashboard
 dotnet build src/GhaylStack.slnx -c Release
@@ -58,7 +58,7 @@ Once it prints the version, retry the failed build. If the restore fails, check 
 
 ## Generate an application with published 1.0.2
 
-**Build warning for 1.0.2.** The published packages generated a project, but its clean default build stopped when NuGet audit reported [NU1902](https://github.com/advisories/GHSA-47j5-f64q-w7xc) and [NU1903](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) as errors. Keep auditing enabled. To try the updated dependencies, [run the b8990e5 release source](#run-the-110-release-from-source).
+**Build warning for 1.0.2.** The published packages generated a project, but its clean default build stopped when NuGet audit reported [NU1902](https://github.com/advisories/GHSA-47j5-f64q-w7xc) and [NU1903](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) as errors. Keep auditing enabled. To try the updated dependencies, [run the 7093c64 release source](#run-the-110-release-from-source).
 
 Use a fresh .NET profile for the published pair. If you have other templates, [check the active version](project-generation.md) before generating your project.
 
@@ -90,4 +90,4 @@ Stop AppHost with `Ctrl+C`. Data volumes persist, and the default container life
 
 ## Sources and next steps
 
-[Startup graph](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Host/GhaylStack.AppHost/AppHost.cs), [generated README](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/README-template.md) and [health endpoints](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). Continue to [configuration](configuration.md) or [add a feature](add-feature.md).
+[Startup graph](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Host/GhaylStack.AppHost/AppHost.cs), [generated README](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/README-template.md) and [health endpoints](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). Continue to [configuration](configuration.md) or [add a feature](add-feature.md).

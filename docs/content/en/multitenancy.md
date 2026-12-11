@@ -47,8 +47,8 @@ Read [persistence](persistence.md), [background jobs](background-jobs.md) and [e
 
 ## Implementation references
 
-- [Tenant resolution and lifecycle guard](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)
-- [Tenant constants](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/BuildingBlocks/Shared/Multitenancy/MultitenancyConstants.cs)
-- [Tenant-aware context](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/BuildingBlocks/Persistence/Context/BaseDbContext.cs)
-- [Tenant isolation conventions](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/BuildingBlocks/Persistence/TenantIsolationExtensions.cs)
-- [Isolation tests](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Tests/Architecture.Tests/TenantIsolationTests.cs)
+- [Tenant resolution and lifecycle guard](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Multitenancy/Modules.Multitenancy/MultitenancyModule.cs)
+- [Tenant constants](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/BuildingBlocks/Shared/Multitenancy/MultitenancyConstants.cs)
+- [Tenant-aware context](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/BuildingBlocks/Persistence/Context/BaseDbContext.cs)
+- [Tenant isolation conventions](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/BuildingBlocks/Persistence/TenantIsolationExtensions.cs)
+- [Isolation tests](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Tests/Architecture.Tests/TenantIsolationTests.cs)

@@ -54,9 +54,9 @@ new FshPermission("Create Brands", ActionConstants.Create, Brands.Resource)
 
 ## مراجع التنفيذ
 
-- [Permission definition and registry](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/BuildingBlocks/Shared/Identity/PermissionConstants.cs)
-- [Catalog permission pattern](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Catalog/Modules.Catalog.Contracts/Authorization/CatalogPermissions.cs)
-- [Cumulative permission handling](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Identity/Modules.Identity/Authorization/RequiredPermissionAuthorizationHandler.cs)
-- [Workflow scope provider](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Workflows/Modules.Workflows/WorkflowsModule.cs)
-- [Permission registration integration tests](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Tests/Integration.Tests/Tests/Catalog/PermissionRegistrationTests.cs)
-- [Role synchronization](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)
+- [Permission definition and registry](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/BuildingBlocks/Shared/Identity/PermissionConstants.cs)
+- [Catalog permission pattern](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Catalog/Modules.Catalog.Contracts/Authorization/CatalogPermissions.cs)
+- [Cumulative permission handling](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Identity/Modules.Identity/Authorization/RequiredPermissionAuthorizationHandler.cs)
+- [Workflow scope provider](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Workflows/Modules.Workflows/WorkflowsModule.cs)
+- [Permission registration integration tests](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Tests/Integration.Tests/Tests/Catalog/PermissionRegistrationTests.cs)
+- [Role synchronization](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)

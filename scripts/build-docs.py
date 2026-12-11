@@ -11,7 +11,7 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
-SOURCE = 'https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/'
+SOURCE = 'https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/'
 REVIEW = SOURCE.replace('/blob/', '/commit/').rstrip('/')
 ORIGIN = 'https://ghaylstack.github.io'
 VERSION = '1.1.0'
@@ -131,8 +131,8 @@ def shell(pages, lang, page=None):
  description = page['description'] if page else labels['intro']
  preview = 'معاينة' if rtl else 'Preview'
  release_note = (
-  f'هذا دليل غيل <bdi>v{VERSION}</bdi>. إلى حين اكتمال فهرسة الحزمتين يمكن استخدام المصدر. آخر نسخة تحققنا من حزمتَيها هي <bdi>v{PUBLISHED}</bdi>.'
-  if rtl else f'GhaylStack v{VERSION}. Use the source checkout while package indexing completes. The last verified NuGet package pair is v{PUBLISHED}.'
+  f'هذا دليل غيل <bdi>v{VERSION}</bdi>. استخدم نسخة المصدر المحددة لهذا الإصدار. آخر نسخة تحققنا من حزمتَيها هي <bdi>v{PUBLISHED}</bdi>.'
+  if rtl else f'GhaylStack v{VERSION}. Use the pinned source checkout for this version. The last verified NuGet package pair is v{PUBLISHED}.'
  )
  release_link = 'الفرق بين النسختين' if rtl else 'Compare versions'
  notice = f'<p class="release-note">{release_note} <a href="/docs/{lang}/releases/">{release_link}</a></p>'

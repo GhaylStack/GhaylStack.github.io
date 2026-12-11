@@ -7,11 +7,11 @@ order: 2
 
 ## Release and package availability
 
-GhaylStack **1.1.0** uses [this source revision](https://github.com/GhaylStack/ghaylstack/commit/7093c64dcd0aaef12a7598b7080b17d4cae63831). Follow the [source setup](quickstart.md) while NuGet indexing completes. The older package channel and its audit warning are documented below.
+GhaylStack **1.1.0** uses [this source revision](https://github.com/GhaylStack/ghaylstack/commit/f46ca14700a1e87a8edc99824a01825b878041b1). Follow the [source setup](quickstart.md) for version 1.1.0. The older package channel and its audit warning are documented below.
 
 When another tab changes the signed-in user or tenant, Admin and Dashboard clear cached queries and reopen private views. Dashboard also does this when the impersonating operator changes. Save edits before switching accounts. Server authorization and session revocation still apply separately.
 
-The public [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2), [CLI on NuGet](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) and [template on NuGet](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) are **1.0.2**. Use the public commands below to install that version. Updating the CLI leaves existing generated projects unchanged.
+The earlier [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2), [CLI on NuGet](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) and [template on NuGet](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) are **1.0.2**. Use the public commands below to install that version. Updating the CLI leaves existing generated projects unchanged.
 
 **The default 1.0.2 build can fail NuGet audit.** Keep auditing enabled. [See the advisories and preview setup](quickstart.md).
 
@@ -25,7 +25,7 @@ The public [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/ta
 
 ## Understand the stable scope
 
-For preview `fa7b60f`, [native launch](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) built an Android debug APK for the x86_64 emulator and an unsigned app for iOS Simulator. The [Android backend check](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) exercised sign-in, Arabic and English, both themes and foreground restoration. Release signing and store distribution still require separate evidence. Physical Android and iPhone journeys, push delivery and opening after termination, screen-reader speech that needs an unavailable device, and native ARM64 execution are deferred until the relevant hardware is available.
+For preview `fa7b60f`, [native launch](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) built an Android debug APK for the x86_64 emulator and an unsigned app for iOS Simulator. The [Android backend check](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) exercised sign-in, Arabic and English, both themes and foreground restoration. Release signing and store distribution still require separate evidence. Physical Android and iPhone journeys, delivery and opening of push notifications after termination, and screen-reader speech on those devices await physical testing. On source `7093c64`, the [native Linux ARM64 check](https://github.com/GhaylStack/ghaylstack/actions/runs/48723095459) ran the generated project with Docker Engine and restored PostgreSQL on an Ubuntu ARM64 runner.
 
 The optional mobile client is distributed as source. At the earlier revision `e964163`, the [Android emulator](mobile-android.md) exercised sign-in against a disposable backend. The [iOS Simulator](mobile-ios.md) reached the English sign-in form. Authenticated iOS journeys, physical devices and closed-app notifications need separate verification.
 
@@ -55,4 +55,4 @@ Back up and test restore, run DbMigrator before deploying the matching API, then
 
 ## Sources
 
-[Changelog](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/KNOWN-LIMITATIONS.md).
+[Changelog](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/CHANGELOG.md), [version properties](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Directory.Build.props), [template package](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/templates/GhaylStack.NET.StarterKit.csproj), [CLI package](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Tools/CLI/GhaylStack.CLI.csproj), [recorded validation links](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/README.md) and [release limitations](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/KNOWN-LIMITATIONS.md).

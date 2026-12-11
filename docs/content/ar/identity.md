@@ -48,6 +48,6 @@ order: 10
 
 ## مراجع التنفيذ
 
-- [تسجيل مسارات الهوية](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Identity/Modules.Identity/IdentityModule.cs)
-- [كتالوج صلاحيات الهوية](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Identity/Modules.Identity.Contracts/Authorization/IdentityPermissions.cs)
-- [مسار تعديل صلاحيات الدور](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Identity/Modules.Identity/Features/v1/Roles/UpdateRolePermissions/UpdateRolePermissionsEndpoint.cs)
+- [تسجيل مسارات الهوية](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Identity/Modules.Identity/IdentityModule.cs)
+- [كتالوج صلاحيات الهوية](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Identity/Modules.Identity.Contracts/Authorization/IdentityPermissions.cs)
+- [مسار تعديل صلاحيات الدور](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Identity/Modules.Identity/Features/v1/Roles/UpdateRolePermissions/UpdateRolePermissionsEndpoint.cs)

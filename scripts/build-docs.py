@@ -11,7 +11,7 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
-SOURCE = 'https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/'
+SOURCE = 'https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/'
 REVIEW = SOURCE.replace('/blob/', '/commit/').rstrip('/')
 ORIGIN = 'https://ghaylstack.github.io'
 VERSION = '1.1.0'

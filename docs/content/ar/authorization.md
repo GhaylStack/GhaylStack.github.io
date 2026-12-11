@@ -48,9 +48,9 @@ order: 20
 
 ## مراجع التنفيذ
 
-- [Required permission metadata](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/BuildingBlocks/Shared/Identity/Authorization/EndpointExtensions.cs)
-- [Default and fallback policies](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Identity/Modules.Identity/Authorization/Jwt/JwtAuthenticationExtensions.cs)
-- [Permission evaluation](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Identity/Modules.Identity/Authorization/RequiredPermissionAuthorizationHandler.cs)
-- [Organizational scope](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Organizations/Modules.Organizations/Authorization/OrganizationAccess.cs)
-- [Scope opt-in contract](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Organizations/Modules.Organizations.Contracts/IOrganizationScopePermissions.cs)
-- [Built-in role synchronization](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)
+- [Required permission metadata](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/BuildingBlocks/Shared/Identity/Authorization/EndpointExtensions.cs)
+- [Default and fallback policies](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Identity/Modules.Identity/Authorization/Jwt/JwtAuthenticationExtensions.cs)
+- [Permission evaluation](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Identity/Modules.Identity/Authorization/RequiredPermissionAuthorizationHandler.cs)
+- [Organizational scope](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Organizations/Modules.Organizations/Authorization/OrganizationAccess.cs)
+- [Scope opt-in contract](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Organizations/Modules.Organizations.Contracts/IOrganizationScopePermissions.cs)
+- [Built-in role synchronization](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)

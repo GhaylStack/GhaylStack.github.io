@@ -20,7 +20,7 @@ In **v1.0.2**, Windows users can run `run-local.cmd` from CMD or `.\run-local.ps
 .\run-local.ps1 -TrustDevCertificate
 ```
 
-The default web URLs are **http://localhost:5173** (Admin) and **http://localhost:5174** (Dashboard). Aspire runs at **https://localhost:15888**; obtain the API's actual HTTPS URL from Aspire. `-WebHttps` optionally uses HTTPS for Vite. Development uploads to RustFS over signed HTTP can be blocked as mixed content; use the [production Caddy HTTPS proxy](deployment.md) for complete TLS. See [Windows troubleshooting](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/docs/WINDOWS-LOCAL.md).
+The default web URLs are **http://localhost:5173** (Admin) and **http://localhost:5174** (Dashboard). Aspire runs at **https://localhost:15888**; obtain the API's actual HTTPS URL from Aspire. `-WebHttps` optionally uses HTTPS for Vite. Development uploads to RustFS over signed HTTP can be blocked as mixed content; use the [production Caddy HTTPS proxy](deployment.md) for complete TLS. See [Windows troubleshooting](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/docs/WINDOWS-LOCAL.md).
 
 ## Choose the correct project paths
 
@@ -38,7 +38,7 @@ A source clone retains GhaylStack names. Use [project generation](project-genera
 ```sh
 git clone https://github.com/GhaylStack/ghaylstack.git
 cd ghaylstack
-git checkout --detach 7093c64dcd0aaef12a7598b7080b17d4cae63831
+git checkout --detach f46ca14700a1e87a8edc99824a01825b878041b1
 npm ci --prefix clients/admin
 npm ci --prefix clients/dashboard
 dotnet build src/GhaylStack.slnx -c Release
@@ -90,4 +90,4 @@ Stop AppHost with `Ctrl+C`. Data volumes persist, and the default container life
 
 ## Sources and next steps
 
-[Startup graph](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Host/GhaylStack.AppHost/AppHost.cs), [generated README](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/README-template.md) and [health endpoints](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). Continue to [configuration](configuration.md) or [add a feature](add-feature.md).
+[Startup graph](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Host/GhaylStack.AppHost/AppHost.cs), [generated README](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/README-template.md) and [health endpoints](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). Continue to [configuration](configuration.md) or [add a feature](add-feature.md).

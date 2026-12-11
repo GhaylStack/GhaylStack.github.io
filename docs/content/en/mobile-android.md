@@ -9,7 +9,7 @@ order: 50
 
 On a signed build with push enabled, tap a new alert after closing the app normally. The app waits for session restoration and checks inbox permission before opening the current account’s inbox. It ignores routes and account identifiers in the payload. Repeat after denying permission, switching accounts and revoking the session. Verify delivery and opening separately on a physical device.
 
-For preview `fa7b60f`, [native launch](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) built an Android debug APK for the x86_64 emulator and an unsigned app for iOS Simulator. The [Android backend check](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) exercised sign-in, Arabic and English, both themes and foreground restoration. Release signing and store distribution still require separate evidence. Physical Android and iPhone journeys, push delivery and opening after termination, screen-reader speech that needs an unavailable device, and native ARM64 execution are deferred until the relevant hardware is available.
+For preview `fa7b60f`, [native launch](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) built an Android debug APK for the x86_64 emulator and an unsigned app for iOS Simulator. The [Android backend check](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) exercised sign-in, Arabic and English, both themes and foreground restoration. Release signing and store distribution still require separate evidence. Physical Android and iPhone journeys, delivery and opening of push notifications after termination, and screen-reader speech on those devices await physical testing. On source `7093c64`, the [native Linux ARM64 check](https://github.com/GhaylStack/ghaylstack/actions/runs/48723095459) ran the generated project with Docker Engine and restored PostgreSQL on an Ubuntu ARM64 runner.
 
 The mobile source is available in the optional client. For preview revision `e964163`, the [Android emulator job](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265605/job/149416288711) exercised sign-in against a disposable backend, language and theme changes, return from the background and switching back to organization selection. Two-factor sign-in, tickets, attachments, chat and reconnect were exercised on an earlier build. Repeat those flows for your target and verify physical devices and closed-app notifications separately.
 
@@ -73,10 +73,10 @@ If Expo prebuild stalls while scanning dependencies on Windows, run `npm ci` ins
 
 ## Implementation references
 
-- [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/clients/mobile/README.md)
-- [Package commands](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/clients/mobile/package.json)
-- [Native identifiers, assets and plugins](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/clients/mobile/app.config.ts)
-- [Origin validation and session boundary](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/clients/mobile/src/session.ts)
-- [Secure storage and file transfers](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/clients/mobile/src/native.ts)
-- [Release bundle export commands](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/.github/workflows/frontend.yml)
+- [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/mobile/README.md)
+- [Package commands](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/mobile/package.json)
+- [Native identifiers, assets and plugins](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/mobile/app.config.ts)
+- [Origin validation and session boundary](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/mobile/src/session.ts)
+- [Secure storage and file transfers](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/mobile/src/native.ts)
+- [Release bundle export commands](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/.github/workflows/frontend.yml)
 - [Expo: local native compilation](https://docs.expo.dev/guides/local-app-development/)

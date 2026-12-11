@@ -7,7 +7,7 @@ order: 2
 
 ## الفرق بين المعاينة والإصدار المنشور
 
-تعتمد معاينة 1.1.0 على [هذه المراجعة من المصدر](https://github.com/GhaylStack/ghaylstack/commit/7093c64dcd0aaef12a7598b7080b17d4cae63831). لتجربتها اتبع [خطوات تشغيل المصدر](quickstart.md). تضيف المعاينة الأمر `g run` لمشاريع Aspire، ويُستخدم رقمها حاليًا للحزم المبنية محليًا للاختبار.
+تعتمد معاينة 1.1.0 على [هذه المراجعة من المصدر](https://github.com/GhaylStack/ghaylstack/commit/f46ca14700a1e87a8edc99824a01825b878041b1). لتجربتها اتبع [خطوات تشغيل المصدر](quickstart.md). تضيف المعاينة الأمر `g run` لمشاريع Aspire، ويُستخدم رقمها حاليًا للحزم المبنية محليًا للاختبار.
 
 عند تغيير المستخدم أو المستأجر من علامة تبويب أخرى، يمسح تطبيقَا الإدارة ولوحة التحكم نتائج الاستعلامات المخزنة ويعيدان فتح الصفحات الخاصة. تفعل لوحة التحكم ذلك أيضًا عند تغيّر المشغّل الذي يعمل بالنيابة عن المستخدم. احفظ تعديلاتك قبل تبديل الحساب. يظل التحقق من الصلاحيات وإبطال الجلسات من مسؤولية الخادم.
 
@@ -25,7 +25,7 @@ order: 2
 
 ## افهم النطاق المستقر
 
-في المعاينة `fa7b60f`، بنى [اختبار التشغيل](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) ملف APK تجريبيًا لمحاكي Android بمعمارية x86_64 وتطبيقًا غير موقّع لمحاكي iOS. وتحقق [اختبار Android مع الخادم](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) من تسجيل الدخول والعربية والإنجليزية والمظهرين واستعادة التطبيق في المقدمة. ما زال توقيع إصدارات التوزيع والنشر في المتاجر بحاجة إلى دليل مستقل. أُجّلت تجارب أجهزة Android وiPhone الفعلية، ووصول إشعارات الدفع وفتحها بعد إنهاء التطبيق، ونطق قارئ الشاشة عندما يتطلب جهازًا غير متاح، والتشغيل الأصلي على ARM64 إلى حين توافر العتاد المعني.
+في المعاينة `fa7b60f`، بنى [اختبار التشغيل](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) ملف APK تجريبيًا لمحاكي Android بمعمارية x86_64 وتطبيقًا غير موقّع لمحاكي iOS. وتحقق [اختبار Android مع الخادم](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) من تسجيل الدخول والعربية والإنجليزية والمظهرين واستعادة التطبيق في المقدمة. ما زال توقيع إصدارات التوزيع والنشر في المتاجر بحاجة إلى دليل مستقل. تنتظر تجارب Android وiPhone على الأجهزة الفعلية، ووصول إشعارات الدفع وفتحها بعد إنهاء التطبيق، ونطق قارئ الشاشة على تلك الأجهزة اختبارها عند توافر العتاد. في المصدر `7093c64`، شغّل [اختبار Linux على ARM64](https://github.com/GhaylStack/ghaylstack/actions/runs/48723095459) المشروع المولّد باستخدام Docker Engine واستعاد قاعدة PostgreSQL على جهاز Ubuntu بمعمارية ARM64.
 
 يُتاح تطبيق الهاتف الاختياري بصيغته المصدرية. في المراجعة السابقة `e964163` اختبر [محاكي Android](mobile-android.md) تسجيل الدخول بخادم مؤقت، ووصل [محاكي iOS](mobile-ios.md) إلى شاشة الدخول الإنجليزية. ما زلنا بحاجة إلى التحقق من الاستخدام بعد تسجيل الدخول على iOS ومن الأجهزة الحقيقية والإشعارات بعد إغلاق التطبيق.
 
@@ -55,4 +55,4 @@ dotnet new install GhaylStack.NET.StarterKit@1.0.2
 
 ## المصادر
 
-[سجل التغييرات](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/CHANGELOG.md)، و[خصائص الإصدار](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Directory.Build.props)، و[حزمة القالب](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/templates/GhaylStack.NET.StarterKit.csproj)، و[حزمة CLI](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Tools/CLI/GhaylStack.CLI.csproj)، و[نتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/KNOWN-LIMITATIONS.md).
+[سجل التغييرات](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/CHANGELOG.md)، و[خصائص الإصدار](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Directory.Build.props)، و[حزمة القالب](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/templates/GhaylStack.NET.StarterKit.csproj)، و[حزمة CLI](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Tools/CLI/GhaylStack.CLI.csproj)، و[نتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/KNOWN-LIMITATIONS.md).

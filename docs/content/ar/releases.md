@@ -7,7 +7,7 @@ order: 2
 
 ## الفرق بين المعاينة والإصدار المنشور
 
-تعتمد معاينة 1.1.0 على [هذه المراجعة من المصدر](https://github.com/GhaylStack/ghaylstack/commit/b8990e533c7f44ed6600815cbd8f89303c225a0c). لتجربتها اتبع [خطوات تشغيل المصدر](quickstart.md). تضيف المعاينة الأمر `g run` لمشاريع Aspire، ويُستخدم رقمها حاليًا للحزم المبنية محليًا للاختبار.
+تعتمد معاينة 1.1.0 على [هذه المراجعة من المصدر](https://github.com/GhaylStack/ghaylstack/commit/7093c64dcd0aaef12a7598b7080b17d4cae63831). لتجربتها اتبع [خطوات تشغيل المصدر](quickstart.md). تضيف المعاينة الأمر `g run` لمشاريع Aspire، ويُستخدم رقمها حاليًا للحزم المبنية محليًا للاختبار.
 
 عند تغيير المستخدم أو المستأجر من علامة تبويب أخرى، يمسح تطبيقَا الإدارة ولوحة التحكم نتائج الاستعلامات المخزنة ويعيدان فتح الصفحات الخاصة. تفعل لوحة التحكم ذلك أيضًا عند تغيّر المشغّل الذي يعمل بالنيابة عن المستخدم. احفظ تعديلاتك قبل تبديل الحساب. يظل التحقق من الصلاحيات وإبطال الجلسات من مسؤولية الخادم.
 
@@ -55,4 +55,4 @@ dotnet new install GhaylStack.NET.StarterKit@1.0.2
 
 ## المصادر
 
-[سجل التغييرات](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/CHANGELOG.md)، و[خصائص الإصدار](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Directory.Build.props)، و[حزمة القالب](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/templates/GhaylStack.NET.StarterKit.csproj)، و[حزمة CLI](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Tools/CLI/GhaylStack.CLI.csproj)، و[نتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/KNOWN-LIMITATIONS.md).
+[سجل التغييرات](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/CHANGELOG.md)، و[خصائص الإصدار](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Directory.Build.props)، و[حزمة القالب](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/templates/GhaylStack.NET.StarterKit.csproj)، و[حزمة CLI](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Tools/CLI/GhaylStack.CLI.csproj)، و[نتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/KNOWN-LIMITATIONS.md).

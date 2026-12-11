@@ -44,7 +44,7 @@ For missing invoices, verify the tenant, subscription events, outbox and job exe
 
 ## Implementation references
 
-- [Billing routes and monthly job](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Billing/Modules.Billing/BillingModule.cs)
-- [Invoice domain rules](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Billing/Modules.Billing/Domain/Invoice.cs)
-- [Invoice and wallet service](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Billing/Modules.Billing/Services/BillingService.cs)
-- [Default currency semantics](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Billing/Modules.Billing/BillingCurrencyOptions.cs)
+- [Billing routes and monthly job](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Billing/Modules.Billing/BillingModule.cs)
+- [Invoice domain rules](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Billing/Modules.Billing/Domain/Invoice.cs)
+- [Invoice and wallet service](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Billing/Modules.Billing/Services/BillingService.cs)
+- [Default currency semantics](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Billing/Modules.Billing/BillingCurrencyOptions.cs)

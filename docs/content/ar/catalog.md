@@ -47,7 +47,7 @@ order: 70
 
 ## مراجع التنفيذ
 
-- [المسارات وتسجيل سياسة الملفات](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Catalog/Modules.Catalog/CatalogModule.cs)
-- [عقد إنشاء المنتج](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Catalog/Modules.Catalog.Contracts/v1/Products/CreateProductCommand.cs)
-- [قواعد المنتج والمخزون والصور](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Catalog/Modules.Catalog/Domain/Product.cs)
-- [صلاحيات الكتالوج](https://github.com/GhaylStack/ghaylstack/blob/b8990e533c7f44ed6600815cbd8f89303c225a0c/src/Modules/Catalog/Modules.Catalog.Contracts/Authorization/CatalogPermissions.cs)
+- [المسارات وتسجيل سياسة الملفات](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Catalog/Modules.Catalog/CatalogModule.cs)
+- [عقد إنشاء المنتج](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Catalog/Modules.Catalog.Contracts/v1/Products/CreateProductCommand.cs)
+- [قواعد المنتج والمخزون والصور](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Catalog/Modules.Catalog/Domain/Product.cs)
+- [صلاحيات الكتالوج](https://github.com/GhaylStack/ghaylstack/blob/7093c64dcd0aaef12a7598b7080b17d4cae63831/src/Modules/Catalog/Modules.Catalog.Contracts/Authorization/CatalogPermissions.cs)

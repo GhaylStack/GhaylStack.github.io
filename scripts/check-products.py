@@ -15,7 +15,7 @@ def verify(browser, lang, width):
     paths = [
         f"/demo/?lang={lang}",
         f"/ghayl-ai/{lang}/demo/",
-        "/ghayl-fleet/#tour" if lang == "ar" else "/ghayl-fleet/index.en.html#tour",
+        f"/fleet-demo/?lang={lang}",
     ]
     buttons = page.locator(".product-picker button")
     for mode in range(2):
@@ -28,6 +28,8 @@ def verify(browser, lang, width):
             page.locator("#products img").scroll_into_view_if_needed()
             page.locator("#products img").evaluate("image => image.decode()")
             assert page.locator("#products a.secondary").evaluate("a => a.href") == urljoin(ORIGIN, path)
+            app = ("stack", "ai", "fleet")[index]
+            assert page.locator(".easy-link").get_attribute("href") == f"/easy/?app={app}&lang={lang}#install"
             repo, version, guide = [
                 ("ghaylstack", "v1.1.0", "docs/WINDOWS-LOCAL.md"),
                 ("ghayl-ai", "v1.0.0", "docs/features/cloud-import.md"),

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071827">
+  <title>Ghayl Fleet · Interactive demo</title>
+  <meta name="description" content="Try a sample vehicle booking in Ghayl Fleet. Review, start and complete a trip without signing in or installing anything.">
+  <link rel="icon" href="../a/mark.svg">
+  <link rel="stylesheet" href="fleet.css">
+  <script src="fleet.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a id="brand" dir="ltr" href="/?lang=en#products"><img src="../a/mark.svg" alt="" width="30" height="33">Ghayl <span>Fleet</span></a>
+      <div class="controls">
+        <button id="language" type="button" lang="ar">العربية</button>
+        <button id="theme" type="button" aria-label="Light theme">
+          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.8 14.3A8.8 8.8 0 0 1 9.7 4.2a8.4 8.4 0 1 0 10.1 10.1Z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><span class="dot"></span><span data-key="sample"></span></p>
+        <h1 data-key="title"></h1>
+      </div>
+      <button type="button" id="reset">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.6 10a8 8 0 1 1 1.1 6"/></svg>
+        <span data-key="reset"></span>
+      </button>
+    </div>
+    <div class="layout">
+      <section class="card work" aria-labelledby="heading">
+        <ol id="steps"></ol>
+        <div>
+          <h2 id="heading" tabindex="-1"></h2>
+          <p class="muted" id="description"></p>
+        </div>
+        <form id="trip" novalidate>
+          <div id="content"></div>
+          <button id="primary" type="submit">
+            <span id="action"></span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+        </form>
+      </section>
+      <aside class="card summary" aria-labelledby="summary-title">
+        <div class="between">
+          <h2 id="summary-title" data-key="summary"></h2><span id="status" class="pill"></span>
+        </div>
+        <div class="route">
+          <svg class="trail" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <path id="contour" d="M-30 4C65 120 126 -32 242 37S380 19 440 -11"/>
+              <g id="stripe"><use href="#contour"/><use href="#contour" y="8"/><use href="#contour" y="16"/><use href="#contour" y="24"/></g>
+            </defs>
+            <g stroke="currentColor" stroke-width="1" opacity=".16"><use href="#stripe" y="-32"/><use href="#stripe"/><use href="#stripe" y="32"/><use href="#stripe" y="64"/><use href="#stripe" y="96"/></g>
+            <path id="path" d="M43 71C108 71 95 31 166 31S214 90 279 90 302 49 357 49"/>
+          </svg>
+          <span class="pin start"></span><span class="pin end"></span>
+          <strong id="from"></strong><strong id="to"></strong>
+        </div>
+        <div class="metrics">
+          <div><span data-key="distance"></span><bdi id="distance"></bdi></div>
+          <div><span id="cost-label"></span><bdi id="cost"></bdi></div>
+        </div>
+        <dl id="details"></dl>
+        <p id="formula" class="muted"></p>
+      </aside>
+    </div>
+    <p id="announcement" class="sr" role="status"></p>
+    <footer>
+      <p data-key="notice"></p>
+      <div><a id="products" href="/?lang=en#products" data-key="products"></a><a id="setup" href="/easy/?app=fleet&amp;lang=en" data-key="setup"></a></div>
+    </footer>
+  </main>
+  <noscript>Enable JavaScript to try Fleet. فعّل جافاسكربت لتجربة غيل فليت.</noscript>
+</body>
+</html>

@@ -8,7 +8,7 @@
 <p>تثبت المصادقة هوية المتصل. وتحدد الصلاحية الفعل الذي يجوز له تنفيذه. ويحدد النطاق التنظيمي الوحدات التي يصل إليها ذلك الفعل. قد يسجل مستخدم دخوله ويملك صلاحية تذاكر، لكنه لا يملك الوصول إلى الإدارة المالكة لتذكرة معينة.</p>
 <p>يشكل عزل المؤسسة حدًا إضافيًا؛ تعمل المنحة التنظيمية داخل مؤسستها. لا تنقل صلاحية فرع رئيسي المستخدم إلى مؤسسة أخرى، ولا تمنحه العضوية في إدارة كل الصلاحيات عليها تلقائيًا.</p>
 <h2 id="خذ-اسم-الصلاحية-من-مالكها">خذ اسم الصلاحية من مالكها</h2>
-<p>تتبع الأسماء الصيغة <code dir="ltr">Permissions.&lt;Resource&gt;.&lt;Action&gt;</code>. تعرّف Catalog مثلًا <code dir="ltr">Permissions.Catalog.Brands.Create</code>، ويستخدم المسار <code dir="ltr">RequirePermission(CatalogPermissions.Brands.Create)</code>. وتسجل كل وحدة تعريفات <code dir="ltr">FshPermission</code> عبر <code dir="ltr">PermissionConstants.Register</code>.</p>
+<p>تتبع الأسماء الصيغة <code dir="ltr">Permissions.&lt;Resource&gt;.&lt;Action&gt;</code>. تعرّف Catalog مثلًا <code dir="ltr">Permissions.Catalog.Brands.Create</code>، ويستخدم المسار <code dir="ltr">RequirePermission(CatalogPermissions.Brands.Create)</code>. وتسجل كل وحدة تعريفات الصلاحيات عبر <code dir="ltr">PermissionConstants.Register</code>.</p>
 <p>يضيف الامتداد المشترك بيانات الصلاحية، وتفحصها سياسة Identity التي ضُبطت كسياسة افتراضية واحتياطية. يقرأ المعالج متطلبات مجموعة المسارات والمسار نفسه ويشترط مجموعها. أي إن وجود عدة صلاحيات مطلوبة يعني امتلاكها جميعًا، لا واحدة فقط.</p>
 <p>إعلان مسار مجهول صراحةً يتجاوز حد المصادقة الاعتيادي. راجع هذا الاستثناء عند إضافة مسار؛ لا تفترض أن <code dir="ltr">RequirePermission</code> يعوّض تعمد إعلان المسار مجهولًا.</p>
 <h2 id="افحص-النطاق-داخل-العملية">افحص النطاق داخل العملية</h2>

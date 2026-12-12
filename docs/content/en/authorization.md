@@ -13,7 +13,7 @@ Tenant isolation is another boundary: an organizational grant applies within its
 
 ## Read the permission name from its owner
 
-Permissions follow `Permissions.<Resource>.<Action>`. Catalog defines `Permissions.Catalog.Brands.Create`; the endpoint uses `RequirePermission(CatalogPermissions.Brands.Create)`. Each module registers its `FshPermission` definitions through `PermissionConstants.Register`.
+Permissions follow `Permissions.<Resource>.<Action>`. Catalog defines `Permissions.Catalog.Brands.Create`; the endpoint uses `RequirePermission(CatalogPermissions.Brands.Create)`. Each module registers its permission definitions through `PermissionConstants.Register`.
 
 The shared extension adds permission metadata. Identity's required-permission policy evaluates it, and that policy is configured as both the default and fallback authorization policy. The handler reads all permission metadata from group and endpoint and requires their union. Multiple required permissions therefore mean all must be held, not any one of them.
 

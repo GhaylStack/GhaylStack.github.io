@@ -13,7 +13,7 @@ order: 20
 
 ## خذ اسم الصلاحية من مالكها
 
-تتبع الأسماء الصيغة `Permissions.<Resource>.<Action>`. تعرّف Catalog مثلًا `Permissions.Catalog.Brands.Create`، ويستخدم المسار `RequirePermission(CatalogPermissions.Brands.Create)`. وتسجل كل وحدة تعريفات `FshPermission` عبر `PermissionConstants.Register`.
+تتبع الأسماء الصيغة `Permissions.<Resource>.<Action>`. تعرّف Catalog مثلًا `Permissions.Catalog.Brands.Create`، ويستخدم المسار `RequirePermission(CatalogPermissions.Brands.Create)`. وتسجل كل وحدة تعريفات الصلاحيات عبر `PermissionConstants.Register`.
 
 يضيف الامتداد المشترك بيانات الصلاحية، وتفحصها سياسة Identity التي ضُبطت كسياسة افتراضية واحتياطية. يقرأ المعالج متطلبات مجموعة المسارات والمسار نفسه ويشترط مجموعها. أي إن وجود عدة صلاحيات مطلوبة يعني امتلاكها جميعًا، لا واحدة فقط.
 

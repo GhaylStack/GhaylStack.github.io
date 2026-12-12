@@ -20,11 +20,11 @@ cp .env.example .env
 </thead>
 <tbody>
 <tr>
-<td><code dir="ltr">FSH_API_URL</code> و<code dir="ltr">FSH_ADMIN_URL</code> و<code dir="ltr">FSH_DASHBOARD_URL</code></td>
+<td><code dir="ltr">GHAYL_API_URL</code> و<code dir="ltr">GHAYL_ADMIN_URL</code> و<code dir="ltr">GHAYL_DASHBOARD_URL</code></td>
 <td>وصول المتصفح وإعدادات الواجهات والأصول المسموحة</td>
 </tr>
 <tr>
-<td><code dir="ltr">FSH_S3_PUBLIC_URL</code></td>
+<td><code dir="ltr">GHAYL_S3_PUBLIC_URL</code></td>
 <td>عنوان رفع وتنزيل موقع يمكن للمتصفح الوصول إليه</td>
 </tr>
 <tr>
@@ -40,12 +40,12 @@ cp .env.example .env
 <td>بيانات الخدمات</td>
 </tr>
 <tr>
-<td><code dir="ltr">FSH_SMTP_*</code> و<code dir="ltr">FSH_MAIL_FROM</code></td>
+<td><code dir="ltr">GHAYL_SMTP_*</code> و<code dir="ltr">GHAYL_MAIL_FROM</code></td>
 <td>نقل البريد وعنوان المرسل</td>
 </tr>
 </tbody>
 </table></div>
-<p>احتفظ بأسماء المتغيرات المرفقة، ومنها <code dir="ltr">FSH_*</code>، لأنها المدخلات الفعلية للملف. يفعّل المثال Mailpit؛ يبقى البريد محليًا إلى أن تضبط مزودًا فعليًا وتزيل ملف التشغيل <code dir="ltr">mail-catcher</code>. راجع <a href="/docs/ar/mailing/">البريد</a>.</p>
+<p>احتفظ بأسماء المتغيرات المرفقة، ومنها <code dir="ltr">GHAYL_*</code>، لأنها المدخلات الفعلية للملف. يفعّل المثال Mailpit؛ يبقى البريد محليًا إلى أن تضبط مزودًا فعليًا وتزيل ملف التشغيل <code dir="ltr">mail-catcher</code>. راجع <a href="/docs/ar/mailing/">البريد</a>.</p>
 <h2 id="ابن-الخدمات-وشغلها">ابنِ الخدمات وشغّلها</h2>
 <div class="code-block"><div class="code-toolbar"><span dir="ltr">sh</span><button type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v14h2"/></svg><span>نسخ</span></button></div><pre tabindex="0" dir="ltr"><code class="language-sh">docker compose config --quiet
 docker compose up -d --build
@@ -58,7 +58,7 @@ docker compose logs api
 <h2 id="النشر-باستخدام-caddy-وhttps-تلقائيا">النشر باستخدام Caddy وHTTPS تلقائيًا</h2>
 <p>يعيد <a href="https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/deploy/docker/maintenance/Dockerfile" rel="noopener noreferrer">ملف بناء صور الصيانة</a> في الإصدار 1.1.0 بناء Caddy 2.11.9 باعتماديات Go محدّثة، منها مراجعة محددة من Smallstep. سجّل بصمة الصورة المحلية مع رقم الإصدار، واختبر إصدار الشهادات وتجديدها في بيئة النشر.</p>
 <p>تبدأ الصورة النهائية من Alpine وتنسخ الإعداد الافتراضي وصفحة الترحيب من صورة Caddy الأصلية. يميّز وسم الصورة هذا البناء المخصّص. تحدّث صورة RedisInsight الاختيارية مكتبتي qs وzlib. راجع الصورة كاملة وطبقاتها الموروثة قبل إعادة توزيعها.</p>
-<p><strong>بدءًا من الإصدار 1.0.2</strong> يتضمن غَيْل ملفي <code dir="ltr">deploy/docker/Caddyfile</code> و<code dir="ltr">docker-compose.https.yml</code> لتشغيل API وAdmin وDashboard وRustFS S3 على أربعة نطاقات بشهادات HTTPS تُجدَّد تلقائيًا. اضبط سجلات DNS ‏A/AAAA (عند توفر IPv6) وافتح المنفذين TCP 80/443، وأدخل النطاقات الحقيقية في <code dir="ltr">GHAYL_*_DOMAIN</code> وروابط HTTPS المطابقة في <code dir="ltr">FSH_*_URL</code> وبريد <code dir="ltr">GHAYL_ACME_EMAIL</code> والأسرار الآمنة في <code dir="ltr">deploy/docker/.env</code>.</p>
+<p><strong>بدءًا من الإصدار 1.0.2</strong> يتضمن غَيْل ملفي <code dir="ltr">deploy/docker/Caddyfile</code> و<code dir="ltr">docker-compose.https.yml</code> لتشغيل API وAdmin وDashboard وRustFS S3 على أربعة نطاقات بشهادات HTTPS تُجدَّد تلقائيًا. اضبط سجلات DNS ‏A/AAAA (عند توفر IPv6) وافتح المنفذين TCP 80/443، وأدخل النطاقات الحقيقية في <code dir="ltr">GHAYL_*_DOMAIN</code> وروابط HTTPS المطابقة في <code dir="ltr">GHAYL_*_URL</code> وبريد <code dir="ltr">GHAYL_ACME_EMAIL</code> والأسرار الآمنة في <code dir="ltr">deploy/docker/.env</code>.</p>
 <div class="code-block"><div class="code-toolbar"><span dir="ltr">sh</span><button type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v14h2"/></svg><span>نسخ</span></button></div><pre tabindex="0" dir="ltr"><code class="language-sh">cd deploy/docker
 docker compose -f docker-compose.yml -f docker-compose.https.yml config --quiet
 docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build

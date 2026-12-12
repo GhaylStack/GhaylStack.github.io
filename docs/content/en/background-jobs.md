@@ -24,7 +24,7 @@ For your own job, register its class with DI, give it serializable identifiers a
 
 ## Preserve tenant and user context
 
-`FshJobFilter` captures tenant and user parameters when a job is created from an HTTP request. `FshJobActivator` restores them in the job's DI scope before resolving the job class. This supports tenant-dependent contexts and current-user services.
+The job filter captures tenant and user parameters when a job is created from an HTTP request. The job activator restores them in the job's DI scope before resolving the job class. This supports tenant-dependent contexts and current-user services.
 
 Jobs created without an HTTP context do not receive those parameters automatically. A recurring scanner must explicitly choose its tenant scope or enumerate tenants using the existing module pattern. Do not infer the tenant from a cached global variable. When testing, ensure a job for tenant A cannot change tenant B's rows.
 
@@ -46,6 +46,4 @@ Validate successful execution, a controlled failure and retry, tenant scope, and
 
 - [Job abstraction](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Jobs/Services/IJobService.cs)
 - [Hangfire registration](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Jobs/Extensions.cs)
-- [Tenant context capture](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Jobs/FshJobFilter.cs)
-- [Job activation](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Jobs/FshJobActivator.cs)
 - [Provisioning enqueue example](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioningService.cs)

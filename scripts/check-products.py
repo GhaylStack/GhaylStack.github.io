@@ -1,0 +1,49 @@
+"""Check deployed products in Chromium with Python Playwright and no account."""
+from urllib.parse import urljoin
+
+from playwright.sync_api import sync_playwright
+
+
+ORIGIN = "https://ghaylstack.github.io"
+
+
+def verify(browser, lang, width):
+    page = browser.new_page(viewport={"width": width, "height": 850}, locale=lang)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(f"{ORIGIN}/?lang={lang}#products", wait_until="domcontentloaded")
+    paths = [
+        f"/demo/?lang={lang}",
+        f"/ghayl-ai/{lang}/demo/",
+        "/ghayl-fleet/#tour" if lang == "ar" else "/ghayl-fleet/index.en.html#tour",
+    ]
+    buttons = page.locator(".product-picker button")
+    for mode in range(2):
+        if mode:
+            page.locator("#theme").click()
+        for index, path in enumerate(paths):
+            buttons.nth(index).press("Enter")
+            assert buttons.nth(index).get_attribute("aria-pressed") == "true"
+            assert page.locator('.product-picker button[aria-pressed=true]').count() == 1
+            page.locator("#products img").scroll_into_view_if_needed()
+            page.locator("#products img").evaluate("image => image.decode()")
+            assert page.locator("#products a").evaluate("a => a.href") == urljoin(ORIGIN, path)
+            assert page.evaluate("document.documentElement.scrollWidth") <= width
+    for path in paths:
+        response = page.goto(urljoin(ORIGIN, path), wait_until="domcontentloaded")
+        assert response.ok, (path, response.status)
+        assert page.locator("html").get_attribute("lang").startswith(lang)
+        if "#" in path:
+            page.locator("#" + path.split("#")[1]).wait_for(state="visible")
+    assert not errors, errors
+    page.close()
+    print(lang, width, "passed", flush=True)
+
+
+if __name__ == "__main__":
+    with sync_playwright() as driver:
+        chromium = driver.chromium.launch()
+        for language in ("ar", "en"):
+            for size in (360, 1366):
+                verify(chromium, language, size)
+        chromium.close()

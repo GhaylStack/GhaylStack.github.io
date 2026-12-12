@@ -76,7 +76,7 @@
     ['Ghayl AI', `/ghayl-ai/assets/tour/ask-${language}-dark.png`, `/ghayl-ai/${language}/demo/`,
       text('Find the source of an answer', 'تتبّع مصدر الإجابة'),
       text('Try a sample question and see which passages support the answer.', 'جرّب سؤالًا توضيحيًا وراجع المقاطع التي استندت إليها الإجابة.')],
-    ['Ghayl Fleet', `/ghayl-fleet/assets/tour/route-${language}.png`, isArabic ? '/ghayl-fleet/#workspace' : '/ghayl-fleet/index.en.html#workspace',
+    ['Ghayl Fleet', `/ghayl-fleet/assets/tour/route-${language}.png`, isArabic ? '/ghayl-fleet/#tour' : '/ghayl-fleet/index.en.html#tour',
       text('Review a trip route', 'راجع مسار الرحلة'),
       text('Explore the route view and see how the fleet team follows a trip.', 'استعرض مسار الرحلة وتعرّف على طريقة متابعة فريق الأسطول لها.')]
   ];

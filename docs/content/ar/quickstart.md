@@ -5,20 +5,34 @@ section: "getting-started"
 order: 3
 ---
 
+## إنشاء تطبيق بالإصدار 1.1.0
+
+ثبّت [أداة غيل والقالب 1.1.0](/downloads/) في ملف مستخدم جديد. استخدم مجلد عمل خارج مجلد التنزيل كي يتمكن المشروع من جلب اعتمادياته.
+
+تحقّق من الإصدار بالأمر `g --version` واعرض القوالب المثبّتة بتنفيذ `dotnet new uninstall` دون معاملات. تأكّد أن إصدار الأداة والقالب الوحيد لغيل هو 1.1.0.
+
+شغّل Docker وأكمل [المتطلبات](prerequisites.md). نفّذ الأوامر من مجلد العمل. اضغط Ctrl+C لإيقاف الخدمات.
+
+```sh
+g new MyCompany
+g run MyCompany --dry-run
+g run MyCompany
+```
+
 ## شاهد الخطوات أو جرّب مباشرة
 
 شاهد [شرح خطوات التشغيل في دقيقة](/start/?lang=ar)، مع الأوامر القابلة للنسخ والنص الكامل. ويمكنك فتح [التجربة التفاعلية](/demo/?lang=ar) دون تثبيت أو حساب: تذاكر وموافقات وكتالوج وتخصيص هوية ببيانات توضيحية. تعمل التجربة داخل متصفحك وتحفظ تعديلاتك محليًا؛ ولا تتصل بخادم API أو قاعدة بيانات فعلية. مدّة الفيديو هي مدّة الشرح، أما التثبيت الأول فيعتمد على الجهاز والاتصال.
 
 ## تشغيل Windows بأمر واحد
 
-في **الإصدار 1.0.2** افتح CMD ونفّذ `run-local.cmd`، أو شغّل `.\run-local.ps1` من PowerShell. يفحص السكربت ‎.NET 11 وnpm وDocker Desktop، ويصلح مسار Docker للجلسة الحالية فقط، ثم يثبّت الحزم اللازمة ويشغّل Aspire.
+في **الإصدار 1.1.0** افتح CMD ونفّذ `run-local.cmd`، أو شغّل `.\run-local.ps1` من PowerShell. يفحص السكربت ‎.NET 11 وnpm وDocker Desktop، ويصلح مسار Docker للجلسة الحالية فقط، ثم يثبّت الحزم اللازمة ويشغّل Aspire.
 
 ```powershell
 .\run-local.ps1 -CheckOnly
 .\run-local.ps1 -TrustDevCertificate
 ```
 
-الروابط الافتراضية: [Admin](http://localhost:5173) لإدارة المنصة، و[Dashboard](http://localhost:5174) لعمل المؤسسة، و[Aspire](https://localhost:15888) عبر HTTPS؛ تجد عنوان API الفعلي داخل Aspire. يُفعّل `-WebHttps` تشفير واجهتي Vite اختياريًا، لكن روابط RustFS المحلية الموقعة عبر HTTP قد يُحظر استخدامها. استخدم [نشر Caddy](deployment.md) لتشفير جميع الخدمات. [دليل Windows وحل المشكلات](https://github.com/GhaylStack/ghaylstack/blob/v1.0.2/docs/WINDOWS-LOCAL.md).
+الروابط الافتراضية: [Admin](http://localhost:5173) لإدارة المنصة، و[Dashboard](http://localhost:5174) لعمل المؤسسة، و[Aspire](https://localhost:15888) عبر HTTPS؛ تجد عنوان API الفعلي داخل Aspire. يُفعّل `-WebHttps` تشفير واجهتي Vite اختياريًا، لكن روابط RustFS المحلية الموقعة عبر HTTP قد يُحظر استخدامها. استخدم [نشر Caddy](deployment.md) لتشفير جميع الخدمات. [دليل Windows وحل المشكلات](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/docs/WINDOWS-LOCAL.md).
 
 ## اختر مسارات مشروعك
 
@@ -31,12 +45,12 @@ order: 3
 
 يحافظ الاستنساخ على أسماء غيل الأصلية. استخدم [إنشاء المشاريع](project-generation.md) للحصول على أسماء تطبيقك. نفّذ الأوامر التالية من جذر المشروع المناسب.
 
-## تشغيل نسخة المصدر
+## تشغيل إصدار 1.1.0 من المصدر
 
 ```sh
 git clone https://github.com/GhaylStack/ghaylstack.git
 cd ghaylstack
-git checkout v1.0.2
+git checkout --detach f9c552ffd44e75c12d00747af4a31c101bb4f512
 npm ci --prefix clients/admin
 npm ci --prefix clients/dashboard
 dotnet build src/GhaylStack.slnx -c Release
@@ -44,14 +58,25 @@ pwsh src/Host/GhaylStack.Api/bin/Release/net11.0/playwright.ps1 install chromium
 dotnet run --project src/Host/GhaylStack.AppHost --launch-profile https
 ```
 
-يحدد الوسم الإصدار الموثق بدل الاعتماد على محتوى الفرع الافتراضي بعد تحديثه. تثبيت المتصفح مخصص لطباعة PDF؛ راجع [دليل الطباعة](pdf.md) لمكتبات Linux وحساب التشغيل المناسب.
+تختار هذه الخطوات مصدر الإصدار 1.1.0. لاستخدام الإصدار السابق اختر `git checkout v1.0.2` بدلًا من ذلك. تثبيت المتصفح مخصص لطباعة PDF؛ راجع [دليل الطباعة](pdf.md) لمكتبات Linux وحساب التشغيل المناسب.
 
-## تشغيل التطبيق المولد
+إذا ظهر الخطأ `MSB5002` عند البناء لأن جلب أداة Aspire لأول مرة عبر DNX تجاوز مهلة 120 ثانية، فنفّذ الأمر التالي من جذر المستودع وبملف مستخدم .NET نفسه.
 
-لإنشاء تطبيق بالخيارات الافتراضية:
+```sh
+dotnet dnx --yes aspire.cli@17.0.1 -- --version
+```
+
+بعد ظهور رقم الإصدار أعد تنفيذ أمر البناء الذي تعثّر. إذا تعذّر جلب الأداة، راجع رسالة الخطأ وتحقّق من إمكانية الوصول إلى مصادر NuGet المضبوطة.
+
+## إنشاء تطبيق بالإصدار السابق 1.0.2
+
+**تنبيه عند بناء الإصدار 1.0.2.** نجح توليد المشروع بالحزمتين المنشورتين، لكن البناء بالإعدادات الافتراضية توقّف لأن تدقيق NuGet أبلغ عن [NU1902](https://github.com/advisories/GHSA-47j5-f64q-w7xc) و[NU1903](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) وعومل التحذيران كخطأين. أبقِ التدقيق مفعّلًا. لتجربة الاعتماديات المحدّثة، [شغّل مصدر الإصدار f9c552f](#تشغيل-إصدار-110-من-المصدر).
+
+استخدم ملف مستخدم جديدًا لتثبيت الحزمتين المنشورتين. إذا سبق أن ثبّتّ قوالب أخرى، [فتحقّق من الإصدار المستخدم](project-generation.md) قبل توليد المشروع.
 
 ```sh
 dotnet tool install --global GhaylStack.CLI --version 1.0.2
+dotnet new install GhaylStack.NET.StarterKit@1.0.2
 g new MyCompany
 cd MyCompany
 dotnet build src/MyCompany.slnx -c Release
@@ -77,4 +102,4 @@ dotnet run --project src/Host/MyCompany.AppHost --launch-profile https
 
 ## المصادر والخطوة التالية
 
-[تسلسل بدء الخدمات](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.AppHost/AppHost.cs)، و[تعليمات المشروع الناتج](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README-template.md)، و[نقاط فحص الصحة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). تابع إلى [الإعدادات](configuration.md) أو [إضافة ميزة](add-feature.md).
+[تسلسل بدء الخدمات](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Host/GhaylStack.AppHost/AppHost.cs)، و[تعليمات المشروع الناتج](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/README-template.md)، و[نقاط فحص الصحة](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). تابع إلى [الإعدادات](configuration.md) أو [إضافة ميزة](add-feature.md).

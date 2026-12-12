@@ -50,9 +50,9 @@ Repeat the matrix on list, detail, mutation and export paths. Hiding a menu entr
 
 ## Implementation references
 
-- [Required permission metadata](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/BuildingBlocks/Shared/Identity/Authorization/EndpointExtensions.cs)
-- [Default and fallback policies](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Authorization/Jwt/JwtAuthenticationExtensions.cs)
-- [Permission evaluation](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Authorization/RequiredPermissionAuthorizationHandler.cs)
-- [Organizational scope](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Organizations/Modules.Organizations/Authorization/OrganizationAccess.cs)
-- [Scope opt-in contract](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Organizations/Modules.Organizations.Contracts/IOrganizationScopePermissions.cs)
-- [Built-in role synchronization](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)
+- [Required permission metadata](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Shared/Identity/Authorization/EndpointExtensions.cs)
+- [Default and fallback policies](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/Authorization/Jwt/JwtAuthenticationExtensions.cs)
+- [Permission evaluation](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/Authorization/RequiredPermissionAuthorizationHandler.cs)
+- [Organizational scope](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Organizations/Modules.Organizations/Authorization/OrganizationAccess.cs)
+- [Scope opt-in contract](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Organizations/Modules.Organizations.Contracts/IOrganizationScopePermissions.cs)
+- [Built-in role synchronization](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/Authorization/RolePermissionSyncer.cs)

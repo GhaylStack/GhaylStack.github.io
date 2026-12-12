@@ -48,6 +48,6 @@ Verify account activation, confirmation and role changes with a second user sess
 
 ## Implementation references
 
-- [Identity endpoint registration](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/IdentityModule.cs)
-- [Identity permission catalog](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity.Contracts/Authorization/IdentityPermissions.cs)
-- [Role permission update endpoint](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Features/v1/Roles/UpdateRolePermissions/UpdateRolePermissionsEndpoint.cs)
+- [Identity endpoint registration](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/IdentityModule.cs)
+- [Identity permission catalog](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity.Contracts/Authorization/IdentityPermissions.cs)
+- [Role permission update endpoint](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/Features/v1/Roles/UpdateRolePermissions/UpdateRolePermissionsEndpoint.cs)

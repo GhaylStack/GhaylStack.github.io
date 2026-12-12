@@ -5,17 +5,21 @@ section: "reference"
 order: 1
 ---
 
-## تثبيت الأداة وفحصها
+## تثبيت الأداة 1.1.0 وتشغيل المشروع
 
-اسم الحزمة هو `GhaylStack.CLI`، والأمر التنفيذي هو `g`. تستهدف النسخة الموثقة .NET 11، وهي حزمة مستقلة عن حزمة قالب المشاريع.
+ثبّت [أداة غيل والقالب 1.1.0](/downloads/) في ملف مستخدم جديد. استخدم مجلد عمل خارج مجلد التنزيل كي يتمكن المشروع من جلب اعتمادياته.
+
+تحقّق من الإصدار بالأمر `g --version` واعرض القوالب المثبّتة بتنفيذ `dotnet new uninstall` دون معاملات. تأكّد أن إصدار الأداة والقالب الوحيد لغيل هو 1.1.0.
 
 ```sh
-dotnet tool install --global GhaylStack.CLI --version 1.0.0
 g --help
 g info
+g new MyCompany
+g run MyCompany --dry-run
+g run MyCompany
 ```
 
-إذا كانت الأداة مثبتة، استخدم `dotnet tool update --global GhaylStack.CLI --version 1.0.0` لاختيار هذه النسخة. يعرض `g info` إصدار الأداة والقالب وSDK، ويحاول الاستعلام عن إصدارات NuGet. تعذر الاستعلام عبر الشبكة لا يعني أن التثبيت المحلي معطل.
+استخدم `g run` مع مشروع يتضمن Aspire. اضغط Ctrl+C لإيقافه. تحفظ الأداة مفتاح التطوير في ملف إعدادات API المستبعد من Git باسم `appsettings.Development.local.json`. أبقِه وملف Compose المسمّى `.env` خاصّين.
 
 ## إنشاء تطبيق
 
@@ -42,7 +46,7 @@ g new MobileDesk --mobile --skip-install
 
 ## ما الذي ينفذه أمر الإنشاء؟
 
-يتأكد الأمر من وجود قالب بإصدار 1.0.1 على الأقل، ويحتفظ بتثبيت أحدث أو تثبيت محلي. ثم يولد المشروع وأسرار التطوير وملف Compose `.env`، ويحاول تثبيت حزم npm وتهيئة Git، ويعرض الخطوات التالية.
+يتأكد الأمر من وجود قالب متوافق، ويحتفظ بتثبيت أحدث أو تثبيت محلي. ثم يولد المشروع وأسرار التطوير وملف Compose `.env`، ويحاول تثبيت حزم npm وتهيئة Git، ويعرض الخطوات التالية.
 
 قد يظهر فشل npm كتحذير دون أن يفشل `g new` كله. اقرأ المخرجات ونفّذ `npm ci` يدويًا عند الحاجة. نجاح التوليد يعني إنشاء الملفات؛ وتبقى عملية البناء والترحيل والتحقق من التطبيق خطوات مستقلة في [التشغيل السريع](quickstart.md).
 
@@ -62,4 +66,4 @@ g doctor
 
 ## المصادر
 
-[تسجيل الأوامر](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Program.cs)، و[الإنشاء](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/NewCommand.cs)، و[الفحص](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/DoctorCommand.cs)، و[التحديث](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/UpdateCommand.cs)، و[هوية الحزمة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/GhaylStack.CLI.csproj).
+[تسجيل الأوامر](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/Program.cs)، و[الإنشاء](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/Commands/NewCommand.cs)، و[الفحص](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/Commands/DoctorCommand.cs)، و[التحديث](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/Commands/UpdateCommand.cs)، و[هوية الحزمة](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/GhaylStack.CLI.csproj).

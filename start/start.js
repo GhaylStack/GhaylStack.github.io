@@ -4,10 +4,10 @@
   const ar = lang === 'ar', L = (en, arabic) => ar ? arabic : en;
   const docs = `/docs/${lang}/`;
   const commandGroups = [
-    ['dotnet tool install --global GhaylStack.CLI --version 1.0.2'],
+    ['g --version', 'dotnet new uninstall'],
     ['g new MyCompany', 'cd MyCompany'],
     ['dotnet build src/MyCompany.slnx -c Release', 'pwsh src/Host/MyCompany.Api/bin/Release/net11.0/playwright.ps1 install chromium'],
-    ['dotnet run --project src/Host/MyCompany.AppHost --launch-profile https']
+    ['g run --dry-run', 'g run']
   ];
   const allCommands = commandGroups.flat().join('\n');
   document.documentElement.lang = lang;
@@ -36,9 +36,9 @@
     theme = theme === 'dark' ? 'light' : 'dark'; paintTheme();
     try { localStorage.setItem('ghayl-setup-theme', theme); } catch {}
   });
-  const titles = [L('Install the project tool', 'ثبّت أداة إنشاء المشاريع'), L('Create your project', 'أنشئ مشروعك'), L('Build and prepare PDF printing', 'ابنِ المشروع وجهّز طباعة PDF'), L('Start the local environment', 'شغّل البيئة المحلية')];
+  const titles = [L('Check the CLI and template', 'تحقّق من الأداة والقالب'), L('Create your project', 'أنشئ مشروعك'), L('Build and prepare PDF printing', 'ابنِ المشروع وجهّز طباعة PDF'), L('Start the local environment', 'شغّل البيئة المحلية')];
   const notes = [
-    L('The recording illustrates v1.0.1; the copyable commands above use the current v1.0.2 packages.', 'التسجيل يشرح إصدار 1.0.1 السابق، بينما تستخدم الأوامر القابلة للنسخ أعلاه حزم 1.0.2 الحالية.'),
+    L('Verify that the CLI and the only GhaylStack template are both 1.1.0. The illustrated video shows an earlier CLI, version 1.0.0.', 'تأكد من أن إصدار الأداة والقالب الوحيد لغيل هو 1.1.0. يعرض الفيديو التوضيحي نسخة سابقة من الأداة برقم 1.0.0.'),
     L('Use a new project directory. Default options include Admin, Dashboard and Aspire.', 'اختر مجلدًا جديدًا. تشمل الخيارات الافتراضية واجهتي Admin وDashboard ومضيف Aspire.'),
     L('Chromium is used for PDF printing. Linux may require additional system libraries; see the PDF guide.', 'يُستخدم Chromium لطباعة PDF. قد يحتاج Linux مكتبات نظام إضافية؛ راجع دليل الطباعة.'),
     L('Open the Aspire link printed in the terminal. Wait for initialization, then open Admin or Dashboard from its endpoints. Root accounts use Admin; Acme and Globex accounts use Dashboard. The development account list is linked below.', 'افتح رابط Aspire الظاهر في الطرفية. انتظر اكتمال التهيئة، ثم افتح Admin أو Dashboard من الروابط المعروضة. تستخدم حسابات root واجهة Admin، وتستخدم حسابات Acme وGlobex واجهة Dashboard. قائمة حسابات التطوير مرتبطة أدناه.')
@@ -79,8 +79,9 @@
     </div>
     <section class="setup" id="steps">
       <h2>${L('Your local setup, step by step.', 'التشغيل المحلي، خطوة بخطوة.')}</h2>
+      <p><a href="/downloads/">${L('Install CLI and StarterKit 1.1.0', 'ثبّت الأداة والقالب بإصدار 1.1.0')}</a>. ${L('Use a fresh profile and run the following commands outside the package download folder.', 'ابدأ بملف مستخدم جديد ونفّذ الأوامر التالية خارج مجلد تنزيل الحزم.')}</p>
       <p>${L('Run these commands from your terminal. This example creates a project called MyCompany with the default Aspire configuration.', 'نفّذ الأوامر في الطرفية. ينشئ هذا المثال مشروع MyCompany بإعدادات Aspire الافتراضية.')}</p>
-      <div class="requirements"><p><strong>${L('Before you begin:', 'قبل البدء:')}</strong> ${L('Install .NET SDK 11.0.100 (or a compatible patch), compatible Node.js, Git and PowerShell 7. Start Docker with Linux containers.', 'ثبّت .NET SDK 11.0.100 (أو تحديثًا متوافقًا)، وNode.js متوافقًا وGit وPowerShell 7. شغّل Docker بحاويات Linux.')} <a href="${docs}prerequisites/">${L('Check the full prerequisites and HTTPS certificate trust', 'راجع المتطلبات وخطوات الوثوق بشهادة HTTPS المحلية')}</a>.</p></div>
+      <div class="requirements"><p><strong>${L('Before you begin:', 'قبل البدء:')}</strong> ${L('Install .NET SDK 11.0.101 (or a compatible patch), compatible Node.js, Git and PowerShell 7. Start Docker with Linux containers.', 'ثبّت .NET SDK 11.0.101 (أو تحديثًا متوافقًا)، وNode.js متوافقًا وGit وPowerShell 7. شغّل Docker بحاويات Linux.')} <a href="${docs}prerequisites/">${L('Check the full prerequisites and HTTPS certificate trust', 'راجع المتطلبات وخطوات الوثوق بشهادة HTTPS المحلية')}</a>.</p></div>
       <ol class="steps">${commandGroups.map((commands, i) => `<li><div class="step-title"><h3>${titles[i]}</h3></div><div class="terminal"><div class="terminal-top"><bdi dir="ltr">${i === 2 ? 'Build / PDF' : 'Terminal'}</bdi><button class="copy" type="button" data-copy="${i}" aria-label="${L('Copy step', 'نسخ الخطوة')} ${i+1}">${L('Copy', 'نسخ')}</button></div><pre tabindex="0" dir="ltr"><code>${commands.join('\n')}</code></pre></div><p>${notes[i]}</p></li>`).join('')}</ol>
       <div class="links-row"><button class="button" type="button" data-copy="all">${L('Copy all commands', 'انسخ جميع الأوامر')}</button><a href="${docs}quickstart/">${L('Complete quickstart', 'دليل التشغيل الكامل')}</a><a href="${docs}demo-accounts/">${L('Development accounts', 'حسابات التطوير')}</a><a href="${docs}pdf/">${L('PDF setup', 'إعداد طباعة PDF')}</a></div>
       <p class="copy-status" role="status" id="copy-status"></p>

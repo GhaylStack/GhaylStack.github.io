@@ -5,17 +5,21 @@ section: "reference"
 order: 1
 ---
 
-## Install and inspect the tool
+## Install and launch with CLI 1.1.0
 
-The package is `GhaylStack.CLI`; its executable is `g`. This documented CLI version targets .NET 11 and is separate from the project-template package.
+Install the matching [CLI and StarterKit 1.1.0 packages](/downloads/) in a fresh .NET profile. Use a workspace outside the download folder to keep normal dependency feeds available.
+
+Check `g --version` and run `dotnet new uninstall` without arguments to list templates. Confirm that the CLI and the only installed GhaylStack template are both version 1.1.0.
 
 ```sh
-dotnet tool install --global GhaylStack.CLI --version 1.0.0
 g --help
 g info
+g new MyCompany
+g run MyCompany --dry-run
+g run MyCompany
 ```
 
-If the tool is already installed, use `dotnet tool update --global GhaylStack.CLI --version 1.0.0` to select this version. `g info` displays the installed CLI, installed template and SDK, and attempts NuGet version lookups. An unavailable online lookup does not establish that your local installation is broken.
+Use `g run` for a project with Aspire. Press Ctrl+C to stop it. The CLI keeps the development key in the ignored API settings file `appsettings.Development.local.json`. Keep that file and the Compose `.env` private.
 
 ## Create an application
 
@@ -42,7 +46,7 @@ Unknown options are rejected. Template-engine switches such as `--frontend false
 
 ## Know what creation performs
 
-The command ensures a template of at least 1.0.1 is installed, preserves a newer or local template installation, generates the project, and creates development secrets and a Compose `.env`. It attempts npm installation and Git initialization, then prints next steps.
+The command ensures a compatible template is installed, preserves a newer or local template installation, generates the project, and creates development secrets and a Compose `.env`. It attempts npm installation and Git initialization, then prints next steps.
 
 An npm failure is reported as a warning and does not necessarily make `g new` fail. Read the output and run `npm ci` manually where required. Generation succeeds when files are created; compilation, migrations and application acceptance remain separate steps in [quick start](quickstart.md).
 
@@ -62,4 +66,4 @@ A shell alias may already occupy `g`. Inspect command resolution in your shell, 
 
 ## Sources
 
-[Command registration](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Program.cs), [new](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/NewCommand.cs), [doctor](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/DoctorCommand.cs), [update](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/UpdateCommand.cs) and [package identity](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/GhaylStack.CLI.csproj).
+[Command registration](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/Program.cs), [new](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/Commands/NewCommand.cs), [doctor](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/Commands/DoctorCommand.cs), [update](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/Commands/UpdateCommand.cs) and [package identity](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/GhaylStack.CLI.csproj).

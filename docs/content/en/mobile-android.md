@@ -7,7 +7,11 @@ order: 50
 
 ## Scope and recorded verification
 
-The optional mobile client is experimental. The repository records an earlier Android APK run on an x86_64 emulator, covering two-factor sign-in, workspace switching, tickets and attachments, notifications, chat, reconnecting and sign-out. Release checks subsequently passed 13 mobile tests, started Expo and exported Android and iOS bundles. The emulator run predates that release build; physical devices and closed-app push delivery need their own evidence.
+On a signed build with push enabled, tap a new alert after closing the app normally. The app waits for session restoration and checks inbox permission before opening the current account’s inbox. It ignores routes and account identifiers in the payload. Repeat after denying permission, switching accounts and revoking the session. Verify delivery and opening separately on a physical device.
+
+On the tested 1.1.0 source `f46ca14`, [native launch](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779086) built an Android debug APK for the x86_64 emulator and an unsigned app for iOS Simulator. The [Android backend check](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779360) exercised sign-in, Arabic and English, both themes and foreground restoration. Release signing and store distribution still require separate evidence. Physical Android and iPhone journeys, delivery and opening of push notifications after termination, and screen-reader speech on those devices await physical testing. On the same revision, the [native Linux ARM64 check](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779245) ran the generated project with Docker Engine and restored PostgreSQL on an Ubuntu ARM64 runner.
+
+The mobile source is available in the optional client. For preview revision `e964163`, the [Android emulator job](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265605/job/149416288711) exercised sign-in against a disposable backend, language and theme changes, return from the background and switching back to organization selection. Two-factor sign-in, tickets, attachments, chat and reconnect were exercised on an earlier build. Repeat those flows for your target and verify physical devices and closed-app notifications separately.
 
 Generate a project with `g new AcmeDesk --mobile`, or use the existing `clients/mobile` directory. See [Quick start](quickstart.md) for the backend that the client will call.
 
@@ -65,12 +69,14 @@ For repeatable UI checks, configure `ANDROID_SERIAL`, `MOBILE_TEST_PACKAGE` and 
 
 Record the build revision, device, API environment and observed results. If sign-in works but files fail, inspect storage reachability and URL validity. If a build fails before launch, inspect SDK/JDK and native logs. On Windows, the README recommends short project and `GRADLE_USER_HOME` paths when the NDK is involved.
 
+If Expo prebuild stalls while scanning dependencies on Windows, run `npm ci` inside `clients/mobile` in a regular checkout and confirm its `node_modules` is a physical directory. A junction reused from another checkout can stall dependency discovery. Try prebuild in that checkout before starting Gradle.
+
 ## Implementation references
 
-- [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/README.md)
-- [Package commands](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/package.json)
-- [Native identifiers, assets and plugins](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/app.config.ts)
-- [Origin validation and session boundary](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/src/session.ts)
-- [Secure storage and file transfers](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/src/native.ts)
-- [Release bundle export commands](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/.github/workflows/frontend.yml)
+- [Mobile setup, verification and fixtures](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/mobile/README.md)
+- [Package commands](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/mobile/package.json)
+- [Native identifiers, assets and plugins](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/mobile/app.config.ts)
+- [Origin validation and session boundary](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/mobile/src/session.ts)
+- [Secure storage and file transfers](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/mobile/src/native.ts)
+- [Release bundle export commands](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/.github/workflows/frontend.yml)
 - [Expo: local native compilation](https://docs.expo.dev/guides/local-app-development/)

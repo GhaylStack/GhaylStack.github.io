@@ -5,13 +5,19 @@ section: "getting-started"
 order: 2
 ---
 
+## اختيار محرك الحاويات
+
+جرّبنا Docker Engine مباشرة على Linux دون الحاجة إلى Desktop. إذا كان Podman مثبتًا أيضًا فنفّذ `export ASPIRE_CONTAINER_RUNTIME=docker` في جلسة التشغيل. على Windows تحقّق من أهلية مؤسستك وفق ترخيص Docker Desktop واستخدم وضع حاويات Linux. لا يزال تشغيل محرك مستقل داخل WSL2 بحاجة إلى تحقق عملي.
+
+على Windows اختر مسارات قصيرة للمشروع وذاكرة NuGet المؤقتة. إذا ظهر الخطأ MSB3106 لملف موجود في مسار طويل، اضبط `NUGET_PACKAGES` في الجلسة الحالية على مجلد قصير المسار قابل للكتابة، ثم أعد استعادة الحزم والبناء.
+
 ## طابق الأدوات مع ملفات المشروع
 
 نفّذ فحص الإصدارات من جذر المشروع؛ يختار .NET إصدار SDK وفق أقرب ملف `global.json`. نجاح الأمر في مجلد آخر قد يعني استخدام إصدار مختلف.
 
 | الأداة | متطلب هذه المراجعة | أمر التحقق |
 | --- | --- | --- |
-| .NET SDK | `11.0.100` مع قبول أحدث تصحيح ضمن `latestPatch` ومنع الإصدارات التجريبية | `dotnet --version` |
+| .NET SDK | `11.0.101` مع قبول أحدث تصحيح ضمن `latestPatch` ومنع الإصدارات التجريبية | `dotnet --version` |
 | Node.js | تسمح الواجهات بـ `^20.19.0 \|\| >=22.13.0`؛ اختر إصدار LTS متوافقًا ومدعومًا | `node --version` |
 | npm | متاح مع Node، مع الالتزام بملفات القفل | `npm --version` |
 | Git | للاستنساخ والمساهمة المعتادة | `git --version` |
@@ -58,4 +64,4 @@ pwsh src/Host/GhaylStack.Api/bin/Release/net11.0/playwright.ps1 install chromium
 
 ## المصادر
 
-[اختيار SDK](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/global.json)، و[حزم Admin](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/admin/package.json)، و[حزم Dashboard](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/dashboard/package.json)، و[الحزم المركزية](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Directory.Packages.props)، و[فحوص doctor](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/Commands/DoctorCommand.cs)، و[دليل PostgreSQL](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/deploy/docker/postgres/README.md).
+[اختيار SDK](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/global.json)، و[حزم Admin](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/admin/package.json)، و[حزم Dashboard](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/dashboard/package.json)، و[الحزم المركزية](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Directory.Packages.props)، و[فحوص doctor](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/Commands/DoctorCommand.cs)، و[دليل PostgreSQL](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/deploy/docker/postgres/README.md).

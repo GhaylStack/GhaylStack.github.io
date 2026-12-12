@@ -46,6 +46,8 @@ export CorsOptions__AllowedOrigins__0='https://app.example.com'
 
 يفعّل `DevelopmentTools__PgAdmin=true` و`DevelopmentTools__RedisInsight=true` أدوات الإدارة عند التشغيل المحلي في بيئة Development فقط. لا يحتاج التخزين المؤقت إلى RedisInsight. وتغيير البادئة لا ينقل البيانات الموجودة؛ راجع [الترحيلات](migrations.md).
 
+يعيد البناء قيد المراجعة تكوين أنظمة ملفات أدوات التشغيل المحلية لتجنب شحن الطبقات القديمة في المراحل النهائية. يزيل بناء pgAdmin 9.20 مثبّت pip العام وأرشيف إعادة تثبيته. يُترك مفتاح إرسال التحليلات في RedisInsight دون ضبط. قبل إعادة توزيع أي صورة راجع بصمة المنصة والتنبيهات المتبقية ومتطلبات توفير المصدر والإشعارات في THIRD-PARTY-NOTICES.md.
+
 ## تحقق من القيم الفعلية
 
 ما زالت واجهة Compose المرفقة تستخدم متغيرات مثل `FSH_API_URL` و`FSH_ADMIN_URL` و`FSH_DASHBOARD_URL`. احتفظ بهذه الأسماء كما هي؛ يربطها الملف بإعدادات الخادم والواجهات، ويكسر تغييرها التجميلي هذا الربط.
@@ -54,4 +56,4 @@ export CorsOptions__AllowedOrigins__0='https://app.example.com'
 
 ## المصادر والأدلة المرتبطة
 
-[الإعدادات الأساسية](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/appsettings.json)، و[إعدادات الإنتاج](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/appsettings.Production.json)، و[اشتراطات الإقلاع](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/Program.cs)، و[AppHost](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.AppHost/AppHost.cs)، و[ربط Compose](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/deploy/docker/docker-compose.yml). تابع إلى [البريد](mailing.md) أو [التخزين المؤقت](caching.md) أو [النشر](deployment.md).
+[الإعدادات الأساسية](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Host/GhaylStack.Api/appsettings.json)، و[إعدادات الإنتاج](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Host/GhaylStack.Api/appsettings.Production.json)، و[اشتراطات الإقلاع](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Host/GhaylStack.Api/Program.cs)، و[AppHost](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Host/GhaylStack.AppHost/AppHost.cs)، و[ربط Compose](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/deploy/docker/docker-compose.yml). تابع إلى [البريد](mailing.md) أو [التخزين المؤقت](caching.md) أو [النشر](deployment.md).

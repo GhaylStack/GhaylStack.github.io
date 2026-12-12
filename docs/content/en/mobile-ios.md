@@ -7,7 +7,11 @@ order: 60
 
 ## Read the existing evidence correctly
 
-The optional mobile client is experimental. The release workflow exports an iOS bundle and the mobile README records automated session checks, but it does not record a verified iOS Simulator or physical-device run. Bundle export validates packaging; native installation and user interaction require separate evidence. The steps below describe that verification on your own Mac.
+On a signed build with push enabled, tap a new alert after closing the app normally. The app waits for session restoration and checks inbox permission before opening the current account’s inbox. It ignores routes and account identifiers in the payload. Repeat after denying permission, switching accounts and revoking the session. Verify delivery and opening separately on a physical device.
+
+On the tested 1.1.0 source `f46ca14`, [native launch](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779086) built an Android debug APK for the x86_64 emulator and an unsigned app for iOS Simulator. The [Android backend check](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779360) exercised sign-in, Arabic and English, both themes and foreground restoration. Release signing and store distribution still require separate evidence. Physical Android and iPhone journeys, delivery and opening of push notifications after termination, and screen-reader speech on those devices await physical testing. On the same revision, the [native Linux ARM64 check](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779245) ran the generated project with Docker Engine and restored PostgreSQL on an Ubuntu ARM64 runner.
+
+The mobile source is available in the optional client. For preview revision `e964163`, the [iOS Simulator job](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265445/job/149441579681) built and installed an unsigned Release app on a simulated iPhone 17 running iOS 26.4. It launched the app and checked the English sign-in form. The app declares Arabic and English. Verify the Arabic layout, authenticated workflows, signing, physical devices and push delivery separately. The steps below explain how to test on a Mac.
 
 Use `g new AcmeDesk --mobile` to include the client in a generated project. Start its backend using [Quick start](quickstart.md) before checking authenticated screens.
 
@@ -71,12 +75,12 @@ Record that result separately from a Simulator launch and an iPhone run. For eac
 
 ## Implementation references
 
-- [Mobile setup and recorded verification](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/README.md)
-- [Native commands](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/package.json)
-- [iOS configuration and conditional plugins](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/app.config.ts)
-- [Session and API-origin validation](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/src/session.ts)
-- [SecureStore and native transfers](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/clients/mobile/src/native.ts)
-- [CI bundle-export stage](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/.github/workflows/frontend.yml)
+- [Mobile setup and recorded verification](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/mobile/README.md)
+- [Native commands](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/mobile/package.json)
+- [iOS configuration and conditional plugins](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/mobile/app.config.ts)
+- [Session and API-origin validation](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/mobile/src/session.ts)
+- [SecureStore and native transfers](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/mobile/src/native.ts)
+- [CI bundle-export stage](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/.github/workflows/frontend.yml)
 - [Expo: local native compilation](https://docs.expo.dev/guides/local-app-development/)
 - [Apple: running on simulated or physical devices](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices)
 - [Apple: signing and capabilities](https://help.apple.com/xcode/mac/current/en.lproj/dev60b6fbbc7.html)

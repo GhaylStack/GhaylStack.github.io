@@ -15,7 +15,7 @@ Test the full sequence: request enrollment, scan or enter the secret, confirm a 
 
 ## Understand the recorded session
 
-At token issuance, Identity attempts to create `UserSession` with user, refresh-token fingerprint, IP, user agent, expiry and parsed client details. `SessionService` lists non-revoked, unexpired sessions in descending last-activity order for the self-service view.
+Identity creates a session when issuing a new ordinary token. The self-service list shows active sessions ordered by recent activity.
 
 The service checks the tenant before querying. A self-service request cannot list another user's sessions by substituting an identifier. Separate administrator endpoints support user or tenant-wide inspection and carry their own permissions.
 
@@ -30,13 +30,15 @@ These routes require the corresponding `IdentityPermissions.Sessions` permission
 
 The tenant-wide query limits page size: values outside 1–200 fall back to 50. Use pagination and the server's total count rather than expecting one call to return every session.
 
-## Understand revocation and refresh
+## Session revocation and existing connections
 
-Revocation marks the session and records who revoked it and why. The refresh handler validates session state and rejects refresh for a revoked session. Rotation updates the stored refresh-token fingerprint and expiry for the existing session.
+Signing out of a web portal clears that browser’s local session and tells matching tabs to sign out. To invalidate a device on the server, explicitly revoke its session. Mobile logout requests revocation while online. “Sign out everywhere else” keeps the identified current session. If an older server or token cannot identify it, sign in again on the upgraded server. The API still treats a revoke-all request without an exception as all sessions.
 
-Do not promise that revoking an ordinary session instantly invalidates every previously issued access JWT. The code explicitly checks session validity on refresh, while the JWT validation hook has a separate live revocation check for impersonation grants. Design account-security expectations around the actual token lifetime and client sign-out behavior.
+New ordinary access tokens carry a signed session identifier. Each new bearer authentication resolves the home tenant and checks the session row, owner, expiration and revocation in the identity database. This adds tenant lookup and an indexed read per authentication. A failed lookup denies access. Rotation keeps the identifier and atomically replaces the refresh credential. The existing per-user refresh slot still means another login can supersede renewal on an earlier device. Returning from impersonation creates a session in the actor’s home tenant. Impersonation itself still uses the separate grant.
 
-Session creation is best-effort in the token-issue handler. If it fails, sign-in can still succeed and a warning is logged. Investigate migrations and session storage if users consistently authenticate without appearing in the session view.
+Previously issued unbound access tokens remain usable until their own expiry plus validation skew (two minutes by default). A valid older refresh credential gains a binding on successful rotation. Keep refresh credentials opaque. New values have an authenticated version prefix so that a missing modern session fails closed. Upgrade all API replicas before counting down this window from the last old issuer, allowing for the longest configured lifetime. Rolling back to older validators restores the old behavior. For an immediate cutover, plan an explicit credential invalidation and reauthentication window. Signing out locally alone cannot invalidate copies.
+
+Revocation affects subsequent authenticated requests and client calls on the application hub. An already running request can finish. The application hub closes a connection at authentication expiry, subject to the server check interval. An idle subscriber can still receive data between revocation and disconnect. Existing event streams can continue until disconnected. For urgent containment close those connections across replicas and verify fresh authentication. A browser can still display cached content until its next authentication check.
 
 ## Verify across two clients
 
@@ -46,9 +48,9 @@ Check TOTP with a wrong code and a correct current code, and confirm enrollment 
 
 ## Implementation references
 
-- [Enrollment endpoint](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/Enroll/EnrollTwoFactorEndpoint.cs)
-- [Enrollment verification](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/VerifyEnroll/VerifyEnrollTwoFactorEndpoint.cs)
-- [Session service](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Services/SessionService.cs)
-- [Current sessions endpoint](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Features/v1/Sessions/GetMySessions/GetMySessionsEndpoint.cs)
-- [Refresh session validation](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/RefreshToken/RefreshTokenCommandHandler.cs)
-- [JWT validation behavior](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Modules/Identity/Modules.Identity/Authorization/Jwt/ConfigureJwtBearerOptions.cs)
+- [Enrollment endpoint](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/Enroll/EnrollTwoFactorEndpoint.cs)
+- [Enrollment verification](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/Features/v1/TwoFactor/VerifyEnroll/VerifyEnrollTwoFactorEndpoint.cs)
+- [Session service](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/Services/SessionService.cs)
+- [Current sessions endpoint](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/Features/v1/Sessions/GetMySessions/GetMySessionsEndpoint.cs)
+- [Refresh session validation](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/Features/v1/Tokens/RefreshToken/RefreshTokenCommandHandler.cs)
+- [JWT validation behavior](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Identity/Modules.Identity/Authorization/Jwt/ConfigureJwtBearerOptions.cs)

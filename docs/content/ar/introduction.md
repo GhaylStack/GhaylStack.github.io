@@ -37,8 +37,9 @@ order: 1
 
 بعد تجهيز [المتطلبات](prerequisites.md)، أنشئ مشروعًا باسم الحل الذي تريده:
 
+ثبّت [أداة غيل والقالب 1.1.0](/downloads/) في ملف مستخدم جديد. استخدم مجلد عمل خارج مجلد التنزيل كي يتمكن المشروع من جلب اعتمادياته.
+
 ```sh
-dotnet tool install --global GhaylStack.CLI --version 1.0.0
 g new MyCompany
 ```
 
@@ -46,10 +47,10 @@ g new MyCompany
 
 ## افهم نطاق الإصدار الموثق
 
-تتبع هذه الأدلة مراجعة المصدر `0c3f240`، حيث إصدار الخادم والقالب 1.0.1 وإصدار CLI هو 1.0.0. يشمل النطاق المستقر الخادم وتطبيقي الويب والقالب. عميل الهاتف الاختياري تجريبي، وتختلف حدود التحقق بين Android وiOS كما توضح [حالة الإصدار](releases.md).
+يتضمّن الإصدار 1.1.0 الأداة والقالب ومصدر تطبيق الهاتف الاختياري. راجع [دليل الإصدار](releases.md) لفحوص المنصات وخطوات الترقية.
 
 للتأكد من البداية، سجّل الدخول إلى Admin بحساب الجذر، ثم افتح Acme وGlobex في ملفي متصفح منفصلين. تحقق من اسم المؤسسة، وبدّل اللغة، وافتح الوحدة التي تريد تطويرها. تثبت هذه الخطوات أن بيئة التطوير تعمل؛ وتبقى مراجعة الإعدادات والنشر مهمة مستقلة قبل استقبال مستخدمين فعليين.
 
 ## المصادر والخطوة التالية
 
-يرتكز النطاق على [تعريف المنصة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/KNOWN-LIMITATIONS.md)، و[تجميع وحدات API](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Host/GhaylStack.Api/Program.cs). تابع إلى [المتطلبات](prerequisites.md)، أو [إضافة ميزة](add-feature.md) بعد نجاح التشغيل الأول.
+يرتكز النطاق على [تعريف المنصة](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/KNOWN-LIMITATIONS.md)، و[تجميع وحدات API](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Host/GhaylStack.Api/Program.cs). تابع إلى [المتطلبات](prerequisites.md)، أو [إضافة ميزة](add-feature.md) بعد نجاح التشغيل الأول.

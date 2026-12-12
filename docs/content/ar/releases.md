@@ -5,49 +5,39 @@ section: "reference"
 order: 2
 ---
 
-## غَيْل ستاك 1.0.2 — إصدار GitHub
+## إصدار المصدر وتوافر الحزم
 
-يتضمن [الإصدار 1.0.2 على GitHub](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2) حزمتي `GhaylStack.NET.StarterKit.1.0.2.nupkg` و`GhaylStack.CLI.1.0.2.nupkg` وملف SHA-256 للتحقق من سلامتهما. يُتحقق من توفر الإصدار الجديد على NuGet.org على حدة؛ لا تستخدم رابط NuGet إلا بعد ظهوره فعليًا. يضيف الإصدار تشغيل Windows بأمر واحد ونشر HTTPS عبر Caddy، ويبقى الهاتف تجريبيًا.
+نزّل [غيل 1.1.0](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.1.0) من GitHub. اتبع [خطوات التثبيت المحلي](/downloads/) لتثبيت الأداة والقالب، أو [دليل البدء](quickstart.md) لتشغيل المصدر.
 
-## حدد النسخة التي تستخدمها
+عند تغيير المستخدم أو المستأجر من علامة تبويب أخرى، يمسح تطبيقَا الإدارة ولوحة التحكم نتائج الاستعلامات المخزنة ويعيدان فتح الصفحات الخاصة. تفعل لوحة التحكم ذلك أيضًا عند تغيّر المشغّل الذي يعمل بالنيابة عن المستخدم. احفظ تعديلاتك قبل تبديل الحساب. يظل التحقق من الصلاحيات وإبطال الجلسات من مسؤولية الخادم.
 
-رُوجعت هذه الأدلة على المصدر عند `c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918`. إصدار CLI مستقل عن إصدار التطبيق والقالب.
+الإصدار السابق على [GitHub](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2) وعلى NuGet لكل من [الأداة](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) و[القالب](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) هو **1.0.2**. تبقى ملفات المشاريع المولّدة سابقًا كما هي عند تحديث الأداة.
 
-| المكوّن | الإصدار المسجل في المصدر |
+**قد يتوقّف بناء الإصدار 1.0.2 عند تدقيق NuGet.** أبقِ التدقيق مفعّلًا. [راجع التنبيهين وطريقة تشغيل الإصدار الحالي](quickstart.md).
+
+## اعتماديات الإصدار
+
+| المكوّن | الإصدار |
 | --- | --- |
-| التطبيق والخادم | 1.0.2 |
-| `GhaylStack.NET.StarterKit` | 1.0.2 |
-| `GhaylStack.CLI` | 1.0.2 |
-| اختيار .NET SDK | 11.0.100 مع أحدث تصحيح ضمن السياسة |
-| EF Core | 11.0.0 |
-| حزم Aspire | 17.0.0 |
-| وصفة PostgreSQL المرفقة | 18.7 |
-
-عند تشخيص مشكلة، اعتمد ملفات المصدر وإصدار الحزمة المثبتة فعلًا. قد يبقى تطبيقك على ناتج قالب قديم رغم تحديث CLI العام.
+| .NET SDK | 11.0.101 (`latestPatch`) |
+| EF Core | 11.0.1 |
+| Aspire AppHost | 17.0.1 |
 
 ## افهم النطاق المستقر
 
-يشمل الإصدار الخادم وAdmin وDashboard وقالب المشاريع. عميل الهاتف الاختياري تجريبي. استند قبول Android السابق إلى محاكي x86_64، ولا يثبت اختبار الإصدار الحالي على أجهزة فعلية.
+في مصدر 1.1.0 المختبر `f46ca14`، بنى [اختبار التشغيل](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779086) ملف APK تجريبيًا لمحاكي Android بمعمارية x86_64 وتطبيقًا غير موقّع لمحاكي iOS. وتحقق [اختبار Android مع الخادم](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779360) من تسجيل الدخول والعربية والإنجليزية والمظهرين واستعادة التطبيق في المقدمة. ما زال توقيع إصدارات التوزيع والنشر في المتاجر بحاجة إلى دليل مستقل. تنتظر تجارب Android وiPhone على الأجهزة الفعلية، ووصول إشعارات الدفع وفتحها بعد إنهاء التطبيق، ونطق قارئ الشاشة على تلك الأجهزة اختبارها عند توافر العتاد. وفي النسخة نفسها، شغّل [اختبار Linux على ARM64](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779245) المشروع المولّد باستخدام Docker Engine واستعاد قاعدة PostgreSQL على جهاز Ubuntu بمعمارية ARM64.
 
-تتضمن فحوص الإصدار اختبارات آلية للهاتف وتصدير حزم Android وiOS. تحتاج الأجهزة الفعلية ومحاكي iOS ووصول الإشعارات والتطبيق مغلق إلى تحقق مستقل. راجع [Android](mobile-android.md) و[iOS](mobile-ios.md) لمساري التجهيز المختلفين.
+يُتاح تطبيق الهاتف الاختياري بصيغته المصدرية. في المراجعة السابقة `e964163` اختبر [محاكي Android](mobile-android.md) تسجيل الدخول بخادم مؤقت، ووصل [محاكي iOS](mobile-ios.md) إلى شاشة الدخول الإنجليزية. ما زلنا بحاجة إلى التحقق من الاستخدام بعد تسجيل الدخول على iOS ومن الأجهزة الحقيقية والإشعارات بعد إغلاق التطبيق.
 
 تحتاج طباعة PDF بيئة تسمح بـChromium المعزول. وخدمة الطباعة الخاصة خيار نشر تجريبي لم يتحقق على AWS. تؤثر هذه الحدود في قرار التثبيت نفسه، وينبغي مراجعتها مع متطلبات التشغيل.
 
 ## اقرأ النتيجة مع مراجعتها
 
-يسجل README في المصدر نجاح 3,118 اختبارًا للمراجعة `e2710247697f8425a13eaedbea7a0e473847f769` ويربط وظائف التنفيذ. تستخدم اختبارات الويب E2E البالغ عددها 641 ردود API محاكاة؛ ويتحقق تشغيل أرشيف مستقل من توليد مشروع وإقلاعه والدخول الفعلي.
-
-هذه نتائج مسجلة لتشغيل محدد، ولا تضمن اجتياز كل مراجعة لاحقة أو كل بيئة نشر. راجع الوظائف المرتبطة والمراجعة والبيئة، ولا تنقل العدد تلقائيًا إلى نسخة أخرى. استخدم [الاختبارات](testing.md) و[CI](ci.md) للتحقق من تغييراتك.
+شغّل [اختبار Linux](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779245) المشروع المولّد على x64 وARM64 واستعاد PostgreSQL. وثبّت [اختبار Windows](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779139) الحزمتين وأنشأ مشاريع منهما.
 
 ## حدّث الأدوات بصورة مقصودة
 
-```sh
-g info
-dotnet tool update --global GhaylStack.CLI --version 1.0.2
-dotnet new install GhaylStack.NET.StarterKit@1.0.2
-```
-
-تفحص الأوامر الأدوات أو تختار الإصدارات الموثقة. أما `g update` فيطلب أحدث CLI وقالب متاحين وقت تنفيذه. لا تدمج أي من الطريقتين التغييرات في ملفات تطبيق مولد سابقًا أو في قاعدة بياناته.
+افحص الأدوات المثبتة بالأمر `g info`. لتثبيت النسخة نفسها في ملف مستخدم جديد، استخدم [ملفَي الإصدار 1.1.0](/downloads/). يطلب `g update` أحدث نسخة متاحة على NuGet وقد يختار إصدارًا آخر.
 
 للتطبيق القائم، قارن التغييرات المتعلقة به، واحتفظ بميزات عملك، وحدّث التبعيات كتغيير متناسق. أنشئ مشروعًا مؤقتًا جديدًا إذا احتجت فحص مخرجات القالب الجديدة.
 
@@ -59,4 +49,4 @@ dotnet new install GhaylStack.NET.StarterKit@1.0.2
 
 ## المصادر
 
-[سجل التغييرات](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/CHANGELOG.md)، و[خصائص الإصدار](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Directory.Build.props)، و[حزمة القالب](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/templates/GhaylStack.NET.StarterKit.csproj)، و[حزمة CLI](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/src/Tools/CLI/GhaylStack.CLI.csproj)، و[نتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/c8b4c31e7d06aa97d5cd678dcf9ffc72e8ff6918/KNOWN-LIMITATIONS.md).
+[سجل التغييرات](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/CHANGELOG.md)، و[خصائص الإصدار](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Directory.Build.props)، و[حزمة القالب](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/templates/GhaylStack.NET.StarterKit.csproj)، و[حزمة CLI](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tools/CLI/GhaylStack.CLI.csproj)، و[نتائج التحقق المسجلة](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/README.md)، و[حدود الإصدار](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/KNOWN-LIMITATIONS.md).

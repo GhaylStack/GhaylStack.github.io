@@ -27,7 +27,17 @@ def verify(browser, lang, width):
             assert page.locator('.product-picker button[aria-pressed=true]').count() == 1
             page.locator("#products img").scroll_into_view_if_needed()
             page.locator("#products img").evaluate("image => image.decode()")
-            assert page.locator("#products a").evaluate("a => a.href") == urljoin(ORIGIN, path)
+            assert page.locator("#products a.secondary").evaluate("a => a.href") == urljoin(ORIGIN, path)
+            repo, version, guide = [
+                ("ghaylstack", "v1.1.0", "docs/WINDOWS-LOCAL.md"),
+                ("ghayl-ai", "v1.0.0", "docs/features/cloud-import.md"),
+                ("ghayl-fleet", "v1.1.0", f"site/handbook/{lang}/trips.md"),
+            ][index]
+            base = f"https://github.com/GhaylStack/{repo}"
+            published = page.locator("#products .published")
+            assert published.inner_text() == version
+            assert published.get_attribute("href") == f"{base}/releases/tag/{version}"
+            assert page.locator("#products .development").get_attribute("href") == f"{base}/blob/main/{guide}"
             assert page.evaluate("document.documentElement.scrollWidth") <= width
     for path in paths:
         response = page.goto(urljoin(ORIGIN, path), wait_until="domcontentloaded")

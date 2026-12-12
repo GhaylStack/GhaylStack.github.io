@@ -1,12 +1,23 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Downloads · GhaylStack | تنزيلات غَيْل</title><link rel="stylesheet" href="/type.css"><style>
 :root{color-scheme:dark}body{background:radial-gradient(ellipse at top right,#103849,transparent 65%),#071724;color:#f1faff;font:19px/1.65 Tajawal,Arial,sans-serif;max-width:790px;margin:6vh auto;padding:22px}a{color:#69e4d4;text-underline-offset:5px}header{display:flex;align-items:center;gap:12px;font:bold 26px Arial}h1{font-size:clamp(30px,5vw,49px);line-height:1.3}section{padding:22px;border:1px solid #345568;border-radius:16px;margin:18px 0;background:#0a1f30}h2{font-size:24px;margin:0 0 12px}section a{background:#6fe5d6;color:#062331;border-radius:8px;display:inline-block;padding:9px 16px;text-decoration:none;font-weight:bold;overflow-wrap:anywhere}pre{overflow:auto;font-size:15px;padding:12px;background:#05121e;border-radius:8px}small{color:#b6cbd6}
 </style><header><img src="/a/mark.svg" width="43" height="46" alt="">GhaylStack</header><main><h1>Downloads · <span lang="ar">تنزيلات غَيْل</span></h1>
+<section><h2>Install from NuGet · <span lang="ar" dir="rtl">التثبيت من NuGet</span></h2>
+<p><a href="https://www.nuget.org/packages/GhaylStack.CLI/1.1.0">GhaylStack.CLI 1.1.0</a> <a href="https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.1.0">GhaylStack.NET.StarterKit 1.1.0</a></p>
+<p>Use a clean .NET 11 profile with the <a href="/docs/en/prerequisites/">prerequisites</a> installed. Run these commands in your workspace. Check that the CLI and the only installed GhaylStack template both show 1.1.0.</p>
+<p lang="ar" dir="rtl">جهّز <a href="/docs/ar/prerequisites/">المتطلبات</a> واستخدم ملف مستخدم جديدًا مع <bdi>.NET 11</bdi>. نفّذ الأوامر في مجلد عملك وتأكد أن إصدار الأداة والقالب الوحيد المثبّت لغيل هو <bdi>1.1.0</bdi>.</p>
+<pre dir="ltr">dotnet tool install --global GhaylStack.CLI --version 1.1.0
+dotnet new install GhaylStack.NET.StarterKit@1.1.0
+g --version
+dotnet new uninstall</pre>
+<pre dir="ltr">g new MyCompany
+g run MyCompany</pre></section>
+<h2>GitHub downloads · <span lang="ar" dir="rtl">التنزيل من GitHub</span></h2>
 <section><h2><a href="https://github.com/GhaylStack/ghaylstack/releases/tag/v1.1.0">GhaylStack v1.1.0</a></h2>
 <p>Download the CLI, the template and their checksum file to an empty folder. Verify the package hashes before installing.</p>
 <p lang="ar" dir="rtl">نزّل الأداة والقالب وملف البصمات في مجلد فارغ، وطابق بصمات الحزمتين قبل التثبيت.</p>
 <p><a href="https://github.com/GhaylStack/ghaylstack/releases/download/v1.1.0/GhaylStack.CLI.1.1.0.nupkg">CLI 1.1.0</a> <a href="https://github.com/GhaylStack/ghaylstack/releases/download/v1.1.0/GhaylStack.NET.StarterKit.1.1.0.nupkg">StarterKit 1.1.0</a> <a href="https://github.com/GhaylStack/ghaylstack/releases/download/v1.1.0/SHA256SUMS.txt">SHA-256</a></p>
 <p><a href="https://github.com/GhaylStack/ghaylstack/releases/download/v1.1.0/ghaylstack-1.1.0-source.zip">Source ZIP · المصدر</a> <a href="https://github.com/GhaylStack/ghaylstack/releases/download/v1.1.0/ASSET-SHA256SUMS.txt">Asset hashes · بصمات الملفات</a></p></section>
-<h2>Install and run · <span lang="ar">التثبيت والتشغيل</span></h2>
+<h2>Install from local files · <span lang="ar">التثبيت من الملفات المحلية</span></h2>
 <p>Use a fresh .NET profile. Save the XML below as <code>NuGet.Config</code> next to both packages, then run the install commands there. <a href="/docs/en/quickstart/">Prerequisites and setup</a></p>
 <p lang="ar" dir="rtl">ابدأ بملف مستخدم جديد. احفظ النص التالي في ملف <bdi>NuGet.Config</bdi> بجوار الحزمتين، ثم نفّذ أوامر التثبيت من المجلد نفسه. <a href="/docs/ar/quickstart/">المتطلبات وخطوات البدء</a></p>
 <pre dir="ltr">&lt;configuration&gt;

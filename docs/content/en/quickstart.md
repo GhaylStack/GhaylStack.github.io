@@ -5,7 +5,19 @@ section: "getting-started"
 order: 3
 ---
 
-**The default 1.0.2 build can fail NuGet audit.** Keep auditing enabled. [Review the build warning](#generate-an-application-with-published-102).
+## Create an application with 1.1.0
+
+Install the matching [CLI and StarterKit 1.1.0 packages](/downloads/) in a fresh .NET profile. Use a workspace outside the download folder to keep normal dependency feeds available.
+
+Check `g --version` and run `dotnet new uninstall` without arguments to list templates. Confirm that the CLI and the only installed GhaylStack template are both version 1.1.0.
+
+Start Docker and complete the [prerequisites](prerequisites.md). Run these commands from your workspace. Press Ctrl+C to stop the services.
+
+```sh
+g new MyCompany
+g run MyCompany --dry-run
+g run MyCompany
+```
 
 ## Watch the steps or try it now
 
@@ -13,7 +25,7 @@ Watch the [one-minute setup explanation](/start/?lang=en), with copyable command
 
 ## Windows: run in one command
 
-In **v1.0.2**, Windows users can run `run-local.cmd` from CMD or `.\run-local.ps1` in PowerShell. The launcher checks .NET 11, npm and Docker Desktop, repairs common Docker PATH problems only for the current session, installs locked web dependencies when necessary and starts Aspire.
+In **v1.1.0**, Windows users can run `run-local.cmd` from CMD or `.\run-local.ps1` in PowerShell. The launcher checks .NET 11, npm and Docker Desktop, repairs common Docker PATH problems only for the current session, installs locked web dependencies when necessary and starts Aspire.
 
 ```powershell
 .\run-local.ps1 -CheckOnly
@@ -48,7 +60,7 @@ dotnet run --project src/Host/GhaylStack.AppHost --launch-profile https
 
 This checkout selects 1.1.0. For the older 1.0.2, use `git checkout v1.0.2` instead. The browser installation is for PDF printing; consult [PDF rendering](pdf.md) for Linux dependencies and runtime identity requirements.
 
-If the preview build reports `MSB5002` because the first Aspire CLI restore through DNX exceeded 120 seconds, run this command from the checkout with the same .NET profile.
+If the build reports `MSB5002` because the first Aspire CLI restore through DNX exceeded 120 seconds, run this command from the checkout with the same .NET profile.
 
 ```sh
 dotnet dnx --yes aspire.cli@17.0.1 -- --version
@@ -56,7 +68,7 @@ dotnet dnx --yes aspire.cli@17.0.1 -- --version
 
 Once it prints the version, retry the failed build. If the restore fails, check access to your configured NuGet feeds and read the restore error.
 
-## Generate an application with published 1.0.2
+## Generate an application with legacy 1.0.2
 
 **Build warning for 1.0.2.** The published packages generated a project, but its clean default build stopped when NuGet audit reported [NU1902](https://github.com/advisories/GHSA-47j5-f64q-w7xc) and [NU1903](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) as errors. Keep auditing enabled. To try the updated dependencies, [run the f46ca14 release source](#run-the-110-release-from-source).
 

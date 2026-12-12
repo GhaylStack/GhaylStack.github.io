@@ -8,11 +8,11 @@ This repository contains the official bilingual website and developer handbook. 
 
 يضم المستودع موقع غيل ودليل المطور بالعربية والإنجليزية. تُحرر المقالات في ملفات Markdown ثم تُولد صفحات HTML وفهارس البحث. عند تعديل موضوع، حدّث نسختيه وراجع الأوامر والروابط وصور الواجهات قبل النشر.
 
-## Package installation via NuGet
+## Install GhaylStack 1.1.0
 
-**Last verified public package pair:** [v1.0.2](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2). Both [GhaylStack.CLI](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) and [GhaylStack.NET.StarterKit](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) are available on NuGet.org, verified by the [successful publishing workflow](https://github.com/GhaylStack/ghaylstack/actions/runs/47535901964). GitHub Release assets and SHA-256 checksums remain available for offline installation. See [Windows and Caddy changes](https://github.com/GhaylStack/ghaylstack/pull/7).
+[Download the CLI, template, source and checksums](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.1.0). The [bilingual installation guide](https://ghaylstack.github.io/downloads/) uses both 1.1.0 packages from the GitHub release.
 
-Updated guides: [Windows local setup](https://ghaylstack.github.io/docs/en/quickstart/), [production HTTPS](https://ghaylstack.github.io/docs/en/deployment/), [التشغيل المحلي](https://ghaylstack.github.io/docs/ar/quickstart/) and [النشر الآمن](https://ghaylstack.github.io/docs/ar/deployment/). These guides describe the v1.0.2 Windows launcher and the optional Caddy HTTPS production overlay.
+Updated guides: [Windows local setup](https://ghaylstack.github.io/docs/en/quickstart/), [production HTTPS](https://ghaylstack.github.io/docs/en/deployment/), [التشغيل المحلي](https://ghaylstack.github.io/docs/ar/quickstart/) and [النشر الآمن](https://ghaylstack.github.io/docs/ar/deployment/). These guides describe the Windows launcher and the optional Caddy HTTPS production overlay.
 
 ## Content and generated files
 
@@ -39,7 +39,7 @@ Edit the Markdown or the generator, then rebuild. Direct changes to generated HT
 
 ## Source revision and evidence
 
-The handbook documents [platform source f46ca14](https://github.com/GhaylStack/ghaylstack/commit/f46ca14700a1e87a8edc99824a01825b878041b1) for the **1.1.0** release. Implementation links use that exact revision. The published CLI and template remain **1.0.2**. The public installation path and historical setup video retain their own version labels. Preview source links establish which files to inspect. They do not certify every documented deployment or device.
+The handbook documents [platform source f46ca14](https://github.com/GhaylStack/ghaylstack/commit/f46ca14700a1e87a8edc99824a01825b878041b1) for the **1.1.0** release. The historical setup video retains its original CLI version. Current installation instructions accompany the video.
 
 When updating the documented release, review the changed source behavior, update affected articles in both languages and align the generator's `SOURCE`, `VERSION` and `PUBLISHED` values. Keep commands for the GhaylStack source checkout distinct from commands for a generated application whose solution and host names have changed.
 

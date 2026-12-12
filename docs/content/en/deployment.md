@@ -45,7 +45,7 @@ The API image installs its matching Chromium build and runs without root. Compos
 
 ## Deploy with Caddy and automatic HTTPS
 
-The preview [maintenance Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/deploy/docker/maintenance/Dockerfile) rebuilds Caddy 2.11.9 with updated Go dependencies, including a pinned Smallstep revision. Record the local image digest alongside the version string. Test certificate issuance and renewal in your deployment.
+The [maintenance Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/deploy/docker/maintenance/Dockerfile) rebuilds Caddy 2.11.9 with updated Go dependencies, including a pinned Smallstep revision. Record the local image digest alongside the version string. Test certificate issuance and renewal in your deployment.
 
 The final image starts from Alpine and copies the upstream default configuration and welcome page. Its label identifies the custom build. The optional RedisInsight image updates qs and zlib. Review the complete image and its inherited layers before redistribution.
 

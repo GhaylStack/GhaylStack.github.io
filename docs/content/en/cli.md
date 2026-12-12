@@ -5,28 +5,21 @@ section: "reference"
 order: 1
 ---
 
-## Launch with the preview CLI
+## Install and launch with CLI 1.1.0
 
-The 1.1.0 release adds `g run`. With the matching preview tool and an Aspire project, use `g run MyCompany --dry-run` to check the target, then `g run MyCompany`. Stop with Ctrl+C. New preview projects keep the development signing key in the ignored API file `appsettings.Development.local.json`. Keep it and the Compose `.env` private.
+Install the matching [CLI and StarterKit 1.1.0 packages](/downloads/) in a fresh .NET profile. Use a workspace outside the download folder to keep normal dependency feeds available.
 
-The install commands below select public 1.0.2. Use `run-local.cmd` on Windows or start AppHost as shown in [quickstart](quickstart.md).
-
-## Install and inspect the tool
-
-The package is `GhaylStack.CLI`; its executable is `g`. This documented CLI version targets .NET 11 and is separate from the project-template package.
-
-**The default 1.0.2 build can fail NuGet audit.** Keep auditing enabled. [See the advisories and preview setup](quickstart.md).
-
-Use a fresh .NET profile for the published pair. If you have other templates, [check the active version](project-generation.md) before generating your project.
+Check `g --version` and run `dotnet new uninstall` without arguments to list templates. Confirm that the CLI and the only installed GhaylStack template are both version 1.1.0.
 
 ```sh
-dotnet tool install --global GhaylStack.CLI --version 1.0.2
-dotnet new install GhaylStack.NET.StarterKit@1.0.2
 g --help
 g info
+g new MyCompany
+g run MyCompany --dry-run
+g run MyCompany
 ```
 
-If the tool is already installed, use `dotnet tool update --global GhaylStack.CLI --version 1.0.2` to select this version. `g info` displays the installed CLI, installed template and SDK, and attempts NuGet version lookups. An unavailable online lookup does not establish that your local installation is broken.
+Use `g run` for a project with Aspire. Press Ctrl+C to stop it. The CLI keeps the development key in the ignored API settings file `appsettings.Development.local.json`. Keep that file and the Compose `.env` private.
 
 ## Create an application
 

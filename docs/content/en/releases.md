@@ -7,17 +7,17 @@ order: 2
 
 ## Release and package availability
 
-GhaylStack **1.1.0** uses [this source revision](https://github.com/GhaylStack/ghaylstack/commit/f46ca14700a1e87a8edc99824a01825b878041b1). Follow the [source setup](quickstart.md) for version 1.1.0. The older package channel and its audit warning are documented below.
+Download [GhaylStack 1.1.0](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.1.0) from GitHub. Follow the [local package instructions](/downloads/) to install both packages or the [quick start](quickstart.md) to run the source.
 
 When another tab changes the signed-in user or tenant, Admin and Dashboard clear cached queries and reopen private views. Dashboard also does this when the impersonating operator changes. Save edits before switching accounts. Server authorization and session revocation still apply separately.
 
-The earlier [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2), [CLI on NuGet](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) and [template on NuGet](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) are **1.0.2**. Use the public commands below to install that version. Updating the CLI leaves existing generated projects unchanged.
+The earlier [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.0.2), [CLI on NuGet](https://www.nuget.org/packages/GhaylStack.CLI/1.0.2) and [template on NuGet](https://www.nuget.org/packages/GhaylStack.NET.StarterKit/1.0.2) are **1.0.2**. Updating the CLI leaves existing generated projects unchanged.
 
-**The default 1.0.2 build can fail NuGet audit.** Keep auditing enabled. [See the advisories and preview setup](quickstart.md).
+**The default 1.0.2 build can fail NuGet audit.** Keep auditing enabled. [See the advisories and current setup](quickstart.md).
 
-## Preview dependencies
+## Release dependencies
 
-| Component | Preview version |
+| Component | Version |
 | --- | --- |
 | .NET SDK | 11.0.101 (`latestPatch`) |
 | EF Core | 11.0.1 |
@@ -25,7 +25,7 @@ The earlier [GitHub release](https://github.com/GhaylStack/ghaylstack/releases/t
 
 ## Understand the stable scope
 
-For preview `fa7b60f`, [native launch](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308301) built an Android debug APK for the x86_64 emulator and an unsigned app for iOS Simulator. The [Android backend check](https://github.com/GhaylStack/ghaylstack/actions/runs/48679308533) exercised sign-in, Arabic and English, both themes and foreground restoration. Release signing and store distribution still require separate evidence. Physical Android and iPhone journeys, delivery and opening of push notifications after termination, and screen-reader speech on those devices await physical testing. On source `7093c64`, the [native Linux ARM64 check](https://github.com/GhaylStack/ghaylstack/actions/runs/48723095459) ran the generated project with Docker Engine and restored PostgreSQL on an Ubuntu ARM64 runner.
+On the tested 1.1.0 source `f46ca14`, [native launch](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779086) built an Android debug APK for the x86_64 emulator and an unsigned app for iOS Simulator. The [Android backend check](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779360) exercised sign-in, Arabic and English, both themes and foreground restoration. Release signing and store distribution still require separate evidence. Physical Android and iPhone journeys, delivery and opening of push notifications after termination, and screen-reader speech on those devices await physical testing. On the same revision, the [native Linux ARM64 check](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779245) ran the generated project with Docker Engine and restored PostgreSQL on an Ubuntu ARM64 runner.
 
 The optional mobile client is distributed as source. At the earlier revision `e964163`, the [Android emulator](mobile-android.md) exercised sign-in against a disposable backend. The [iOS Simulator](mobile-ios.md) reached the English sign-in form. Authenticated iOS journeys, physical devices and closed-app notifications need separate verification.
 
@@ -33,17 +33,11 @@ PDF printing requires a supported sandboxed Chromium environment. The private wo
 
 ## Read evidence with its revision
 
-At the earlier revision `e964163`, [native Linux](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265409/job/149416287395) exercised both web endpoints, synthetic API sign-in, a disposable database restore and shutdown. The [Windows consumer check](https://github.com/GhaylStack/ghaylstack/actions/runs/48620265209/job/149416287159) installed locally built packages and tested project generation. Each job built its own packages. For a changed installation, repeat [testing](testing.md) and [CI](ci.md).
+The [native Linux check](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779245) ran the generated application on x64 and ARM64 and restored PostgreSQL. The [Windows check](https://github.com/GhaylStack/ghaylstack/actions/runs/48724779139) installed both candidate packages and generated projects.
 
 ## Update tooling deliberately
 
-```sh
-g info
-dotnet tool update --global GhaylStack.CLI --version 1.0.2
-dotnet new install GhaylStack.NET.StarterKit@1.0.2
-```
-
-These commands inspect or select the documented tooling versions. `g update` instead requests the latest tool and template available at the time it runs. Neither method merges changes into a previously generated application's source files or database.
+Use `g info` to check the installed tools. To install this exact version in a clean profile, use the [1.1.0 package files](/downloads/). `g update` requests the latest versions on NuGet and may select a different release.
 
 For an existing application, compare the relevant source changes, preserve your business features and update dependencies as a coherent change. Generate a disposable fresh project when you need to inspect the new template's output.
 

@@ -76,9 +76,9 @@
     ['Ghayl AI', `/ghayl-ai/assets/tour/ask-${language}-dark.png`, `/ghayl-ai/${language}/demo/`,
       text('Find the source of an answer', 'تتبّع مصدر الإجابة'),
       text('Try a sample question and see which passages support the answer.', 'جرّب سؤالًا توضيحيًا وراجع المقاطع التي استندت إليها الإجابة.')],
-    ['Ghayl Fleet', `/ghayl-fleet/assets/tour/route-${language}.png`, isArabic ? '/ghayl-fleet/#tour' : '/ghayl-fleet/index.en.html#tour',
-      text('Review a trip route', 'راجع مسار الرحلة'),
-      text('Explore the route view and see how the fleet team follows a trip.', 'استعرض مسار الرحلة وتعرّف على طريقة متابعة فريق الأسطول لها.')]
+    ['Ghayl Fleet', `/a/fleet-overview-${language}-dark.png`, isArabic ? '/ghayl-fleet/#tour' : '/ghayl-fleet/index.en.html#tour',
+      text('See which vehicles are available', 'تعرّف على المركبات المتاحة'),
+      text('Review active trips, service alerts and recent activity on a dashboard with sample data.', 'راجع الرحلات الجارية وتنبيهات الصيانة وآخر الأنشطة في لوحة تعرض بيانات تجريبية.')]
   ];
   const versions = [
     ['ghaylstack', 'v1.1.0', 'docs/WINDOWS-LOCAL.md',

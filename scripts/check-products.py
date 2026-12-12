@@ -33,6 +33,11 @@ def verify(browser, lang, width):
                 ("ghayl-ai", "v1.0.0", "docs/features/cloud-import.md"),
                 ("ghayl-fleet", "v1.1.0", f"site/handbook/{lang}/trips.md"),
             ][index]
+            docs = "" if index == 0 else "/" + repo
+            links = page.locator(".product-guides a")
+            assert links.count() == 5
+            for link in links.all():
+                assert link.get_attribute("href").startswith(f"{docs}/docs/{lang}/")
             base = f"https://github.com/GhaylStack/{repo}"
             published = page.locator("#products .published")
             assert published.inner_text() == version

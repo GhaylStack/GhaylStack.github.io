@@ -78,5 +78,17 @@ start.insertAdjacentHTML('beforeend',proof);
  const evidence=document.createElement('p');
  evidence.innerHTML=t('v1.0.1 · 641 Playwright browser tests with mocked API responses','الإصدار 1.0.1 · 641 اختبارًا للواجهات باستخدام Playwright مع محاكاة ردود الخادم')+' · <a href="'+recordLink+'actions/runs/47196766303/job/144577258864">'+t('Admin (262)','الإدارة (262)')+'</a> · <a href="'+recordLink+'actions/runs/47196766303/job/144577258933">'+t('Dashboard (379)','المؤسسة (379)')+'</a>';
  start.querySelector('.releaseProof').append(evidence);
+const currentChecks = document.createElement('div');
+currentChecks.className = 'releaseProof';
+currentChecks.id = 'verification';
+currentChecks.innerHTML = `<strong>${t('Release verification','التحقق من الإصدار')} · <bdi>v1.1.0</bdi></strong>
+<p>${t('Review the installation steps and test records for this version. Check ongoing development separately in GitHub Actions.', 'راجع خطوات التثبيت وسجلات اختبارات هذا الإصدار. لمتابعة نتائج التطوير اللاحقة، افتح GitHub Actions.')}</p>
+<div>
+  <a href="${docsBase}releases/">${t('Release guide','دليل الإصدار')}</a>
+  <a href="${recordLink}actions/runs/48941290613">${t('Backend tests','اختبارات الخادم')}</a>
+  <a href="${recordLink}actions">${t('Latest checks','أحدث الفحوص')}</a>
+  <a href="${recordLink}blob/v1.1.0/KNOWN-LIMITATIONS.md">${t('Known limitations','القيود المعروفة')}</a>
+</div>`;
+start.querySelector('.releaseProof').before(currentChecks);
 if(location.hash==='#story'||location.hash==='#launch')requestAnimationFrame(()=>q(location.hash)?.scrollIntoView({behavior:'instant'}));
 })();

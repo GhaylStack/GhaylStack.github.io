@@ -74,6 +74,8 @@
   demoLink.href = demo.href;
   demoLink.textContent = text('Interactive demo', 'التجربة التفاعلية');
   if (isArabic) {
+    footer.querySelector('#footer-ai').href = '/ghayl-ai/ar/';
+    footer.querySelector('#footer-fleet').href = '/ghayl-fleet/';
     footer.querySelector('#stack-motto').textContent = 'مفتوح المصدر. صُمّم للمؤسسات.';
     footer.querySelector('#windows-guide').textContent = 'التثبيت على ويندوز';
     const card = document.querySelector('.stack-start');

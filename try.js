@@ -4,33 +4,108 @@
   const text = (en, ar) => isArabic ? ar : en;
   const hero = document.querySelector('.hero');
   if (!hero) return;
+  const arrow = '<svg class="action-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>';
   const actions = document.createElement('div');
   actions.className = 'try-actions';
   const demo = document.createElement('a');
-  demo.className = 'cta'; demo.href = `/demo/?lang=${language}`;
-  demo.textContent = text('Try the interactive demo', 'جرّب غيل الآن') + (isArabic ? ' ←' : ' →');
-  const watch = document.createElement('a');
-  watch.className = 'try-watch'; watch.href = `/start/?lang=${language}`;
-  watch.textContent = text('Watch setup · 1 minute', 'شاهد شرح التشغيل · دقيقة');
-  // guide.js and journey.js have already localized and linked these nodes.
+  demo.className = 'cta';
+  demo.href = `/demo/?lang=${language}`;
+  demo.textContent = text('Try the interactive demo', 'جرّب غيل الآن');
+
+  // Reuse the versioned release links and the localized destinations from journey.js.
   const local = hero.querySelector('.cta');
   const explore = hero.querySelector('.secondary');
+  const docs = hero.querySelector('.gdmore');
   const resources = document.createElement('div');
   resources.className = 'hero-resources';
   resources.setAttribute('role', 'group');
   resources.setAttribute('aria-label', text('Product resources', 'روابط المنصة'));
   local.before(actions, resources);
   local.className = 'secondary';
-  explore.classList.remove('secondary');
+  local.textContent = text('Run locally', 'شغّل غَيْل محليًا');
   actions.append(demo, local);
-  resources.append(watch, explore, hero.querySelector('.gdmore'),
-    hero.querySelector('a[href="/downloads/"]'), hero.querySelector('.buildJump'),
-    ...hero.querySelectorAll('.getZip:not([href="/downloads/"])'));
+
+  const watch = document.createElement('a');
+  watch.href = `/start/?lang=${language}`;
+  watch.innerHTML = icon('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7L16 12Z" fill="currentColor" stroke="none"/>') + text('1-min setup', 'شرح في دقيقة');
+  explore.classList.remove('secondary');
+  explore.textContent = text('Product tour', 'جولة المنتج');
+  docs.textContent = text('Handbook', 'دليل المطوّر');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.innerHTML = text('Downloads + CLI', 'التنزيلات والأداة') + icon('<path d="m6 9 6 6 6-6"/>');
+  const tools = document.createElement('div');
+  tools.id = 'project-tools';
+  tools.hidden = true;
+  toggle.setAttribute('aria-controls', tools.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  const project = hero.querySelector('.buildJump');
+  project.textContent = text('Create a project', 'أنشئ مشروعك');
+  project.insertAdjacentHTML('beforeend', arrow);
+  tools.append(project, ...hero.querySelectorAll('.getZip'));
+  for (const link of tools.querySelectorAll('a[href="/downloads/"], a[href$=".zip"]')) {
+    link.textContent = link.textContent.replace(/\s*↓$/, '');
+    link.insertAdjacentHTML('beforeend', icon('<path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/>'));
+  }
+  resources.append(watch, explore, docs, toggle, tools);
+
+  function showTools(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    tools.hidden = !open;
+  }
+  toggle.addEventListener('click', () => showTools(tools.hidden));
+  resources.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !tools.hidden) {
+      showTools(false);
+      toggle.focus();
+    }
+  });
+
   const section = document.createElement('section'); section.id = 'try';
-  section.innerHTML = `<small>GHAYLSTACK / ${text('TRY & BUILD', 'جرّب وابدأ')}</small><h2>${text('Try GhaylStack. Start your project.', 'جرّب غيل، وابدأ مشروعك.')}</h2><p>${text('A hands-on browser demo and a short setup guide, in Arabic and English.', 'تجربة تفاعلية مباشرة وشرح مختصر للتشغيل، بالعربية والإنجليزية.')}</p><div class="try-grid"><article><span class="try-label">${text('INTERACTIVE DEMO', 'تجربة تفاعلية')}</span><h3>${text('Explore without installing.', 'استكشف بدون تثبيت.')}</h3><p>${text('Create a sample ticket, decide an approval, browse the catalog and personalize a workspace.', 'أنشئ تذكرة توضيحية، واتخذ قرار موافقة، وتصفح الكتالوج وخصّص هوية المؤسسة.')}</p><a class="cta" href="/demo/?lang=${language}">${text('Open the demo', 'افتح التجربة')} ${isArabic ? '←' : '→'}</a><p class="try-note">${text('Sample-data simulation in your browser. No live API or database. No account required.', 'محاكاة ببيانات توضيحية داخل متصفحك، بدون خادم أو قاعدة بيانات فعلية. لا تحتاج إلى حساب.')}</p></article><article><span class="try-label">${text('SETUP / 60 SECONDS', 'شرح التشغيل / 60 ثانية')}</span><a class="try-poster" href="/start/?lang=${language}" aria-label="${text('Watch the one-minute setup explanation', 'شاهد شرح خطوات التشغيل في دقيقة')}"><img src="/a/quickstart/poster-${language}.webp" width="1280" height="720" loading="lazy" alt="${text('GhaylStack illustrated setup guide', 'شرح توضيحي لخطوات تشغيل غيل')}"><span aria-hidden="true">▶</span></a><h3>${text('Watch, copy, then build.', 'شاهد، وانسخ، وابدأ.')}</h3><p>${text('The real commands, prerequisites and links to the full handbook. Installation time varies by computer.', 'الأوامر الفعلية والمتطلبات وروابط الدليل الكامل. يختلف وقت التثبيت حسب الجهاز.')}</p><a class="secondary" href="/start/?lang=${language}">${text('Watch the guide and copy commands', 'شاهد الشرح وانسخ الأوامر')} ${isArabic ? '←' : '→'}</a></article></div>`;
+  section.innerHTML = `<small>GHAYLSTACK / ${text('TRY & BUILD', 'جرّب وابدأ')}</small><h2>${text('Try GhaylStack. Start your project.', 'جرّب غيل، وابدأ مشروعك.')}</h2><p>${text('A hands-on browser demo and a short setup guide, in Arabic and English.', 'تجربة تفاعلية مباشرة وشرح مختصر للتشغيل، بالعربية والإنجليزية.')}</p><div class="try-grid"><article><span class="try-label">${text('INTERACTIVE DEMO', 'تجربة تفاعلية')}</span><h3>${text('Explore without installing.', 'استكشف بدون تثبيت.')}</h3><p>${text('Create a sample ticket, decide an approval, browse the catalog and personalize a workspace.', 'أنشئ تذكرة توضيحية، واتخذ قرار موافقة، وتصفح الكتالوج وخصّص هوية المؤسسة.')}</p><a class="cta" href="/demo/?lang=${language}">${text('Open the demo', 'افتح التجربة')}</a><p class="try-note">${text('Sample-data simulation in your browser. No live API or database. No account required.', 'محاكاة ببيانات توضيحية داخل متصفحك، بدون خادم أو قاعدة بيانات فعلية. لا تحتاج إلى حساب.')}</p></article><article><span class="try-label">${text('SETUP / 60 SECONDS', 'شرح التشغيل / 60 ثانية')}</span><a class="try-poster" href="/start/?lang=${language}" aria-label="${text('Watch the one-minute setup explanation', 'شاهد شرح خطوات التشغيل في دقيقة')}"><img src="/a/quickstart/poster-${language}.webp" width="1280" height="720" loading="lazy" alt="${text('GhaylStack illustrated setup guide', 'شرح توضيحي لخطوات تشغيل غيل')}"><span aria-hidden="true">▶</span></a><h3>${text('Watch, copy, then build.', 'شاهد، وانسخ، وابدأ.')}</h3><p>${text('The real commands, prerequisites and links to the full handbook. Installation time varies by computer.', 'الأوامر الفعلية والمتطلبات وروابط الدليل الكامل. يختلف وقت التثبيت حسب الجهاز.')}</p><a class="secondary" href="/start/?lang=${language}">${text('Watch the guide and copy commands', 'شاهد الشرح وانسخ الأوامر')}</a></article></div>`;
   const target = document.querySelector('#story') || document.querySelector('#tour');
   target.before(section);
-  const footer = document.querySelector('footer');
-  if (footer) { const link = document.createElement('a'); link.href = demo.href; link.textContent = text('Interactive demo', 'التجربة التفاعلية'); footer.append(' · ', link); }
+  for (const link of [demo, local, ...section.querySelectorAll('.cta, .secondary')]) {
+    link.insertAdjacentHTML('beforeend', arrow);
+  }
+
+  const footer = document.querySelector('.stack-foot');
+  const demoLink = footer.querySelector('#footer-demo');
+  demoLink.href = demo.href;
+  demoLink.textContent = text('Interactive demo', 'التجربة التفاعلية');
+  if (isArabic) {
+    footer.querySelector('#stack-motto').textContent = 'مفتوح المصدر. صُمّم للمؤسسات.';
+    footer.querySelector('#windows-guide').textContent = 'التثبيت على ويندوز';
+    const card = document.querySelector('.stack-start');
+    card.querySelector('strong').textContent = 'دليل البدء';
+    card.querySelector('h2').textContent = 'ابدأ مشروعك الأول';
+    card.querySelector('p').textContent = 'تعرّف على متطلبات التشغيل، ثم أنشئ مشروعك وشغّل واجهة الإدارة ولوحة المعلومات على جهازك.';
+    card.querySelector('a').href = docs.href;
+    card.querySelector('a span').textContent = 'تصفّح التوثيق';
+  }
+  // Highlight the section under the sticky navigation, including on manual scroll.
+  if ('IntersectionObserver' in window) {
+    const targets = new Map();
+    for (const link of document.querySelectorAll('nav .links a[href^="#"]')) {
+      const section = document.getElementById(link.hash.slice(1));
+      if (section) targets.set(section, link);
+    }
+    let observer;
+    function observeSections() {
+      observer?.disconnect();
+      const top = Math.min(document.querySelector('header').offsetHeight + 48, innerHeight - 1);
+      const bottom = innerHeight - top - 1;
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const link = targets.get(entry.target);
+          if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }, {rootMargin: `-${top}px 0px -${bottom}px`});
+      for (const section of targets.keys()) observer.observe(section);
+    }
+    observeSections();
+    window.addEventListener('resize', observeSections);
+  }
   if (location.hash === '#try') requestAnimationFrame(() => section.scrollIntoView());
 })();

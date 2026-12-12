@@ -33,11 +33,11 @@ RedisInsight 3.10.2 — https://github.com/redis/RedisInsight/blob/3.10.2/LICENS
 gosu — https://github.com/tianon/gosu/tree/29b939aa5bd4dc588af765b8248f6e39150d2565
 
 Current presentation / العرض الحالي
-The landscape backgrounds are original geometric illustrations rendered by scripts/render-abstract-strata.py. The standalone technology badges use ordinary text labels rendered by scripts/render-technology-labels.py. Raster labels use the bundled Tajawal font. The project mark in the homepage hero is the separately supplied GhaylStack vector from the official source distribution.
+The four wadi WebP images include the turquoise and silver GhaylStack logo. These images and the 27 technology assets were restored from GhaylStack/GhaylStack.github.io at 47a549c24fcc056d6e5493ae0813cb427851d33b. The navigation mark remains a/mark.svg.
 
-رُسمت خلفيات المناظر من منحنيات وألوان في سكربت الموقع. وتعرض شارات التقنيات أسماء مختصرة بخط عادي، وتستخدم صور الشارات خط تجوّل المرفق. يظهر شعار غيل المتجهي المورّد مع المصدر الرسمي فوق منظر الصفحة الرئيسية.
+استُعيدت صور الوادي الأربع التي تتضمن شعار غيل بالتركواز والفضي وملفات التقنيات السبعة والعشرون من المرجع أعلاه. بقي شعار شريط التنقل دون تغيير.
 
-Earlier presentation credits / إشعارات العرض السابق
+Technology credits / مصادر شعارات التقنيات
 The English site retains the original attribution text above. Product names and marks belong to their respective owners and identify the technologies used. No endorsement is implied.
 Docker Moby — docker.com
 PostgreSQL elephant — postgresql.org/media/img/about/press/elephant.png

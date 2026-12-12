@@ -12,7 +12,7 @@ if(ar){
   const n=walk.currentNode;if(n.parentElement.closest('script,svg,pre,bdi'))continue;
   const key=norm(n.data);if(dictionary[key])n.data=n.data.replace(/\S[\s\S]*\S|\S/,dictionary[key]);
  }
- const attrs={'Search documentation':'البحث في التوثيق','Switch color theme':'تبديل المظهر','Search guides and modules':'البحث في الأدلة والوحدات','Previous screen':'المشهد السابق','Next screen':'المشهد التالي','Silent Android recording from Home to Tickets and back':'تسجيل صامت من Android للتنقل بين الرئيسية والتذاكر','Web appearance and branding':'مظهر الويب وهوية المؤسسة','GhaylStack mark above an abstract landscape in shades of teal':'شعار غيل فوق طبقات تجريدية بدرجات التركواز','Expanded product view':'معاينة مكبّرة للمنصة'};
+ const attrs={'Search documentation':'البحث في التوثيق','Switch color theme':'تبديل المظهر','Search guides and modules':'البحث في الأدلة والوحدات','Previous screen':'المشهد السابق','Next screen':'المشهد التالي','Silent Android recording from Home to Tickets and back':'تسجيل صامت من Android للتنقل بين الرئيسية والتذاكر','Web appearance and branding':'مظهر الويب وهوية المؤسسة','Turquoise and silver GhaylStack logo above a rocky wadi with glowing water':'شعار غيل بالتركواز والفضي فوق وادٍ صخري تتدفق فيه مياه مضيئة','Expanded product view':'معاينة مكبّرة للمنصة'};
  document.querySelectorAll('[aria-label],[alt]').forEach(e=>{for(const k of ['aria-label','alt']){const v=e.getAttribute(k);if(attrs[v]||dictionary[v])e.setAttribute(k,attrs[v]||dictionary[v])}});
  const lang=document.querySelector('#language');lang.textContent='English';lang.lang='en';
 }

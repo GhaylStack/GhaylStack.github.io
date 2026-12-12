@@ -10,7 +10,7 @@
   const demo = document.createElement('a');
   demo.className = 'cta';
   demo.href = `/demo/?lang=${language}`;
-  demo.textContent = text('Try the interactive demo', 'جرّب غيل الآن');
+  demo.textContent = text('Try the demo', 'جرّب غيل الآن');
 
   // Reuse the versioned release links and the localized destinations from journey.js.
   const local = hero.querySelector('.cta');

@@ -78,7 +78,12 @@ nav .git {display:grid; place-items:center; min-height:40px; min-width:32px}
   .stack-links {gap:2px 16px}
   .stack-links a {min-height:40px}
 }
+@media(max-width:390px) {
+  html[lang=en] .hero h1 {font-size:clamp(28px,9.25vw,36px)}
+}
 @media(max-width:359px) {
+  [dir=rtl] .hero h1 {font-size:clamp(26px,8.6vw,30px)}
+  .hero .try-actions a {font-size:14px; gap:4px}
   nav .logo {font-size:15px}
   nav .git {min-width:24px}
   nav .links {font-size:10.5px}

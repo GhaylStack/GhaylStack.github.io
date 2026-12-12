@@ -24,7 +24,7 @@ _jobService.Enqueue<TenantProvisioningJob>(
 
 ## حافظ على المؤسسة والمستخدم
 
-يلتقط `FshJobFilter` سياق المؤسسة والمستخدم عند إنشاء المهمة من طلب HTTP، ويعيد `FshJobActivator` ضبطه في نطاق DI قبل إنشاء كائن المهمة. بذلك تصل سياقات البيانات وخدمات المستخدم إلى السياق الصحيح.
+يلتقط مرشّح المهام سياق المؤسسة والمستخدم عند إنشاء المهمة من طلب HTTP، ويعيد منشّط المهام ضبطه في نطاق DI قبل إنشاء كائن المهمة. بذلك تصل سياقات البيانات وخدمات المستخدم إلى السياق الصحيح.
 
 لا تحصل المهام المنشأة خارج HTTP على هذه القيم تلقائيًا. يجب على الماسح الدوري تحديد المؤسسة صراحةً أو المرور على المؤسسات وفق نمط الوحدة الموجود. لا تعتمد على متغير عام لتخمين المؤسسة. اختبر أن مهمة المؤسسة الأولى لا تغيّر سجلات الثانية.
 
@@ -46,6 +46,4 @@ _jobService.Enqueue<TenantProvisioningJob>(
 
 - [Job abstraction](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Jobs/Services/IJobService.cs)
 - [Hangfire registration](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Jobs/Extensions.cs)
-- [Tenant context capture](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Jobs/FshJobFilter.cs)
-- [Job activation](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Jobs/FshJobActivator.cs)
 - [Provisioning enqueue example](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioningService.cs)

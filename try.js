@@ -69,6 +69,50 @@
     link.insertAdjacentHTML('beforeend', arrow);
   }
 
+  const products = [
+    ['GhaylStack', isArabic ? '/a/ar/tickets.webp' : '/a/tickets.webp', demo.href,
+      text('Manage support tickets', 'أدِر تذاكر الدعم'),
+      text('Open a sample ticket and follow its status in the browser demo.', 'افتح تذكرة تجريبية وتابع حالتها في محاكاة داخل المتصفح.')],
+    ['Ghayl AI', `/ghayl-ai/assets/tour/ask-${language}-dark.png`, `/ghayl-ai/${language}/demo/`,
+      text('Find the source of an answer', 'تتبّع مصدر الإجابة'),
+      text('Try a sample question and see which passages support the answer.', 'جرّب سؤالًا توضيحيًا وراجع المقاطع التي استندت إليها الإجابة.')],
+    ['Ghayl Fleet', `/ghayl-fleet/assets/tour/route-${language}.png`, isArabic ? '/ghayl-fleet/#workspace' : '/ghayl-fleet/index.en.html#workspace',
+      text('Review a trip route', 'راجع مسار الرحلة'),
+      text('Explore the route view and see how the fleet team follows a trip.', 'استعرض مسار الرحلة وتعرّف على طريقة متابعة فريق الأسطول لها.')]
+  ];
+  const gallery = document.createElement('section');
+  gallery.id = 'products';
+  gallery.setAttribute('aria-labelledby', 'products-title');
+  gallery.innerHTML = `<div class="product-copy">
+    <h2 id="products-title">${text('Explore our products', 'تطبيقات غيل')}</h2>
+    <div class="product-picker" role="group" aria-labelledby="products-title"></div>
+    <div aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
+    <a class="secondary"></a></div><img loading="lazy" alt="">`;
+  const picker = gallery.querySelector('.product-picker');
+  const preview = gallery.querySelector('img');
+  const visit = gallery.querySelector('a');
+  function selectProduct(index) {
+    const [name, image, url, title, description] = products[index];
+    Array.from(picker.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    gallery.querySelector('h3').textContent = title;
+    gallery.querySelector('p').textContent = description;
+    preview.src = image;
+    visit.href = url;
+    visit.textContent = text('Explore ', 'استكشف ') + name;
+    visit.insertAdjacentHTML('beforeend', arrow);
+  }
+  products.forEach(([name], i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dir = 'ltr';
+    button.textContent = name;
+    button.addEventListener('click', () => selectProduct(i));
+    picker.append(button);
+  });
+  selectProduct(0);
+  section.before(gallery);
+  if (location.hash === '#products') requestAnimationFrame(() => gallery.scrollIntoView());
+
   const footer = document.querySelector('.stack-foot');
   const demoLink = footer.querySelector('#footer-demo');
   demoLink.href = demo.href;

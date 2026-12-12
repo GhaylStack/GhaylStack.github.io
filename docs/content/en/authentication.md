@@ -9,7 +9,7 @@ order: 10
 
 Identity issues bearer tokens for a tenant. Use Admin for the root tenant and Dashboard for an ordinary tenant. A Dashboard request for root returns 403.
 
-The preview accepts the optional app hint `X-Ghayl-App` and its older name `X-FSH-App`. Conflicting values return 400. Use the older header, as in the example below, while any server still requires it. Always enforce permissions on the server.
+Use the optional `X-Ghayl-App` header to identify the client. Upgrade all API replicas before switching clients. Conflicting hints return 400. Always enforce permissions on the server.
 
 ## Issue tokens with the defined contract
 
@@ -19,7 +19,7 @@ Send `POST /api/v1/identity/token/issue` with a `tenant` header and JSON contain
 POST /api/v1/identity/token/issue HTTP/1.1
 Host: localhost:<api-port>
 tenant: acme
-X-FSH-App: dashboard
+X-Ghayl-App: dashboard
 Content-Type: application/json
 
 {"email":"<development-user>","password":"<password>"}

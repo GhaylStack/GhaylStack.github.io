@@ -50,7 +50,7 @@ The review build reconstructs the runtime filesystems for the local tools so sup
 
 ## Verify effective settings safely
 
-In Compose, the shipped public interface still uses variables such as `FSH_API_URL`, `FSH_ADMIN_URL` and `FSH_DASHBOARD_URL`. Keep those exact names: the compose file maps them to API and frontend settings. Renaming them cosmetically breaks the mapping.
+Compose maps `GHAYL_API_URL`, `GHAYL_ADMIN_URL` and `GHAYL_DASHBOARD_URL` to API and frontend settings. Use one value per setting and check the resolved configuration before startup.
 
 Validate Compose syntax with `docker compose config --quiet`, inspect frontend `/config.json` for its public API origin, and verify health and sign-in. Avoid printing full resolved container configuration into shared logs because it can include secrets. A setting change is complete only after the affected process is recreated or restarted and its behavior is checked.
 

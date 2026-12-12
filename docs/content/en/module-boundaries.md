@@ -31,7 +31,7 @@ Domain entities enforce business invariants. Validators provide request-level in
 
 ## Register the module intentionally
 
-`IModule` exposes `ConfigureServices`, `MapEndpoints` and optional `ConfigureMiddleware`. An assembly-level `FshModule` attribute identifies its entry type and ordering. These existing identifiers are part of the current code; use the actual types when extending it.
+`IModule` exposes `ConfigureServices`, `MapEndpoints` and optional `ConfigureMiddleware`. An assembly-level registration attribute identifies its entry type and ordering. These existing identifiers are part of the current code; use the actual types when extending it.
 
 The host supplies an explicit assembly list to `AddModules`. The loader reads registration attributes, registers validators and calls each module's service setup in order. Endpoint mapping happens later. Missing registration can leave valid code unreachable even though the solution builds.
 

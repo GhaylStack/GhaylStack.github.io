@@ -20,11 +20,11 @@ cp .env.example .env
 </thead>
 <tbody>
 <tr>
-<td><code dir="ltr">FSH_API_URL</code>, <code dir="ltr">FSH_ADMIN_URL</code>, <code dir="ltr">FSH_DASHBOARD_URL</code></td>
+<td><code dir="ltr">GHAYL_API_URL</code>, <code dir="ltr">GHAYL_ADMIN_URL</code>, <code dir="ltr">GHAYL_DASHBOARD_URL</code></td>
 <td>Browser access, runtime client settings and allowed origins</td>
 </tr>
 <tr>
-<td><code dir="ltr">FSH_S3_PUBLIC_URL</code></td>
+<td><code dir="ltr">GHAYL_S3_PUBLIC_URL</code></td>
 <td>Browser-reachable signed upload/download endpoint</td>
 </tr>
 <tr>
@@ -40,12 +40,12 @@ cp .env.example .env
 <td>Service credentials</td>
 </tr>
 <tr>
-<td><code dir="ltr">FSH_SMTP_*</code>, <code dir="ltr">FSH_MAIL_FROM</code></td>
+<td><code dir="ltr">GHAYL_SMTP_*</code>, <code dir="ltr">GHAYL_MAIL_FROM</code></td>
 <td>Mail transport and accepted sender</td>
 </tr>
 </tbody>
 </table></div>
-<p>Keep the shipped variable names, including <code dir="ltr">FSH_*</code>, because they are the actual Compose inputs. The example enables Mailpit: mail stays in the local catcher until you configure a real provider and remove the <code dir="ltr">mail-catcher</code> profile. See <a href="/docs/en/mailing/">mailing</a>.</p>
+<p>Keep the shipped variable names, including <code dir="ltr">GHAYL_*</code>, because they are the actual Compose inputs. The example enables Mailpit: mail stays in the local catcher until you configure a real provider and remove the <code dir="ltr">mail-catcher</code> profile. See <a href="/docs/en/mailing/">mailing</a>.</p>
 <h2 id="build-and-start">Build and start</h2>
 <div class="code-block"><div class="code-toolbar"><span dir="ltr">sh</span><button type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v14h2"/></svg><span>Copy</span></button></div><pre tabindex="0" dir="ltr"><code class="language-sh">docker compose config --quiet
 docker compose up -d --build
@@ -58,7 +58,7 @@ docker compose logs api
 <h2 id="deploy-with-caddy-and-automatic-https">Deploy with Caddy and automatic HTTPS</h2>
 <p>The <a href="https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/deploy/docker/maintenance/Dockerfile" rel="noopener noreferrer">maintenance Dockerfile</a> rebuilds Caddy 2.11.9 with updated Go dependencies, including a pinned Smallstep revision. Record the local image digest alongside the version string. Test certificate issuance and renewal in your deployment.</p>
 <p>The final image starts from Alpine and copies the upstream default configuration and welcome page. Its label identifies the custom build. The optional RedisInsight image updates qs and zlib. Review the complete image and its inherited layers before redistribution.</p>
-<p><strong>Since v1.0.2</strong>, the repository includes <code dir="ltr">deploy/docker/Caddyfile</code> and <code dir="ltr">docker-compose.https.yml</code> for public HTTPS on four domain names: API, Admin, Dashboard and RustFS S3. First configure real DNS A/AAAA records (AAAA only when IPv6 works), open TCP 80/443, set all <code dir="ltr">GHAYL_*_DOMAIN</code> variables, the matching HTTPS <code dir="ltr">FSH_*_URL</code> values, <code dir="ltr">GHAYL_ACME_EMAIL</code>, and unique production secrets in <code dir="ltr">deploy/docker/.env</code>.</p>
+<p><strong>Since v1.0.2</strong>, the repository includes <code dir="ltr">deploy/docker/Caddyfile</code> and <code dir="ltr">docker-compose.https.yml</code> for public HTTPS on four domain names: API, Admin, Dashboard and RustFS S3. First configure real DNS A/AAAA records (AAAA only when IPv6 works), open TCP 80/443, set all <code dir="ltr">GHAYL_*_DOMAIN</code> variables, the matching HTTPS <code dir="ltr">GHAYL_*_URL</code> values, <code dir="ltr">GHAYL_ACME_EMAIL</code>, and unique production secrets in <code dir="ltr">deploy/docker/.env</code>.</p>
 <div class="code-block"><div class="code-toolbar"><span dir="ltr">sh</span><button type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v14h2"/></svg><span>Copy</span></button></div><pre tabindex="0" dir="ltr"><code class="language-sh">cd deploy/docker
 docker compose -f docker-compose.yml -f docker-compose.https.yml config --quiet
 docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build

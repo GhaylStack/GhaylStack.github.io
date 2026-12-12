@@ -20,10 +20,10 @@ public const string Resource = "Catalog.Brands";
 public const string Create = $"Permissions.{Resource}.Create";
 ```
 
-وتتضمن `All` تعريفًا مطابقًا:
+أضف التعريف داخل مجموعة `All` ليُستنتج النوع من المجموعة.
 
 ```csharp
-new FshPermission("Create Brands", ActionConstants.Create, Brands.Resource)
+new("Create Brands", ActionConstants.Create, Brands.Resource)
 ```
 
 تستدعي `ConfigureServices` الدالة `PermissionConstants.Register(CatalogPermissions.All)`. حافظ في المورد الجديد على العلاقة بين الثابت والتعريف والتسجيل. قد يحمي ثابت غير مسجل المسار بصلاحية لا تظهر للمسؤول في السجل المتوقع لتعيينها.

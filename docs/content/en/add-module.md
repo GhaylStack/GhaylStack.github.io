@@ -23,7 +23,7 @@ Add the runtime reference to the API, DbMigrator and appropriate test projects. 
 
 Add a contract, validator, domain behavior, handler and versioned endpoint before expanding into many screens. Follow [adding a feature](add-feature.md). Define a module context based on `BaseDbContext`, apply entity configurations before its base model builder, and register an `IDbInitializer` for migrations and intentional seed behavior.
 
-The module entry class implements `IModule` and carries an assembly-level `FshModule` registration with a deliberately chosen order. Its `ConfigureServices` registers permissions, context, initializer, module services, health check and any integration-event handlers. Its `MapEndpoints` creates the versioned route group and maps every feature's endpoint. Avoid adding custom middleware unless the capability actually needs it.
+The module entry class implements `IModule` and carries an assembly-level module registration with a deliberately chosen order. Its `ConfigureServices` registers permissions, context, initializer, module services, health check and any integration-event handlers. Its `MapEndpoints` creates the versioned route group and maps every feature's endpoint. Avoid adding custom middleware unless the capability actually needs it.
 
 ## Wire both composition roots
 

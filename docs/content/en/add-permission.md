@@ -20,10 +20,10 @@ public const string Resource = "Catalog.Brands";
 public const string Create = $"Permissions.{Resource}.Create";
 ```
 
-Its `All` collection contains a matching definition:
+Inside the typed `All` collection, add the matching entry using target-typed construction.
 
 ```csharp
-new FshPermission("Create Brands", ActionConstants.Create, Brands.Resource)
+new("Create Brands", ActionConstants.Create, Brands.Resource)
 ```
 
 The module's `ConfigureServices` calls `PermissionConstants.Register(CatalogPermissions.All)`. Follow this three-part relationship for your own resource: constant, definition and registration. A constant with no catalog entry can protect an endpoint with an action that administrators cannot assign through the expected catalog.

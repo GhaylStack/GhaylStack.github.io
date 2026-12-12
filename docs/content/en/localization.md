@@ -9,7 +9,7 @@ order: 20
 
 The web clients use i18next. In Dashboard, detection checks the `culture` query parameter, then the application's local-storage language, then the browser preference. The runtime `defaultLanguage` supplies a fallback. The canonical tags for this guide are `ar-OM` and `en-US`.
 
-Open `/login?culture=ar-OM` to begin an Arabic session or `/login?culture=en-US` for English. Dashboard persists the choice under `fsh.dashboard.lng`; this is the real compatibility key in the current source. Replacing it with a guessed GhaylStack-prefixed key will not change the application's language.
+Open `/login?culture=ar-OM` for Arabic or `/login?culture=en-US` for English. The source Dashboard stores this preference in `GhaylStack.dashboard.lng`. Generated projects use their own project prefix.
 
 ## Load text before displaying the route
 

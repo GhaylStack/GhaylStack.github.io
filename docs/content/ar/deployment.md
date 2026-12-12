@@ -20,14 +20,14 @@ cp .env.example .env
 
 | القيم | أهميتها |
 | --- | --- |
-| `FSH_API_URL` و`FSH_ADMIN_URL` و`FSH_DASHBOARD_URL` | وصول المتصفح وإعدادات الواجهات والأصول المسموحة |
-| `FSH_S3_PUBLIC_URL` | عنوان رفع وتنزيل موقع يمكن للمتصفح الوصول إليه |
+| `GHAYL_API_URL` و`GHAYL_ADMIN_URL` و`GHAYL_DASHBOARD_URL` | وصول المتصفح وإعدادات الواجهات والأصول المسموحة |
+| `GHAYL_S3_PUBLIC_URL` | عنوان رفع وتنزيل موقع يمكن للمتصفح الوصول إليه |
 | `JWT_SIGNING_KEY` و`SEED_ADMIN_PASSWORD` | المصادقة وحساب الجذر الأول |
 | `HANGFIRE_USERNAME` و`HANGFIRE_PASSWORD` | الوصول إلى لوحة المهام |
 | `POSTGRES_PASSWORD` و`REDIS_PASSWORD` و`RUSTFS_ACCESS_KEY` و`RUSTFS_SECRET_KEY` | بيانات الخدمات |
-| `FSH_SMTP_*` و`FSH_MAIL_FROM` | نقل البريد وعنوان المرسل |
+| `GHAYL_SMTP_*` و`GHAYL_MAIL_FROM` | نقل البريد وعنوان المرسل |
 
-احتفظ بأسماء المتغيرات المرفقة، ومنها `FSH_*`، لأنها المدخلات الفعلية للملف. يفعّل المثال Mailpit؛ يبقى البريد محليًا إلى أن تضبط مزودًا فعليًا وتزيل ملف التشغيل `mail-catcher`. راجع [البريد](mailing.md).
+احتفظ بأسماء المتغيرات المرفقة، ومنها `GHAYL_*`، لأنها المدخلات الفعلية للملف. يفعّل المثال Mailpit؛ يبقى البريد محليًا إلى أن تضبط مزودًا فعليًا وتزيل ملف التشغيل `mail-catcher`. راجع [البريد](mailing.md).
 
 ## ابنِ الخدمات وشغّلها
 
@@ -49,7 +49,7 @@ docker compose logs api
 
 تبدأ الصورة النهائية من Alpine وتنسخ الإعداد الافتراضي وصفحة الترحيب من صورة Caddy الأصلية. يميّز وسم الصورة هذا البناء المخصّص. تحدّث صورة RedisInsight الاختيارية مكتبتي qs وzlib. راجع الصورة كاملة وطبقاتها الموروثة قبل إعادة توزيعها.
 
-**بدءًا من الإصدار 1.0.2** يتضمن غَيْل ملفي `deploy/docker/Caddyfile` و`docker-compose.https.yml` لتشغيل API وAdmin وDashboard وRustFS S3 على أربعة نطاقات بشهادات HTTPS تُجدَّد تلقائيًا. اضبط سجلات DNS ‏A/AAAA (عند توفر IPv6) وافتح المنفذين TCP 80/443، وأدخل النطاقات الحقيقية في `GHAYL_*_DOMAIN` وروابط HTTPS المطابقة في `FSH_*_URL` وبريد `GHAYL_ACME_EMAIL` والأسرار الآمنة في `deploy/docker/.env`.
+**بدءًا من الإصدار 1.0.2** يتضمن غَيْل ملفي `deploy/docker/Caddyfile` و`docker-compose.https.yml` لتشغيل API وAdmin وDashboard وRustFS S3 على أربعة نطاقات بشهادات HTTPS تُجدَّد تلقائيًا. اضبط سجلات DNS ‏A/AAAA (عند توفر IPv6) وافتح المنفذين TCP 80/443، وأدخل النطاقات الحقيقية في `GHAYL_*_DOMAIN` وروابط HTTPS المطابقة في `GHAYL_*_URL` وبريد `GHAYL_ACME_EMAIL` والأسرار الآمنة في `deploy/docker/.env`.
 
 ```sh
 cd deploy/docker

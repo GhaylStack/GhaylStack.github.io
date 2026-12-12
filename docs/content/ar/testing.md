@@ -70,7 +70,7 @@ npm --prefix clients/dashboard run test:e2e
 ## مراجع التنفيذ
 
 - [Architecture guidance](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/README.md)
-- [Integration factory](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/Integration.Tests/Infrastructure/FshWebApplicationFactory.cs)
+- [Integration authentication helper](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/Integration.Tests/Infrastructure/AuthHelper.cs)
 - [Catalog integration example](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/Integration.Tests/Tests/Catalog/BrandsEndpointTests.cs)
 - [Outbox atomicity checks](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/Integration.Tests/Tests/Eventing/OutboxAtomicityTests.cs)
 - [Backend test workflow](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/.github/workflows/backend.yml)

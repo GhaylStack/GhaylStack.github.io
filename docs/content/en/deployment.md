@@ -20,14 +20,14 @@ Copy only when `.env` does not already exist. A project generated with `g` may a
 
 | Values to configure | Why they matter |
 | --- | --- |
-| `FSH_API_URL`, `FSH_ADMIN_URL`, `FSH_DASHBOARD_URL` | Browser access, runtime client settings and allowed origins |
-| `FSH_S3_PUBLIC_URL` | Browser-reachable signed upload/download endpoint |
+| `GHAYL_API_URL`, `GHAYL_ADMIN_URL`, `GHAYL_DASHBOARD_URL` | Browser access, runtime client settings and allowed origins |
+| `GHAYL_S3_PUBLIC_URL` | Browser-reachable signed upload/download endpoint |
 | `JWT_SIGNING_KEY`, `SEED_ADMIN_PASSWORD` | Authentication and initial root account |
 | `HANGFIRE_USERNAME`, `HANGFIRE_PASSWORD` | Jobs dashboard access |
 | `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `RUSTFS_ACCESS_KEY`, `RUSTFS_SECRET_KEY` | Service credentials |
-| `FSH_SMTP_*`, `FSH_MAIL_FROM` | Mail transport and accepted sender |
+| `GHAYL_SMTP_*`, `GHAYL_MAIL_FROM` | Mail transport and accepted sender |
 
-Keep the shipped variable names, including `FSH_*`, because they are the actual Compose inputs. The example enables Mailpit: mail stays in the local catcher until you configure a real provider and remove the `mail-catcher` profile. See [mailing](mailing.md).
+Keep the shipped variable names, including `GHAYL_*`, because they are the actual Compose inputs. The example enables Mailpit: mail stays in the local catcher until you configure a real provider and remove the `mail-catcher` profile. See [mailing](mailing.md).
 
 ## Build and start
 
@@ -49,7 +49,7 @@ The [maintenance Dockerfile](https://github.com/GhaylStack/ghaylstack/blob/f9c55
 
 The final image starts from Alpine and copies the upstream default configuration and welcome page. Its label identifies the custom build. The optional RedisInsight image updates qs and zlib. Review the complete image and its inherited layers before redistribution.
 
-**Since v1.0.2**, the repository includes `deploy/docker/Caddyfile` and `docker-compose.https.yml` for public HTTPS on four domain names: API, Admin, Dashboard and RustFS S3. First configure real DNS A/AAAA records (AAAA only when IPv6 works), open TCP 80/443, set all `GHAYL_*_DOMAIN` variables, the matching HTTPS `FSH_*_URL` values, `GHAYL_ACME_EMAIL`, and unique production secrets in `deploy/docker/.env`.
+**Since v1.0.2**, the repository includes `deploy/docker/Caddyfile` and `docker-compose.https.yml` for public HTTPS on four domain names: API, Admin, Dashboard and RustFS S3. First configure real DNS A/AAAA records (AAAA only when IPv6 works), open TCP 80/443, set all `GHAYL_*_DOMAIN` variables, the matching HTTPS `GHAYL_*_URL` values, `GHAYL_ACME_EMAIL`, and unique production secrets in `deploy/docker/.env`.
 
 ```sh
 cd deploy/docker

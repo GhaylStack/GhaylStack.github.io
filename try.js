@@ -88,6 +88,26 @@
     ['ghayl-fleet', 'v1.1.0', `site/handbook/${language}/trips.md`,
       text('Trip location and odometer drafts', 'تسجيل موقع الرحلة ومسودات العدّاد')]
   ];
+  const guides = [
+    ['/docs', [
+      ['organizations', text('Organizations', 'المؤسسات')],
+      ['workflows', text('Approvals', 'الموافقات')],
+      ['tickets', text('Tickets', 'التذاكر')],
+      ['reporting', text('Reports', 'التقارير')]
+    ]],
+    ['/ghayl-ai/docs', [
+      ['knowledge', text('Search & citations', 'البحث والمصادر')],
+      ['processing', text('Scans & audio', 'المسح والتسجيلات')],
+      ['automation', text('Workflows', 'المسارات')],
+      ['models', text('Models', 'النماذج')]
+    ]],
+    ['/ghayl-fleet/docs', [
+      ['trips', text('Trips', 'الرحلات')],
+      ['maintenance', text('Maintenance', 'الصيانة')],
+      ['fuel-cards', text('Fuel cards', 'بطاقات الوقود')],
+      ['charging', text('EV charging', 'الشحن الكهربائي')]
+    ]]
+  ];
   const gallery = document.createElement('section');
   gallery.id = 'products';
   gallery.setAttribute('aria-labelledby', 'products-title');
@@ -96,6 +116,7 @@
     <div class="product-picker" role="group" aria-labelledby="products-title"></div>
     <div aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
     <a class="secondary"></a>
+    <div class="product-guides"></div>
     <div class="product-versions">
       <div>${text('Published release', 'الإصدار المنشور')} <a class="published" dir="ltr"></a></div>
       <div>${text('New on main', 'جديد في فرع التطوير')} · <a class="development"></a></div>
@@ -108,6 +129,15 @@
     Array.from(picker.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     gallery.querySelector('h3').textContent = title;
     gallery.querySelector('p').textContent = description;
+    const [root, topics] = guides[index];
+    const links = gallery.querySelector('.product-guides');
+    links.replaceChildren();
+    for (const [path, label] of [...topics, ['', text('All guides', 'كل الأدلة')]]) {
+      const link = document.createElement('a');
+      link.href = `${root}/${language}/${path ? path + '/' : ''}`;
+      link.textContent = label;
+      links.append(link);
+    }
     const [repo, version, guide, feature] = versions[index];
     const base = `https://github.com/GhaylStack/${repo}`;
     const published = gallery.querySelector('.published');

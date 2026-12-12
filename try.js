@@ -22,7 +22,7 @@
   resources.setAttribute('aria-label', text('Product resources', 'روابط المنصة'));
   local.before(actions, resources);
   local.className = 'secondary';
-  local.textContent = text('Run locally', 'شغّل غَيْل محليًا');
+  local.innerHTML = text('Run locally', '<span>شغّل <span class="local-brand">غَيْل </span>محليًا</span>');
   actions.append(demo, local);
 
   const watch = document.createElement('a');

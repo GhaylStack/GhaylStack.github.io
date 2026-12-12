@@ -65,16 +65,51 @@ nav .git {display:grid; place-items:center; min-height:40px; min-width:32px}
   #project-tools {grid-column:1/-1}
 }
 @media(max-width:850px) {
+  .hero {grid-template-columns:minmax(0,1fr)}
   .hero>div:first-child {display:contents}
   .hero .landscape,.light .hero .landscape {margin:6px auto 24px}
-  .try-actions {justify-content:center; margin:0 0 18px}
+  .hero .try-actions {width:100%; min-width:0; justify-self:stretch; justify-content:center; margin:0 0 18px}
   .hero-resources {order:1; width:100%; max-width:520px; margin:auto}
   .hero #project-tools a {justify-content:center; text-align:center}
 }
+@media(max-width:620px) {
+  /* Use explicit tracks so the five controls always share the first row. */
+  header nav {
+    display:grid; grid-template-columns:minmax(0,1fr) auto 36px 36px 32px;
+    grid-template-areas:"brand language search theme github" "sections sections sections sections sections";
+    gap:4px clamp(4px,1.4vw,8px); padding:8px 0;
+  }
+  header nav .logo {
+    grid-area:brand; min-width:0; gap:5px; margin:0;
+    font-size:clamp(14px,4.5vw,18px); white-space:nowrap;
+  }
+  header nav .logo img {width:24px; height:28px}
+  header nav #language {grid-area:language; font-size:12px; padding:5px 7px}
+  header nav #search {grid-area:search}
+  header nav #theme {grid-area:theme}
+  header nav :is(#search,#theme) {width:100%; min-width:0; padding:4px}
+  header nav #search kbd {display:none}
+  header nav .git {grid-area:github; min-width:0}
+  header nav .links {
+    grid-area:sections; display:flex; flex-wrap:nowrap; gap:4px;
+    justify-content:space-between; margin:0; min-width:0; width:100%;
+    font-size:clamp(11px,3.3vw,13px);
+  }
+  header nav .links a {white-space:nowrap}
+  header nav .links a::after {bottom:0}
+  .hero .try-actions {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px; max-width:460px; margin-inline:auto;
+  }
+  .hero .try-actions a {
+    width:100%; min-width:0; padding:9px 4px;
+    font-size:clamp(14px,4.15vw,16px); gap:6px;
+  }
+  .hero .try-actions .action-arrow {width:16px; height:16px}
+  .hero .try-actions .local-brand {display:none}
+}
 @media(max-width:510px) {
-  .hero .try-actions a {flex:1 1 0; padding:10px 6px; font-size:16px; gap:6px}
   .hero #project-tools a {font-size:14px; padding:5px}
-  nav .links {gap:4px; font-size:clamp(11px,3.3vw,13px)}
   .stack-links {gap:2px 16px}
   .stack-links a {min-height:40px}
 }
@@ -84,9 +119,9 @@ nav .git {display:grid; place-items:center; min-height:40px; min-width:32px}
 @media(max-width:359px) {
   [dir=rtl] .hero h1 {font-size:clamp(26px,8.6vw,30px)}
   .hero .try-actions a {font-size:14px; gap:4px}
-  nav .logo {font-size:15px}
-  nav .git {min-width:24px}
-  nav .links {font-size:10.5px}
+  header nav {grid-template-columns:minmax(0,1fr) auto 34px 34px 26px; column-gap:4px}
+  header nav .logo {font-size:14px}
+  header nav .links {font-size:11px}
   .hero .hero-resources :is(a,button) {font-size:14px}
 }
 /* The root already reserves the sticky header height via scroll-padding. */

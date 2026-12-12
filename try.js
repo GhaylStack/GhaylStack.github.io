@@ -21,6 +21,7 @@
   resources.setAttribute('role', 'group');
   resources.setAttribute('aria-label', text('Product resources', 'روابط المنصة'));
   local.before(actions, resources);
+  local.href = `/easy/?app=stack&lang=${language}#install`;
   local.className = 'secondary';
   local.innerHTML = text('Run locally', '<span>شغّل <span class="local-brand">غَيْل </span>محليًا</span>');
   actions.append(demo, local);
@@ -76,9 +77,9 @@
     ['Ghayl AI', `/ghayl-ai/assets/tour/ask-${language}-dark.png`, `/ghayl-ai/${language}/demo/`,
       text('Find the source of an answer', 'تتبّع مصدر الإجابة'),
       text('Try a sample question and see which passages support the answer.', 'جرّب سؤالًا توضيحيًا وراجع المقاطع التي استندت إليها الإجابة.')],
-    ['Ghayl Fleet', `/a/fleet-overview-${language}-dark.png`, isArabic ? '/ghayl-fleet/#tour' : '/ghayl-fleet/index.en.html#tour',
+    ['Ghayl Fleet', `/a/fleet-overview-${language}-dark.png`, `/fleet-demo/?lang=${language}`,
       text('See which vehicles are available', 'تعرّف على المركبات المتاحة'),
-      text('Review active trips, service alerts and recent activity on a dashboard with sample data.', 'راجع الرحلات الجارية وتنبيهات الصيانة وآخر الأنشطة في لوحة تعرض بيانات تجريبية.')]
+      text('Book a vehicle and check the cost of a trip using sample data.', 'احجز مركبة وراجع تكلفة رحلة في محاكاة ببيانات تجريبية.')]
   ];
   const versions = [
     ['ghaylstack', 'v1.1.0', 'docs/WINDOWS-LOCAL.md',
@@ -115,7 +116,7 @@
     <h2 id="products-title">${text('Explore our products', 'تطبيقات غيل')}</h2>
     <div class="product-picker" role="group" aria-labelledby="products-title"></div>
     <div aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
-    <a class="secondary"></a>
+    <div class="product-actions"><a class="secondary"></a><a class="easy-link">${text('Run on my computer','شغّل على جهازي')}</a></div>
     <div class="product-guides"></div>
     <div class="product-versions">
       <div>${text('Published release', 'الإصدار المنشور')} <a class="published" dir="ltr"></a></div>
@@ -148,7 +149,9 @@
     development.textContent = feature;
     preview.src = image;
     visit.href = url;
-    visit.textContent = text('Explore ', 'استكشف ') + name;
+    const app = ['stack', 'ai', 'fleet'][index];
+    gallery.querySelector('.easy-link').href = `/easy/?app=${app}&lang=${language}#install`;
+    visit.textContent = text('Try without installing', 'جرّب بدون تثبيت');
     visit.insertAdjacentHTML('beforeend', arrow);
   }
   products.forEach(([name], i) => {

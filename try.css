@@ -169,3 +169,6 @@ nav .links a[aria-current=location]::after {transform:scaleX(1)}
 }
 .product-guides a:last-child {font-weight:750; text-decoration:underline}
 .product-guides a:is(:hover,:focus-visible) {text-decoration:underline}
+
+.product-actions {display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.product-actions .easy-link {color:var(--accent);padding-block:10px;text-decoration:underline;text-underline-offset:4px;font-weight:700}

@@ -53,7 +53,7 @@ npm run lint --prefix clients/dashboard
 
 ## مراجع التنفيذ
 
-- [مسارات لوحة المؤسسة](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/dashboard/src/routes.tsx)
-- [إعداد Vite](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/dashboard/vite.config.ts)
-- [إعداد تشغيل لوحة المؤسسة](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/dashboard/public/config.json)
-- [إعداد تشغيل لوحة الإدارة](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/admin/public/config.json)
+- [مسارات لوحة المؤسسة](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/dashboard/src/routes.tsx)
+- [إعداد Vite](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/dashboard/vite.config.ts)
+- [إعداد تشغيل لوحة المؤسسة](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/dashboard/public/config.json)
+- [إعداد تشغيل لوحة الإدارة](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/admin/public/config.json)

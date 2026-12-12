@@ -44,7 +44,7 @@ If an item is absent, follow the originating business event, its tenant, its rec
 
 ## Implementation references
 
-- [Notification endpoint registration](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Notifications/Modules.Notifications/NotificationsModule.cs)
-- [Recipient-scoped list and pagination](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Notifications/Modules.Notifications/Features/v1/ListNotifications/ListNotificationsQueryHandler.cs)
-- [Deduplication and live delivery](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/NotificationDelivery.cs)
-- [Workflow notification example](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/WorkflowNotificationEventHandler.cs)
+- [Notification endpoint registration](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Notifications/Modules.Notifications/NotificationsModule.cs)
+- [Recipient-scoped list and pagination](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Notifications/Modules.Notifications/Features/v1/ListNotifications/ListNotificationsQueryHandler.cs)
+- [Deduplication and live delivery](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/NotificationDelivery.cs)
+- [Workflow notification example](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/WorkflowNotificationEventHandler.cs)

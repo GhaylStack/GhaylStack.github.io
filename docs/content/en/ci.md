@@ -51,8 +51,8 @@ Inspect the first failing step and its artifact. A missing image, disk exhaustio
 
 ## Implementation references
 
-- [Backend workflow](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/.github/workflows/backend.yml)
-- [Frontend workflow](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/.github/workflows/frontend.yml)
-- [Template workflow](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/.github/workflows/template-smoke.yml)
-- [Archive verification](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/.github/workflows/source-archive.yml)
-- [CodeQL definition](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/.github/workflows/codeql.yml)
+- [Backend workflow](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/.github/workflows/backend.yml)
+- [Frontend workflow](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/.github/workflows/frontend.yml)
+- [Template workflow](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/.github/workflows/template-smoke.yml)
+- [Archive verification](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/.github/workflows/source-archive.yml)
+- [CodeQL definition](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/.github/workflows/codeql.yml)

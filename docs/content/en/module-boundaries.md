@@ -49,8 +49,8 @@ For verification, ask whether the new feature can be understood from its contrac
 
 ## Implementation references
 
-- [Module contract](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/BuildingBlocks/Web/Modules/IModule.cs)
-- [Module discovery](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/BuildingBlocks/Web/Modules/ModuleLoader.cs)
-- [Catalog project references](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Catalog/Modules.Catalog/Modules.Catalog.csproj)
-- [Contracts purity tests](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Tests/Architecture.Tests/ContractsPurityTests.cs)
-- [Dependency rules](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Tests/Architecture.Tests/ModuleArchitectureTests.cs)
+- [Module contract](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Web/Modules/IModule.cs)
+- [Module discovery](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Web/Modules/ModuleLoader.cs)
+- [Catalog project references](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Catalog/Modules.Catalog/Modules.Catalog.csproj)
+- [Contracts purity tests](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/Architecture.Tests/ContractsPurityTests.cs)
+- [Dependency rules](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/Architecture.Tests/ModuleArchitectureTests.cs)

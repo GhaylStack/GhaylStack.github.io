@@ -54,7 +54,7 @@ If signature validation fails, compare raw body handling and secret configuratio
 
 ## Implementation references
 
-- [Event matching and tenant fan-out](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookFanoutHandler.cs)
-- [Signature format](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookPayloadSigner.cs)
-- [Headers, delivery records and retries](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookDispatchJob.cs)
-- [Destination address validation](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookUrlGuard.cs)
+- [Event matching and tenant fan-out](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookFanoutHandler.cs)
+- [Signature format](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookPayloadSigner.cs)
+- [Headers, delivery records and retries](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookDispatchJob.cs)
+- [Destination address validation](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Webhooks/Modules.Webhooks/Services/WebhookUrlGuard.cs)

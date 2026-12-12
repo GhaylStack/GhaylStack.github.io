@@ -47,7 +47,7 @@ For a missing product, confirm tenant context, soft-deletion status and the supp
 
 ## Implementation references
 
-- [Catalog routes and file policy registration](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Catalog/Modules.Catalog/CatalogModule.cs)
-- [Product creation contract](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Catalog/Modules.Catalog.Contracts/v1/Products/CreateProductCommand.cs)
-- [Product, stock and image rules](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Catalog/Modules.Catalog/Domain/Product.cs)
-- [Catalog permission definitions](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Catalog/Modules.Catalog.Contracts/Authorization/CatalogPermissions.cs)
+- [Catalog routes and file policy registration](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Catalog/Modules.Catalog/CatalogModule.cs)
+- [Product creation contract](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Catalog/Modules.Catalog.Contracts/v1/Products/CreateProductCommand.cs)
+- [Product, stock and image rules](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Catalog/Modules.Catalog/Domain/Product.cs)
+- [Catalog permission definitions](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Catalog/Modules.Catalog.Contracts/Authorization/CatalogPermissions.cs)

@@ -69,9 +69,9 @@ Use [CI](ci.md) to understand the repository gates and artifacts. When a test fa
 
 ## Implementation references
 
-- [Architecture guidance](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Tests/README.md)
-- [Integration factory](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Tests/Integration.Tests/Infrastructure/FshWebApplicationFactory.cs)
-- [Catalog integration example](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Tests/Integration.Tests/Tests/Catalog/BrandsEndpointTests.cs)
-- [Outbox atomicity checks](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Tests/Integration.Tests/Tests/Eventing/OutboxAtomicityTests.cs)
-- [Backend test workflow](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/.github/workflows/backend.yml)
-- [Frontend test workflow](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/.github/workflows/frontend.yml)
+- [Architecture guidance](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/README.md)
+- [Integration factory](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/Integration.Tests/Infrastructure/FshWebApplicationFactory.cs)
+- [Catalog integration example](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/Integration.Tests/Tests/Catalog/BrandsEndpointTests.cs)
+- [Outbox atomicity checks](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Tests/Integration.Tests/Tests/Eventing/OutboxAtomicityTests.cs)
+- [Backend test workflow](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/.github/workflows/backend.yml)
+- [Frontend test workflow](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/.github/workflows/frontend.yml)

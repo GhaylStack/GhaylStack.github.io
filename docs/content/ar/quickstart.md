@@ -32,7 +32,7 @@ g run MyCompany
 .\run-local.ps1 -TrustDevCertificate
 ```
 
-الروابط الافتراضية: [Admin](http://localhost:5173) لإدارة المنصة، و[Dashboard](http://localhost:5174) لعمل المؤسسة، و[Aspire](https://localhost:15888) عبر HTTPS؛ تجد عنوان API الفعلي داخل Aspire. يُفعّل `-WebHttps` تشفير واجهتي Vite اختياريًا، لكن روابط RustFS المحلية الموقعة عبر HTTP قد يُحظر استخدامها. استخدم [نشر Caddy](deployment.md) لتشفير جميع الخدمات. [دليل Windows وحل المشكلات](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/docs/WINDOWS-LOCAL.md).
+الروابط الافتراضية: [Admin](http://localhost:5173) لإدارة المنصة، و[Dashboard](http://localhost:5174) لعمل المؤسسة، و[Aspire](https://localhost:15888) عبر HTTPS؛ تجد عنوان API الفعلي داخل Aspire. يُفعّل `-WebHttps` تشفير واجهتي Vite اختياريًا، لكن روابط RustFS المحلية الموقعة عبر HTTP قد يُحظر استخدامها. استخدم [نشر Caddy](deployment.md) لتشفير جميع الخدمات. [دليل Windows وحل المشكلات](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/docs/WINDOWS-LOCAL.md).
 
 ## اختر مسارات مشروعك
 
@@ -50,7 +50,7 @@ g run MyCompany
 ```sh
 git clone https://github.com/GhaylStack/ghaylstack.git
 cd ghaylstack
-git checkout --detach f46ca14700a1e87a8edc99824a01825b878041b1
+git checkout --detach f9c552ffd44e75c12d00747af4a31c101bb4f512
 npm ci --prefix clients/admin
 npm ci --prefix clients/dashboard
 dotnet build src/GhaylStack.slnx -c Release
@@ -70,7 +70,7 @@ dotnet dnx --yes aspire.cli@17.0.1 -- --version
 
 ## إنشاء تطبيق بالإصدار السابق 1.0.2
 
-**تنبيه عند بناء الإصدار 1.0.2.** نجح توليد المشروع بالحزمتين المنشورتين، لكن البناء بالإعدادات الافتراضية توقّف لأن تدقيق NuGet أبلغ عن [NU1902](https://github.com/advisories/GHSA-47j5-f64q-w7xc) و[NU1903](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) وعومل التحذيران كخطأين. أبقِ التدقيق مفعّلًا. لتجربة الاعتماديات المحدّثة، [شغّل مصدر الإصدار f46ca14](#تشغيل-إصدار-110-من-المصدر).
+**تنبيه عند بناء الإصدار 1.0.2.** نجح توليد المشروع بالحزمتين المنشورتين، لكن البناء بالإعدادات الافتراضية توقّف لأن تدقيق NuGet أبلغ عن [NU1902](https://github.com/advisories/GHSA-47j5-f64q-w7xc) و[NU1903](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) وعومل التحذيران كخطأين. أبقِ التدقيق مفعّلًا. لتجربة الاعتماديات المحدّثة، [شغّل مصدر الإصدار f9c552f](#تشغيل-إصدار-110-من-المصدر).
 
 استخدم ملف مستخدم جديدًا لتثبيت الحزمتين المنشورتين. إذا سبق أن ثبّتّ قوالب أخرى، [فتحقّق من الإصدار المستخدم](project-generation.md) قبل توليد المشروع.
 
@@ -102,4 +102,4 @@ dotnet run --project src/Host/MyCompany.AppHost --launch-profile https
 
 ## المصادر والخطوة التالية
 
-[تسلسل بدء الخدمات](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Host/GhaylStack.AppHost/AppHost.cs)، و[تعليمات المشروع الناتج](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/README-template.md)، و[نقاط فحص الصحة](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). تابع إلى [الإعدادات](configuration.md) أو [إضافة ميزة](add-feature.md).
+[تسلسل بدء الخدمات](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Host/GhaylStack.AppHost/AppHost.cs)، و[تعليمات المشروع الناتج](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/README-template.md)، و[نقاط فحص الصحة](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/BuildingBlocks/Web/Health/HealthEndpoints.cs). تابع إلى [الإعدادات](configuration.md) أو [إضافة ميزة](add-feature.md).

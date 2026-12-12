@@ -47,7 +47,7 @@ If a task is missing, check active user and unit status, action scope, current a
 
 ## Implementation references
 
-- [Workflow request and response contracts](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Workflows/Modules.Workflows.Contracts/v1/WorkflowContracts.cs)
-- [Current-step and delegation authorization](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Workflows/Modules.Workflows/Features/WorkflowAccess.cs)
-- [Request transition rules](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Workflows/Modules.Workflows/Features/v1/ActOnWorkflow/ActOnWorkflowCommandHandler.cs)
-- [Workflow endpoint registration](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/src/Modules/Workflows/Modules.Workflows/WorkflowsModule.cs)
+- [Workflow request and response contracts](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Workflows/Modules.Workflows.Contracts/v1/WorkflowContracts.cs)
+- [Current-step and delegation authorization](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Workflows/Modules.Workflows/Features/WorkflowAccess.cs)
+- [Request transition rules](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Workflows/Modules.Workflows/Features/v1/ActOnWorkflow/ActOnWorkflowCommandHandler.cs)
+- [Workflow endpoint registration](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/src/Modules/Workflows/Modules.Workflows/WorkflowsModule.cs)

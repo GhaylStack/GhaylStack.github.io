@@ -53,7 +53,7 @@ For page-specific browser tests, use the fixtures described in [testing](testing
 
 ## Implementation references
 
-- [Dashboard routes](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/dashboard/src/routes.tsx)
-- [Dashboard Vite configuration](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/dashboard/vite.config.ts)
-- [Dashboard runtime configuration](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/dashboard/public/config.json)
-- [Admin runtime configuration](https://github.com/GhaylStack/ghaylstack/blob/f46ca14700a1e87a8edc99824a01825b878041b1/clients/admin/public/config.json)
+- [Dashboard routes](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/dashboard/src/routes.tsx)
+- [Dashboard Vite configuration](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/dashboard/vite.config.ts)
+- [Dashboard runtime configuration](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/dashboard/public/config.json)
+- [Admin runtime configuration](https://github.com/GhaylStack/ghaylstack/blob/f9c552ffd44e75c12d00747af4a31c101bb4f512/clients/admin/public/config.json)

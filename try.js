@@ -80,6 +80,14 @@
       text('Review a trip route', 'راجع مسار الرحلة'),
       text('Explore the route view and see how the fleet team follows a trip.', 'استعرض مسار الرحلة وتعرّف على طريقة متابعة فريق الأسطول لها.')]
   ];
+  const versions = [
+    ['ghaylstack', 'v1.1.0', 'docs/WINDOWS-LOCAL.md',
+      text('Windows startup recovery', 'استعادة التشغيل على ويندوز')],
+    ['ghayl-ai', 'v1.0.0', 'docs/features/cloud-import.md',
+      text('Manual cloud text import without sync', 'استيراد نص سحابي يدويًا دون مزامنة')],
+    ['ghayl-fleet', 'v1.1.0', `site/handbook/${language}/trips.md`,
+      text('Trip location and odometer drafts', 'تسجيل موقع الرحلة ومسودات العدّاد')]
+  ];
   const gallery = document.createElement('section');
   gallery.id = 'products';
   gallery.setAttribute('aria-labelledby', 'products-title');
@@ -87,7 +95,11 @@
     <h2 id="products-title">${text('Explore our products', 'تطبيقات غيل')}</h2>
     <div class="product-picker" role="group" aria-labelledby="products-title"></div>
     <div aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
-    <a class="secondary"></a></div><img loading="lazy" alt="">`;
+    <a class="secondary"></a>
+    <div class="product-versions">
+      <div>${text('Published release', 'الإصدار المنشور')} <a class="published" dir="ltr"></a></div>
+      <div>${text('New on main', 'جديد في فرع التطوير')} · <a class="development"></a></div>
+    </div></div><img loading="lazy" alt="">`;
   const picker = gallery.querySelector('.product-picker');
   const preview = gallery.querySelector('img');
   const visit = gallery.querySelector('a');
@@ -96,6 +108,14 @@
     Array.from(picker.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     gallery.querySelector('h3').textContent = title;
     gallery.querySelector('p').textContent = description;
+    const [repo, version, guide, feature] = versions[index];
+    const base = `https://github.com/GhaylStack/${repo}`;
+    const published = gallery.querySelector('.published');
+    published.href = `${base}/releases/tag/${version}`;
+    published.textContent = version;
+    const development = gallery.querySelector('.development');
+    development.href = `${base}/blob/main/${guide}`;
+    development.textContent = feature;
     preview.src = image;
     visit.href = url;
     visit.textContent = text('Explore ', 'استكشف ') + name;

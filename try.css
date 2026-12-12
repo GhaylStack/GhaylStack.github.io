@@ -154,3 +154,10 @@ nav .links a[aria-current=location]::after {transform:scaleX(1)}
   #products {grid-template-columns:1fr}
   .product-picker button {flex:auto; font-size:13px; padding-inline:6px}
 }
+
+.product-versions {
+  margin-top:20px; padding-top:12px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:15px; line-height:1.85;
+}
+.product-versions a {color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+.product-versions .published {display:inline-block; margin-inline:4px; font-weight:700}

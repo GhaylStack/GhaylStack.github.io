@@ -119,6 +119,7 @@
     <div class="product-actions"><a class="secondary"></a><a class="easy-link">${text('Run on my computer','شغّل على جهازي')}</a></div>
     <div class="product-guides"></div>
     <div class="product-versions">
+      <div><a href="/launch/${language}/">${text('See all three demos together', 'استعرض التجارب الثلاث معًا')}</a></div>
       <div>${text('Published release', 'الإصدار المنشور')} <a class="published" dir="ltr"></a></div>
       <div>${text('New on main', 'جديد في فرع التطوير')} · <a class="development"></a></div>
     </div></div><img loading="lazy" alt="">`;

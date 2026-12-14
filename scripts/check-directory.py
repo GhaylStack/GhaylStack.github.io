@@ -1,0 +1,97 @@
+"""Exercise the bilingual product directory against a combined local Pages export."""
+from os import environ
+from urllib.parse import urljoin
+from pathlib import Path
+import runpy
+from playwright.sync_api import expect, sync_playwright
+
+ORIGIN = environ["GHAYL_SITE_ORIGIN"].rstrip("/")
+config = runpy.run_path(str(Path(__file__).with_name("build-products.py")))
+items = [item for item in config["PRODUCTS"] if item[0] not in config["HOLD"]]
+
+
+def check(browser, lang, width, scripts):
+    errors = []
+    page = browser.new_page(viewport={"width": width, "height": 870}, java_script_enabled=scripts,
+                            color_scheme="light" if width == 320 else "dark", reduced_motion="reduce")
+    page.set_default_timeout(10000)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda response: errors.append(response.url) if response.status >= 400 else None)
+    page.goto(f"{ORIGIN}/?lang={lang}", wait_until="domcontentloaded")
+    if scripts:
+        home = page.locator(".directory-link")
+        expect(home).to_be_visible()
+        expect(page.locator("nav .links a").first).to_have_attribute("href", f"{ORIGIN}/products/{lang}/")
+    else:
+        home = page.locator(f'.directory-static a[href="/products/{lang}/"]')
+    home.click()
+    expect(page).to_have_url(f"{ORIGIN}/products/{lang}/")
+    expect(page.locator("html")).to_have_attribute("dir", "rtl" if lang == "ar" else "ltr")
+    expect(page.locator("article:visible")).to_have_count(len(items))
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for key, _, *_ in items:
+        article = page.locator("#catalog #" + key)
+        expect(article.locator(".actions a")).to_have_count(4)
+        for selector, path in zip(("h2 a", ".try", ".download", ".setup", ".repo"), config["destinations"](key, lang)):
+            expect(article.locator(selector)).to_have_attribute("href", path)
+            if width != 320 or not scripts or path.startswith("https://"):
+                continue
+            response = page.request.get(urljoin(ORIGIN, path))
+            assert response.ok, (path, response.status)
+            if path.endswith("#tour"):
+                assert 'id="tour"' in response.text(), path
+    if scripts:
+        expect(page.locator(".filters")).to_be_visible()
+        for goal in config["GOALS"]:
+            count = sum(goal in ("all", item[1]) for item in items)
+            if not count:
+                continue
+            button = page.locator(f'[data-goal="{goal}"]')
+            button.press("Enter")
+            expect(button).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("article:visible")).to_have_count(count)
+        box = page.locator("#term")
+        box.fill("local-only-query-723")
+        expect(page.locator("#empty")).to_be_visible()
+        assert "local-only" not in page.url
+        page.locator("#empty button").click()
+        expect(box).to_be_focused()
+        key = items[0][0]
+        box.fill(page.locator("#" + key + " h2").inner_text())
+        box.press("ArrowDown")
+        expect(page.locator("#" + key + " .try")).to_be_focused()
+        box.press("Escape")
+        expect(page.locator("article:visible")).to_have_count(len(items))
+        if "fleet" not in config["HOLD"]:
+            box.fill("مَرْكَـبة" if lang == "ar" else "vehicle")
+            expect(page.locator("#fleet")).to_be_visible()
+            box.press("Escape")
+        page.locator("#theme").click()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        selected = page.locator("[data-goal]").last
+        selected.click()
+        goal = selected.get_attribute("data-goal")
+        page.locator(".language").click()
+        expect(page.locator('[aria-pressed=true][data-goal]')).to_have_attribute("data-goal", goal)
+    else:
+        expect(page.locator(".filters")).to_be_hidden()
+        expect(page.locator("#term")).to_be_hidden()
+        if "stack" not in config["HOLD"]:
+            page.locator("#stack .setup").click()
+            links = page.locator("#install a")
+            expect(links).to_have_count(6)
+            for anchor in links.all():
+                assert page.request.get(urljoin(ORIGIN, anchor.get_attribute("href"))).ok
+    assert not errors, errors
+    page.close()
+    print(f"Passed {lang} {width}px scripts={scripts}, {len(items)} products", flush=True)
+
+
+if __name__ == "__main__":
+    with sync_playwright() as runtime:
+        browser = runtime.chromium.launch(channel=environ.get("GHAYL_BROWSER_CHANNEL"))
+        for language in ("ar", "en"):
+            for size in (320, 390, 820, 1100, 1440):
+                check(browser, language, size, True)
+            check(browser, language, 360, False)
+        browser.close()

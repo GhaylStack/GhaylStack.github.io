@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 364" fill="none">
+  <title>Three handbooks for applications, AI and fleet operations</title>
+  <defs>
+    <linearGradient id="teal" x1="0" x2=".9" y1="0" y2="1">
+      <stop stop-color="#137780"/><stop offset="1" stop-color="#063348"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" x2="1" y1="0" y2=".9">
+      <stop stop-color="#554a9b"/><stop offset="1" stop-color="#211e53"/>
+    </linearGradient>
+    <linearGradient id="ochre" x1="0" x2="1" y1="0" y2=".8">
+      <stop stop-color="#a65c29"/><stop offset="1" stop-color="#542329"/>
+    </linearGradient>
+    <linearGradient id="paper"><stop stop-color="#435973"/><stop offset=".1" stop-color="#d0dedf"/><stop offset="1" stop-color="#ecf2ec"/></linearGradient>
+    <linearGradient id="spine"><stop stop-color="#040f24" stop-opacity=".71"/><stop offset=".45" stop-color="white" stop-opacity=".16"/><stop offset="1" stop-color="#031226" stop-opacity=".35"/></linearGradient>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".85" fill="white" opacity=".26"/></pattern>
+    <filter id="depth" x="-40%" width="200%" y="-20%" height="180%">
+      <feDropShadow dx="8" dy="18" stdDeviation="11" flood-color="#030d16" flood-opacity=".7"/>
+    </filter>
+    <g id="binding">
+      <path d="M8 5H174L185 12V235H10Q-2 235-2 222V17Q-2 5 8 5" fill="#041526" stroke="currentColor"/>
+      <path d="M5 220L177 220L183 232H12Q4 232 5 220" fill="url(#paper)"/>
+      <path d="M9 224H178M12 228H180" stroke="#3d405b" opacity=".4"/>
+    </g>
+    <g id="trim">
+      <rect width="176" height="220" rx="5" fill="url(#grid)" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="0" y="1" width="13" height="219" rx="4" fill="url(#spine)"/>
+      <path d="M15 1V219M30 27H65M30 33H55M30 192H96M30 199H75" stroke="currentColor"/>
+      <path d="M143 167V229L151 222L159 229V167" fill="currentColor"/>
+    </g>
+    <path id="layer" d="M0-24L52 0 0 24-52 0Z"/>
+  </defs>
+  <g filter="url(#depth)" color="#ffce86" transform="translate(343 52) rotate(15)">
+    <use href="#binding"/><rect width="176" height="220" rx="5" fill="url(#ochre)"/><use href="#trim"/>
+    <g stroke="currentColor">
+      <path stroke-width="2" d="M119 27v12m5-12v12m5-12v12"/>
+      <path opacity=".45" d="M22 161L157 60M22 116L154 157M73 164L36 60M132 165L92 60M21 83L161 103"/>
+      <path stroke-width="3" stroke-linejoin="round" d="M37 142L72 115L105 124L132 87L149 90"/>
+      <circle cx="37" cy="142" r="7" fill="#662f29" stroke-width="2"/><circle cx="149" cy="90" r="7" fill="currentColor"/>
+      <path stroke-width="2" d="M79 89a14 14 0 1 1 22 0L90 103Z"/>
+      <circle cx="90" cy="80" r="4"/>
+    </g>
+  </g>
+  <g filter="url(#depth)" color="#c2bdff" transform="translate(161 69) rotate(-18)">
+    <use href="#binding"/><rect width="176" height="220" rx="5" fill="url(#violet)"/><use href="#trim"/>
+    <g stroke="currentColor">
+      <path stroke-width="2" d="M120 27v12m5-12v12"/>
+      <rect x="47" y="54" width="78" height="100" rx="5" stroke-width="2"/>
+      <path d="M57 69h45M57 77h59M57 84h37M57 125h44M57 133h59M57 141h36"/>
+      <path stroke-width="6" d="M57 96h58M57 107h42"/>
+      <circle cx="121" cy="115" r="22" fill="#3d337f" stroke-width="2"/>
+      <path stroke-width="4" stroke-linecap="round" d="M135 132l18 18M113 115l6 6 10-13"/>
+    </g>
+  </g>
+  <g filter="url(#depth)" color="#67fbea" transform="translate(54 62) rotate(14)">
+    <use href="#binding"/><rect width="176" height="220" rx="5" fill="url(#teal)"/><use href="#trim"/>
+    <path d="M121 27v12" stroke="currentColor" stroke-width="2"/>
+    <g stroke="currentColor" stroke-width="2" transform="translate(96 125)">
+      <use href="#layer" y="9" fill="#164961"/>
+      <use href="#layer" y="-9" fill="#186078"/>
+      <use href="#layer" y="-27" fill="#167988"/>
+      <path d="M-25-27L0-39 25-27 0-15Z" fill="currentColor"/>
+    </g>
+  </g>
+</svg>

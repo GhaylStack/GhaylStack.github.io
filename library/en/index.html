@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide library · GhaylStack</title>
+<meta name="description" content="Search across three handbooks · GhaylStack, Ghayl AI, Ghayl Fleet">
+<link rel="canonical" href="https://ghaylstack.github.io/library/en/">
+<link rel="alternate" hreflang="ar" href="https://ghaylstack.github.io/library/ar/">
+<link rel="stylesheet" href="/type.css">
+<link rel="stylesheet" href="../library.css">
+<link rel="icon" href="/a/mark.svg">
+<script defer src="../indexer.js"></script>
+<script defer src="../library.js"></script>
+</head><body>
+<a class="skip" href="#results">Skip to results</a>
+<header><nav>
+<a class="brand" href="/?lang=en" dir="ltr"><img alt="" width="33" height="33" src="/a/mark.svg">GhaylStack</a>
+<a href="/?lang=en#products">Products</a>
+<a href="/launch/en/">Demos</a>
+<button id="theme" hidden aria-label="Toggle light theme" aria-pressed="false">
+<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+<a id="locale" href="../ar/" lang="ar">العربية</a>
+</nav></header>
+<main>
+<div class="hero">
+<section>
+<div class="kicker">Guide library</div>
+<h1>What are you working on?</h1>
+<div role="search">
+<div class="query">
+<svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="query" autocomplete="off" spellcheck="false" disabled aria-label="Search across three handbooks" maxlength="120" placeholder="Search guides and topics" aria-controls="list" aria-keyshortcuts="Control+k Meta+k" dir="auto">
+<kbd dir="ltr">Ctrl K</kbd>
+</div>
+<div class="examples" hidden><span>Try</span><button data-sample="stack">Approvals</button><button data-sample="ai">Citations</button><button data-sample="fleet">Maintenance</button></div>
+<p class="note">Your search stays in this browser.</p>
+</div>
+</section>
+<img src="../shelf.svg" alt="" width="540" height="364">
+</div>
+<section id="results" tabindex="-1" aria-label="Results">
+<div class="scope" hidden role="group" aria-label="Filter by product"><button data-id="all" aria-pressed="true"><bdi>All guides</bdi><span></span></button><button data-id="stack" aria-pressed="false"><bdi>GhaylStack</bdi><span></span></button><button data-id="ai" aria-pressed="false"><bdi>Ghayl AI</bdi><span></span></button><button data-id="fleet" aria-pressed="false"><bdi>Ghayl Fleet</bdi><span></span></button></div>
+<div id="notice" role="status" hidden><span></span><button id="retry">Try again</button></div>
+<p id="status" role="status" hidden></p>
+<div id="list"></div>
+<button id="more" hidden>Show more guides</button>
+<button id="reset" hidden>Clear search and filters</button>
+</section>
+</main>
+<footer>
+<strong>Open a handbook</strong>
+<a href="/docs/en/">GhaylStack</a>
+<a href="/ghayl-ai/docs/en/">Ghayl AI</a>
+<a href="/ghayl-fleet/docs/en/">Ghayl Fleet</a>
+</footer>
+</body></html>

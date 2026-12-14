@@ -1,0 +1,127 @@
+/* Isolate these selectors from the handbook and from the screenshot carousel. */
+.hero.model-ready .workspace-model {
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:540px;
+  justify-self:end;
+  color:#f4fbff;
+  text-align:start;
+  overflow:hidden;
+  background:#07192c;
+  border:1px solid #286081;
+  border-radius:30px 10px;
+  box-shadow:0 20px 52px -23px #001b3e66;
+  padding:0 24px 22px;
+}
+.model-canvas {
+  margin:0 -24px;
+  background:radial-gradient(ellipse at center,#004e74 0%,#062343 44%,#07192c 74%);
+  direction:ltr;
+}
+.model-canvas svg {display:block;width:100%;height:auto}
+.model-canvas .m-diagram {opacity:0;transform:translate(0,10px);transition:transform .36s ease-out,opacity .28s}
+.model-canvas .selected {opacity:1;transform:translate(0,0)}
+.model-select {display:flex;gap:8px;margin:8px 0 18px}
+.hero .model-select button {
+  flex:1;
+  display:block;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.35;
+  color:#e4f5ff;
+  background:#102f48;
+  border:1px solid #3b6380;
+  border-radius:10px;
+  padding:11px 6px 8px;
+  min-height:44px
+}
+.hero .model-select button:hover {border-color:#67f5fc}
+.hero .model-select [aria-pressed=true] {background:#75eceb;color:#05263a;border-color:transparent}
+.hero .workspace-model :focus-visible {outline:3px solid #ffca81;outline-offset:3px}
+.model-note strong {display:block;color:white;font-size:22px;line-height:1.35}
+.model-note div {color:#c0d9e8;margin:4px 0 8px;line-height:1.48;font-size:17px;min-height:3em}
+.hero .model-note a {display:inline-flex;align-items:center;font-size:16px;color:#70f5ed;font-weight:700;padding-block:4px}
+.hero .model-note a:hover {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px) {
+  .hero.model-ready .workspace-model {grid-column:1;grid-row:auto;justify-self:center;margin:24px auto 0;order:2}
+}
+@media(max-width:540px) {
+  .hero.model-ready .workspace-model {padding:0 14px 16px;border-radius:20px 8px}
+  .model-canvas {margin:0 -14px}
+  .model-select {gap:5px;margin:6px 0 14px}
+  .hero .model-select button {font-size:15px;padding-inline:3px}
+  .model-note div {font-size:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .model-canvas .m-diagram {transition:none;transform:none}
+}
+.model-canvas .m-edge {stroke-dasharray:35 310;stroke-dashoffset:-205}
+.model-canvas .m-route {stroke:#ffd576;stroke-width:4;stroke-dasharray:1}
+.workspace-model .m-on, .model-active .m-off {display:none}
+.model-active .m-on {display:inline}
+.model-active .m-hand {transform:rotate(30deg)}
+.model-example {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:12px 0;
+  margin:0 0 14px;
+  border-block:1px solid #254860;
+}
+.hero .model-experiment {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:44px;
+  padding:9px 13px;
+  border-radius:30px;
+  font:700 16px/1.35 Tajawal,Arial,sans-serif;
+  background:#102d46;
+  color:#fff;
+  border:1px solid #47718b;
+  cursor:pointer;
+}
+.hero .model-experiment:hover {border-color:#f4d088}
+.model-experiment::before {
+  content:"";
+  width:32px;
+  height:18px;
+  border-radius:14px;
+  background:radial-gradient(circle,#fff 0 5px,transparent 6px) left center /18px 18px no-repeat #56758c;
+}
+.model-experiment[aria-pressed=true]::before {
+  background:radial-gradient(circle,#08273d 0 5px,transparent 6px) right center /18px 18px no-repeat #ffda8c;
+}
+[dir=rtl] .model-experiment::before {transform:scaleX(-1)}
+.model-example > div {line-height:1.35;text-align:end;margin-inline-start:auto}
+.model-example span {font-size:14px;color:#b5cfe3}
+.model-example output {display:block;color:#ffdb8e;font-weight:700;font-size:16px}
+@media(max-width:520px) {
+  .model-example {gap:6px}
+  .model-example > div {display:flex;gap:8px;flex-wrap:wrap;text-align:start;margin:0;align-items:baseline}
+  .hero .model-experiment {font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.still) .model-visible .m-edge {animation:stack-edge 4s ease-in-out infinite}
+  body:not(.still) .model-visible .selected .m-route {animation:stack-connect .74s ease-in-out both}
+  body:not(.still) .model-visible .selected use[href="#active-block"] {animation:stack-channel .52s ease-out both}
+  body:not(.still) .model-visible .m-hand {transition:transform .74s cubic-bezier(.2,1.5,.5,1)}
+  body:not(.still) .model-visible .model-experiment::before {transition:background-position .18s ease}
+  body:not(.still) :is(.product-home, .showcase).workspace-arrived {animation:stack-reveal .7s cubic-bezier(.18,.68,.27,1)}
+  body:not(.still) :is(.device, .releaseProof).workspace-arrived {animation:stack-deck .6s cubic-bezier(.18,.68,.27,1) backwards}
+  body:not(.still) .device.workspace-arrived:nth-child(2) {animation-delay:.08s}
+  body:not(.still) .device.workspace-arrived:nth-child(3) {animation-delay:.16s}
+  @keyframes stack-edge {0% {stroke-dashoffset:36} 65%,100% {stroke-dashoffset:-309}}
+  @keyframes stack-connect {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+  @keyframes stack-channel {from {opacity:.35;transform:translateY(-9px)}}
+  @keyframes stack-reveal {from {opacity:.6;clip-path:inset(0 0 18% 0 round 16px);translate:0 14px}}
+  @keyframes stack-deck {from {opacity:.6;translate:0 20px}}
+}
+.still .workspace-model * {animation:none!important;transition:none!important}
+@media(forced-colors:active) {
+  .model-experiment[aria-pressed=true] {outline:2px solid Highlight}
+}

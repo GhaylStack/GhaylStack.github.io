@@ -24,14 +24,20 @@ more.insertAdjacentHTML('afterend','<a class="getZip" href="https://github.com/G
 more.insertAdjacentHTML('afterend','<a class="getZip" href="/downloads/">'+t('Offline packages','تحميل الحزم')+' ↓</a>');
 const section=document.createElement('section');section.id='story';tour.before(section);
 section.innerHTML='<small>GHAYLSTACK &nbsp; / &nbsp; '+t('WORKSPACE','مساحة العمل')+'</small><h2>'+t('Inside GhaylStack','داخل غَيْل')+'</h2><div class="showcase"><div class="scText"><div class="scPick">'+data.map((d,i)=>'<button data-sc="'+i+'" aria-controls="scDetail">'+d[2]+'</button>').join('')+'</div><div id="scDetail" aria-live="polite"></div><a href="#tour">'+t('Watch the walkthroughs','شاهد جولات الويب والهاتف')+' '+arrow+'</a></div><button class="scShot"><img loading="lazy" width="1440" height="900"><span></span></button></div>';
-function select(i){const d=data[i];section.querySelectorAll('[data-sc]').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));q('#scDetail').innerHTML='<h3>'+d[3]+'</h3><p>'+d[4]+'</p><a href="'+docsBase+d[1]+'/">'+d[5]+' '+arrow+'</a>';const image=q('.scShot img');image.src=asset('a/'+d[0]+'.webp');image.alt=d[2];q('.scShot span').textContent=t('Enlarge screenshot','تكبير الصورة')+' ↗';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:290})}
+function select(i){const d=data[i];section.querySelectorAll('[data-sc]').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));q('#scDetail').innerHTML='<h3>'+d[3]+'</h3><p>'+d[4]+'</p><a href="'+docsBase+d[1]+'/">'+d[5]+' '+arrow+'</a>';const image=q('.scShot img');image.src=asset('a/'+d[0]+'.webp');image.alt=d[2];q('.scShot span').textContent=t('Enlarge screenshot','تكبير الصورة')+' ↗';if(!document.body.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:290})}
 section.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>select(+b.dataset.sc));select(0);
 q('.scShot').onclick=()=>{let a=q('#zoom img'),b=q('.scShot img');a.src=b.src;a.alt=b.alt;q('#zoom').showModal()};
 const pause=document.createElement('button');pause.className='motionToggle';q('#technology h2').after(pause);
-let stopped=matchMedia('(prefers-reduced-motion: reduce)').matches;try{stopped=stopped||localStorage.ghaylStill==='1'}catch{}
-function motion(){document.body.classList.toggle('still',stopped);pause.textContent=stopped?t('Resume motion','تشغيل الحركات'):t('Pause motion','إيقاف الحركات')}
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let stopped=false;try{stopped=localStorage.ghaylStill==='1'}catch{}
+function motion(){
+  document.body.classList.toggle('still',stopped||reduceMotion.matches);
+  pause.disabled=reduceMotion.matches;
+  pause.textContent=reduceMotion.matches?t('Reduced motion follows your device','الحركة مخفّضة حسب إعداد جهازك'):
+    stopped?t('Resume motion','تشغيل الحركات'):t('Pause motion','إيقاف الحركات');
+}
 pause.onclick=()=>{stopped=!stopped;try{localStorage.ghaylStill=stopped?'1':'0'}catch{}motion()};motion();
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){pause.disabled=true;pause.textContent=t('Reduced motion follows your device','الحركة مخفّضة حسب إعداد جهازك')}
+reduceMotion.addEventListener?.('change',motion);
 // Keep these rules aligned with the CLI's ProjectNameValidator and GhaylConstants.
 const reservedProjectNames=new Set([
  'con','prn','aux','nul','com1','com2','com3','com4','com5','com6','com7','com8','com9',

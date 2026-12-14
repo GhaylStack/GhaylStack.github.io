@@ -51,7 +51,8 @@
   ];
   const steps = [t('Check your tools', 'تحقّق من الأدوات'), t('Prepare the project', 'جهّز المشروع'), t('Run and sign in', 'شغّل غَيْل وسجّل الدخول')];
   $('.metrics').insertAdjacentHTML('afterend', '<section id="launch"><small>GHAYLSTACK / ' + t('DOCUMENTATION', 'التوثيق') + '</small><h2>' + t('Start building with GhaylStack', 'ابدأ مشروعك مع غَيْل') + '</h2><div class="gdtiles">' + cards.map(([glyph, href, title, text]) => '<a class="gdtile" href="' + href + '"><b>' + icon('<path d="' + paths[glyph] + '"/>') + '<span class="arr">' + arrow + '</span></b><h3>' + title + '</h3><p>' + text + '</p></a>').join('') + '</div><div class="steps"><small>v1.1.0</small><h2>' + t('Run locally in three steps', 'شغّل غَيْل محليًا في ثلاث خطوات') + '</h2><ol>' + steps.map((s, i) => '<li><span class="num">0' + (i + 1) + '</span>' + s + '</li>').join('') + '</ol><p>' + t('The guide includes exact commands, expected results and fixes for common startup errors.', 'يتضمن الدليل الأوامر المطلوبة والنتائج المتوقعة وحلول أخطاء التشغيل الشائعة.') + '</p><a class="cta" href="' + base + 'quickstart/">' + t('Follow the steps', 'تابع الخطوات') + ' ' + arrow + '</a></div></section>');
-  function search() { location.assign(base + '?search=1'); }
+  function search() { location.assign('/library/' + lang + '/#query'); }
+  $('#search').setAttribute('aria-label',t('Search all product guides','ابحث في أدلة كل المنتجات') + ' ' + searchShortcut);
   $('#search').onclick = search;
   document.onkeydown = e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search(); }

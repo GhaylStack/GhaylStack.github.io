@@ -19,6 +19,17 @@ def check(browser, lang, width, scripts):
     page.on("response", lambda response: errors.append(response.url) if response.status >= 400 else None)
     page.goto(f"{ORIGIN}/?lang={lang}", wait_until="domcontentloaded")
     if scripts:
+        source = page.locator(".try-actions .source-link")
+        expect(source).to_be_visible()
+        expect(source).to_have_attribute("href", config["destinations"]("stack", lang)[2])
+        expect(page.locator(".try-actions a")).to_have_count(3)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        toggle = page.locator('[aria-controls="project-tools"]')
+        toggle.press("Enter")
+        expect(page.locator("#project-tools a[href='/downloads/']")).to_be_visible()
+        toggle.press("Escape")
+        expect(toggle).to_be_focused()
+        expect(page.locator("#project-tools")).to_be_hidden()
         home = page.locator(".directory-link")
         expect(home).to_be_visible()
         expect(page.locator("nav .links a").first).to_have_attribute("href", f"{ORIGIN}/products/{lang}/")
@@ -33,13 +44,17 @@ def check(browser, lang, width, scripts):
         article = page.locator("#catalog #" + key)
         expect(article.locator(".actions a")).to_have_count(4)
         for selector, path in zip(("h2 a", ".try", ".download", ".setup", ".repo"), config["destinations"](key, lang)):
+            if selector == ".try" and key not in config["RELEASES"]:
+                assert path.endswith("#tour")
+                if scripts:
+                    path = path.removesuffix("#tour") + "#example"
             expect(article.locator(selector)).to_have_attribute("href", path)
             if width != 320 or not scripts or path.startswith("https://"):
                 continue
             response = page.request.get(urljoin(ORIGIN, path))
             assert response.ok, (path, response.status)
-            if path.endswith("#tour"):
-                assert 'id="tour"' in response.text(), path
+            if path.endswith("#example"):
+                assert 'id="example"' in response.text() and 'id="tour"' in response.text(), path
     if scripts:
         expect(page.locator(".filters")).to_be_visible()
         for goal in config["GOALS"]:

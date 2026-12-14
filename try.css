@@ -25,12 +25,13 @@
   min-height:48px; line-height:1.4; border-radius:10px;
 }
 .hero .try-actions a {margin:0}
-.hero .try-actions .directory-link {padding-inline:10px;gap:8px;color:var(--accent);font-size:16px;font-weight:700;text-underline-offset:4px}
-.hero .directory-link svg {width:19px;height:19px}
+.hero .try-actions .source-link {padding-inline:10px;gap:8px;color:var(--accent);font-size:16px;font-weight:700;text-underline-offset:4px}
+.hero .source-link svg {width:19px;height:19px;order:-1;flex:none}
+.hero .source-link:is(:hover,:focus-visible) {text-decoration:underline}
 .directory-static {padding:16px;text-align:center}
 .directory-static a {color:var(--accent);margin-inline:8px;text-decoration:underline}
 @media(max-width:620px) {
-  .hero .try-actions .directory-link {grid-column:1 / -1;flex:1 1 100%;width:100%;min-height:40px}
+  .hero .try-actions .source-link {grid-column:1 / -1;flex:1 1 100%;width:100%;min-height:40px}
 }
 .try-grid :is(.cta,.secondary) {max-width:100%; margin-inline:0; text-align:center}
 .action-arrow {flex:none}

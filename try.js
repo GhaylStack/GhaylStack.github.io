@@ -24,12 +24,7 @@
   local.href = `/easy/?app=stack&lang=${language}#install`;
   local.className = 'secondary';
   local.innerHTML = text('Run locally', '<span>شغّل <span class="local-brand">غَيْل </span>محليًا</span>');
-  const directory = document.createElement("a");
-  directory.className = "directory-link";
-  directory.href = "/products/" + language + "/";
-  directory.innerHTML = icon('<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>')
-    + text("All products", "كل المنتجات");
-  actions.append(demo, local, directory);
+  actions.append(demo, local);
 
   const watch = document.createElement('a');
   watch.href = `/start/?lang=${language}`;
@@ -53,6 +48,16 @@
     link.textContent = link.textContent.replace(/\s*↓$/, '');
     link.insertAdjacentHTML('beforeend', icon('<path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/>'));
   }
+  // Keep the primary download tied to the same release as the CLI and handbook.
+  const source = tools.querySelector('a[href$=".zip"]');
+  if (source) {
+    source.className = 'source-link';
+    actions.append(source);
+  }
+  const directory = document.createElement('a');
+  directory.href = '/products/' + language + '/';
+  directory.textContent = text('All product downloads', 'تنزيلات كل المنتجات');
+  tools.append(directory);
   resources.append(watch, explore, docs, toggle, tools);
 
   function showTools(open) {
@@ -116,6 +121,7 @@
   ];
   const productKeys = ['stack','ai','fleet'];
   const productLink = document.createElement('a');
+  productLink.className = 'directory-link';
   productLink.href = directory.href;
   productLink.textContent = text('Products','المنتجات');
   document.querySelector('nav .links').prepend(productLink);

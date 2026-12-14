@@ -10,6 +10,10 @@ This repository contains the official bilingual website and developer handbook. 
 
 ## Install GhaylStack 1.1.0
 
+Try the interactive diagram on the homepage before installing. Select Teams, Approvals or Tickets and use the switch to see a department grant, delegated review or missed reply deadline. Each example keeps its own setting while the page is open. Arrow keys follow the language direction. No example changes a real workspace.
+
+جرّب الرسم التفاعلي على الصفحة الرئيسية قبل التثبيت. اختر الفِرق أو الموافقات أو التذاكر، ثم بدّل الخيار لمعرفة أثر شمول الأقسام أو تفويض المراجعة أو تجاوز مهلة الرد. يحتفظ كل مثال بإعداده ما دامت الصفحة مفتوحة. تتبع الأسهم اتجاه اللغة. لا يغيّر المثال أي مساحة عمل فعلية.
+
 [Download the CLI, template, source and checksums](https://github.com/GhaylStack/ghaylstack/releases/tag/v1.1.0). The [bilingual installation guide](https://ghaylstack.github.io/downloads/) uses both 1.1.0 packages from the GitHub release.
 
 Updated guides: [Windows local setup](https://ghaylstack.github.io/docs/en/quickstart/), [production HTTPS](https://ghaylstack.github.io/docs/en/deployment/), [التشغيل المحلي](https://ghaylstack.github.io/docs/ar/quickstart/) and [النشر الآمن](https://ghaylstack.github.io/docs/ar/deployment/). These guides describe the Windows launcher and the optional Caddy HTTPS production overlay.

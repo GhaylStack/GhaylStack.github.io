@@ -29,6 +29,15 @@ def verify(browser, lang, width):
             assert page.locator(".model-select [aria-pressed=true]").count() == 1
             assert page.locator(".m-diagram.selected").count() == 1
             assert page.locator(".model-note a").get_attribute("href") == f"/docs/{lang}/{topic}/"
+            scenario = page.locator(".model-experiment")
+            assert scenario.get_attribute("aria-pressed") == "false"
+            label = page.locator("#model-result").inner_text()
+            scenario.press("Space")
+            assert page.locator(".workspace-model.model-active").count() == 1
+            assert scenario.get_attribute("aria-pressed") == "true"
+            assert page.locator("#model-result").inner_text() != label
+            scenario.press("Enter")
+            assert page.locator("#model-result").inner_text() == label
             assert page.evaluate("document.documentElement.scrollWidth") <= width
         for index, path in enumerate(paths):
             buttons.nth(index).press("Enter")
@@ -55,6 +64,15 @@ def verify(browser, lang, width):
             assert published.get_attribute("href") == f"{base}/releases/tag/{version}"
             assert page.locator("#products .development").get_attribute("href") == f"{base}/blob/main/{guide}"
             assert page.evaluate("document.documentElement.scrollWidth") <= width
+    page.locator(".model-select button").first.press("ArrowLeft" if lang == "ar" else "ArrowRight")
+    assert page.locator(".model-select button").nth(1).get_attribute("aria-pressed") == "true"
+    page.emulate_media(reduced_motion="reduce")
+    assert page.locator(".m-edge").first.evaluate("e => getComputedStyle(e).animationName") == "none"
+    page.emulate_media(reduced_motion="no-preference")
+    page.locator(".motionToggle").click()
+    assert page.locator("body.still").count() == 1
+    page.locator(".model-experiment").scroll_into_view_if_needed()
+    assert page.locator(".m-edge").first.evaluate("e => getComputedStyle(e).animationName") == "none"
     for path in paths:
         response = page.goto(urljoin(ORIGIN, path), wait_until="domcontentloaded")
         assert response.ok, (path, response.status)

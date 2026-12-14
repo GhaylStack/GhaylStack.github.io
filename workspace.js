@@ -16,6 +16,24 @@
       t("Compare the first response with the resolution deadline. Inspect overdue tickets against their service policy.",
         "قارن مهلة الرد الأول بمهلة الحل. راجع التذاكر المتأخرة وفق سياسة الخدمة المرتبطة بها.")]
   ];
+  const scenarios = [
+    {
+      control: t("Include departments", "تضمين الأقسام"),
+      off: t("Branch only", "الفرع فقط"),
+      on: t("Branch + 3 departments", "الفرع و٣ أقسام")
+    },
+    {
+      control: t("Use delegation", "تفعيل التفويض"),
+      off: t("Manager reviews leave", "المدير يراجع الإجازة"),
+      on: t("Deputy reviews leave", "النائب يراجع الإجازة")
+    },
+    {
+      control: t("Advance one hour", "تقديم الوقت ساعة"),
+      off: t("First reply due in 30 min", "بقيت ٣٠ دقيقة للرد الأول"),
+      on: t("First reply 30 min late", "تأخّر الرد الأول ٣٠ دقيقة")
+    }
+  ];
+  const enabled = scenarios.map(() => false);
   const panel = document.createElement("div");
   panel.className = "workspace-model";
   panel.innerHTML = `
@@ -29,6 +47,12 @@
           <linearGradient id="cap" x1="0" x2="1" y1="0" y2="1">
             <stop stop-color="#6bfbee"/><stop offset="1" stop-color="#009acf"/>
           </linearGradient>
+          <linearGradient id="lit-core" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#fffad2"/><stop offset="1" stop-color="#ffae53"/>
+          </linearGradient>
+          <radialGradient id="signal">
+            <stop stop-color="#ffbf52" stop-opacity=".82"/><stop offset="1" stop-color="#fb8524" stop-opacity="0"/>
+          </radialGradient>
           <pattern id="mesh" width="58" height="28" patternUnits="userSpaceOnUse">
             <path d="M0 0L58 28M58 0L0 28" stroke="#75e6ff" stroke-opacity=".34" stroke-width=".6"/>
           </pattern>
@@ -45,27 +69,52 @@
             <path d="M-19 -11L0 -21 19 -11 0 -1Z" fill="url(#cap)" stroke="#c3feff"/>
             <path d="M0 -1V17" stroke="#80f6ff"/>
           </g>
+          <g id="active-block">
+            <ellipse rx="46" ry="26" fill="url(#signal)" cy="6"/>
+            <use href="#module-block"/>
+            <path d="M-19 -11V7L0 17 19 7V-11Z" fill="#b97330" stroke="#ffedac"/>
+            <path d="M-19 -11L0 -21 19 -11 0 -1Z" fill="url(#lit-core)" stroke="#fff7de"/>
+            <path d="M0 -1V17" stroke="#ffeaaa"/>
+          </g>
         </defs>
         <path d="M0 148L260 16 520 148 260 284Z" stroke="#3397c9" stroke-opacity=".4" stroke-dasharray="3 8"/>
-        <g transform="translate(260 204)"><use href="#base-tile"/><path d="M-78 47l46 22m17 8 9 4" stroke="#94ffff" stroke-width="3"/></g>
-        <g transform="translate(260 158)"><use href="#base-tile"/><path d="M55 58l63-31" stroke="#a3f7ff" stroke-width="3"/></g>
+        <g transform="translate(260 204)"><use href="#base-tile"/><path class="m-edge" d="M-152 19L0 93L151 20" stroke="#94ffff" stroke-width="3"/></g>
+        <g transform="translate(260 158)"><use href="#base-tile"/><path class="m-edge" d="M152 19L0 93L-151 20" stroke="#a3f7ff" stroke-width="3"/></g>
         <g transform="translate(260 111)">
           <use href="#base-tile"/>
           <g class="m-diagram">
-            <path d="M0 -32V3M-85 28V4H85V28M0 4V28" stroke="#52f2f9" stroke-width="3"/>
-            <use href="#module-block" y="-33"/><use href="#module-block" y="32"/>
-            <use href="#module-block" x="-85" y="26"/><use href="#module-block" x="85" y="26"/>
+            <path d="M0 -32V3M-85 28V4H85V28M0 4V28" stroke="#66bad9" stroke-width="3" stroke-dasharray="4 7"/>
+            <g class="m-off">
+              <use href="#module-block" y="32"/><use href="#module-block" x="-85" y="26"/><use href="#module-block" x="85" y="26"/>
+            </g>
+            <g class="m-on">
+              <path class="m-route" d="M0 -32V4H-85V28M0 4H85V28M0 4V28" pathLength="1"/>
+              <use href="#active-block" y="32"/><use href="#active-block" x="-85" y="26"/><use href="#active-block" x="85" y="26"/>
+            </g>
+            <use href="#active-block" y="-33"/>
           </g>
           <g class="m-diagram">
-            <path d="M-118 0H-81L0 -40 83 0H112M-81 0L0 40 83 0" stroke="#9dfaff" stroke-width="2.6" stroke-dasharray="6 5"/>
-            <use href="#module-block" x="-100"/><use href="#module-block" y="-40"/>
-            <use href="#module-block" y="40"/><use href="#module-block" x="100"/>
+            <path d="M-100 0L0 -45 100 0 0 45Z" stroke="#9dfaff" stroke-width="2.6" stroke-dasharray="6 5"/>
+            <g class="m-off">
+              <path class="m-route" d="M-100 0L0 -45 100 0" pathLength="1"/>
+              <use href="#active-block" y="-45"/><use href="#module-block" y="45"/>
+            </g>
+            <g class="m-on">
+              <path class="m-route" d="M-100 0L0 45 100 0" pathLength="1"/>
+              <use href="#module-block" y="-45"/><use href="#active-block" y="45"/>
+            </g>
+            <use href="#module-block" x="-100"/><use href="#module-block" x="100"/>
             <path d="M89 -12l8 5 14-12" stroke="#003652" stroke-width="3"/>
           </g>
           <g class="m-diagram">
-            <ellipse rx="90" ry="46" fill="#031e36" stroke="#95fbf5" stroke-width="2"/>
-            <ellipse rx="72" ry="35" stroke="#3ed6fb" stroke-width="6" stroke-dasharray="2 13"/>
-            <path d="M0 -23V0L37 11" stroke="#fff" stroke-width="5"/><circle r="6" fill="#39ece9"/>
+            <g transform="scale(1 .55)">
+              <circle r="90" fill="#031e36" stroke="#95fbf5" stroke-width="3"/>
+              <circle r="74" stroke="#3ed6fb" stroke-width="9" stroke-dasharray="3 16.374"/>
+              <path d="M-66 -38A76 76 0 0 1 -38 -66" stroke="#ffca68" stroke-width="8"/>
+              <path class="m-hand" d="M0 0L-53 -14" stroke="#ffe6a4" stroke-width="7"/>
+              <path d="M0 0V59" stroke="#fff" stroke-width="4"/>
+              <circle r="8" fill="#39ece9"/>
+            </g>
           </g>
         </g>
         <g stroke="#74e5fc" stroke-dasharray="3 6" opacity=".75">
@@ -75,6 +124,10 @@
       </svg>
     </div>
     <div class="model-select" role="group"></div>
+    <div class="model-example">
+      <button type="button" class="model-experiment" aria-controls="model-result"></button>
+      <div><span>${t("Example", "مثال")}</span><output id="model-result"></output></div>
+    </div>
     <div class="model-note" aria-live="polite" aria-atomic="true">
       <strong></strong><div></div><a></a>
     </div>`;
@@ -83,7 +136,23 @@
   const note = panel.querySelector(".model-note");
   const link = note.querySelector("a");
   const diagrams = panel.querySelectorAll(".m-diagram");
+  const toggle = panel.querySelector(".model-experiment");
+  const outcome = panel.querySelector("#model-result");
+  let current = 0;
+  function renderCase() {
+    const sample = scenarios[current];
+    panel.classList.toggle("model-active", enabled[current]);
+    toggle.textContent = sample.control;
+    toggle.setAttribute("aria-pressed", String(enabled[current]));
+    outcome.textContent = enabled[current] ? sample.on : sample.off;
+  }
+  toggle.addEventListener("click", () => {
+    enabled[current] = !enabled[current];
+    renderCase();
+  });
   function select(index) {
+    current = index;
+    renderCase();
     const [slug, label, title, detail] = steps[index];
     [...group.children].forEach((button, i) => {
       button.setAttribute("aria-pressed", String(i === index));
@@ -99,6 +168,15 @@
     button.type = "button";
     button.textContent = step[1];
     button.addEventListener("click", () => select(index));
+    button.addEventListener("keydown", event => {
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const forward = event.key === (language === "ar" ? "ArrowLeft" : "ArrowRight");
+      const next = event.key === "Home" ? 0 : event.key === "End" ? steps.length - 1
+        : (index + (forward ? 1 : -1) + steps.length) % steps.length;
+      group.children[next].focus();
+      select(next);
+    });
     group.append(button);
   });
   const topic = new URLSearchParams(location.search).get("module");
@@ -107,4 +185,18 @@
   // Keep the brand artwork as the no-script fallback.
   art.replaceWith(panel);
   hero.classList.add("model-ready");
+  if ("IntersectionObserver" in window) {
+    const views = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === panel) panel.classList.toggle("model-visible", entry.isIntersecting);
+        else if (entry.isIntersecting) {
+          entry.target.classList.add("workspace-arrived");
+          views.unobserve(entry.target);
+        }
+      }
+    }, {threshold:.09});
+    views.observe(panel);
+    document.querySelectorAll(".product-home, #story .showcase, #platforms .device, #launch .releaseProof")
+      .forEach(node => views.observe(node));
+  }
 })();

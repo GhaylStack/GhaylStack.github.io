@@ -1,10 +1,11 @@
 """Check deployed products in Chromium with Python Playwright and no account."""
+from os import environ
 from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
 
-ORIGIN = "https://ghaylstack.github.io"
+ORIGIN = environ.get("GHAYL_SITE_ORIGIN", "https://ghaylstack.github.io").rstrip("/")
 
 
 def verify(browser, lang, width):
@@ -21,6 +22,14 @@ def verify(browser, lang, width):
     for mode in range(2):
         if mode:
             page.locator("#theme").click()
+        for index, topic in enumerate(("organizations", "workflows", "tickets")):
+            control = page.locator(".model-select button").nth(index)
+            control.press("Enter")
+            assert control.get_attribute("aria-pressed") == "true"
+            assert page.locator(".model-select [aria-pressed=true]").count() == 1
+            assert page.locator(".m-diagram.selected").count() == 1
+            assert page.locator(".model-note a").get_attribute("href") == f"/docs/{lang}/{topic}/"
+            assert page.evaluate("document.documentElement.scrollWidth") <= width
         for index, path in enumerate(paths):
             buttons.nth(index).press("Enter")
             assert buttons.nth(index).get_attribute("aria-pressed") == "true"

@@ -1,0 +1,58 @@
+/* Isolate these selectors from the handbook and from the screenshot carousel. */
+.hero.model-ready .workspace-model {
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:540px;
+  justify-self:end;
+  color:#f4fbff;
+  text-align:start;
+  overflow:hidden;
+  background:#07192c;
+  border:1px solid #286081;
+  border-radius:30px 10px;
+  box-shadow:0 20px 52px -23px #001b3e66;
+  padding:0 24px 22px;
+}
+.model-canvas {
+  margin:0 -24px;
+  background:radial-gradient(ellipse at center,#004e74 0%,#062343 44%,#07192c 74%);
+  direction:ltr;
+}
+.model-canvas svg {display:block;width:100%;height:auto}
+.model-canvas .m-diagram {opacity:0;transform:translate(0,10px);transition:transform .36s ease-out,opacity .28s}
+.model-canvas .selected {opacity:1;transform:translate(0,0)}
+.model-select {display:flex;gap:8px;margin:8px 0 18px}
+.hero .model-select button {
+  flex:1;
+  display:block;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.35;
+  color:#e4f5ff;
+  background:#102f48;
+  border:1px solid #3b6380;
+  border-radius:10px;
+  padding:11px 6px 8px;
+  min-height:44px
+}
+.hero .model-select button:hover {border-color:#67f5fc}
+.hero .model-select [aria-pressed=true] {background:#75eceb;color:#05263a;border-color:transparent}
+.hero .workspace-model :focus-visible {outline:3px solid #ffca81;outline-offset:3px}
+.model-note strong {display:block;color:white;font-size:22px;line-height:1.35}
+.model-note div {color:#c0d9e8;margin:4px 0 8px;line-height:1.48;font-size:17px;min-height:3em}
+.hero .model-note a {display:inline-flex;align-items:center;font-size:16px;color:#70f5ed;font-weight:700;padding-block:4px}
+.hero .model-note a:hover {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px) {
+  .hero.model-ready .workspace-model {grid-column:1;grid-row:auto;justify-self:center;margin:24px auto 0;order:2}
+}
+@media(max-width:540px) {
+  .hero.model-ready .workspace-model {padding:0 14px 16px;border-radius:20px 8px}
+  .model-canvas {margin:0 -14px}
+  .model-select {gap:5px;margin:6px 0 14px}
+  .hero .model-select button {font-size:15px;padding-inline:3px}
+  .model-note div {font-size:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .model-canvas .m-diagram {transition:none;transform:none}
+}

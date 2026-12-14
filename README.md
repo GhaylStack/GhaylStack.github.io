@@ -34,6 +34,11 @@ Updated guides: [Windows local setup](https://ghaylstack.github.io/docs/en/quick
 | `a/quickstart/` | Localized MP4, posters, captions and canonical storyboard |
 | `scripts/render-quickstart-video.py` | Reproducible illustrated video generator |
 | `try.js` and `try.css` | Homepage demo and setup-video entry points |
+| `workspace.js` and `workspace.css` | Keyboard-operated module diagrams with links to the corresponding handbook article |
+
+Open `/?lang=en&module=organizations`, `/?lang=en&module=workflows` or `/?lang=en&module=tickets` to start with a specific example. The diagrams use static examples. The separate demo uses sample records. When testing a local copy of all three sites, set `GHAYL_SITE_ORIGIN` to the common origin before running `python scripts/check-products.py` with Playwright and Chromium.
+
+اختر وحدة من الرسم التفاعلي لفتح دليلها. لعرض مثال التذاكر مباشرة استخدم `/?lang=ar&module=tickets`. يشرح الرسم عمل الوحدة بمثال ثابت، وتتيح التجربة المستقلة التعامل مع سجلات توضيحية. لاختبار المواقع الثلاثة محليًا، اضبط `GHAYL_SITE_ORIGIN` على عنوان الخادم المشترك ثم شغّل `python scripts/check-products.py` بعد تثبيت Playwright وChromium.
 
 Edit the Markdown or the generator, then rebuild. Direct changes to generated HTML or search JSON are overwritten on the next build. The marketing website and its media have their own files at the repository root.
 

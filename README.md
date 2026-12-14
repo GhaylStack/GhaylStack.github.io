@@ -14,6 +14,30 @@ This repository contains the official bilingual website and developer handbook. 
 
 Updated guides: [Windows local setup](https://ghaylstack.github.io/docs/en/quickstart/), [production HTTPS](https://ghaylstack.github.io/docs/en/deployment/), [التشغيل المحلي](https://ghaylstack.github.io/docs/ar/quickstart/) and [النشر الآمن](https://ghaylstack.github.io/docs/ar/deployment/). These guides describe the Windows launcher and the optional Caddy HTTPS production overlay.
 
+## Search the public handbooks
+
+[English library](https://ghaylstack.github.io/library/en/) · [مكتبة الأدلة](https://ghaylstack.github.io/library/ar/)
+
+Use Ctrl K or ⌘ K on the homepage. Type a term, choose a product, then press Down to review results or Enter to open the first guide. Escape returns to the input, then clears it. Each product retains its independent handbook and version history. Only the product filter enters the URL. Text matching happens in the browser.
+
+اضغط Ctrl K أو ⌘ K في الصفحة الرئيسية. اكتب كلمة واختر منتجًا، ثم اضغط السهم للأسفل لاستعراض النتائج أو Enter لفتح الدليل الأول. يعيدك Escape إلى حقل البحث، ثم يمسحه عند الضغط مرة أخرى. تجري المطابقة في المتصفح ولا يتضمّن الرابط نص البحث. يحتفظ كل منتج بدليله وسجل إصداراته.
+
+```sh
+python scripts/build-library.py
+node --test scripts/test-library.mjs
+python scripts/check-library.py
+```
+
+Serve this checkout at the origin root, the AI site at `/ghayl-ai/` and the Fleet site at `/ghayl-fleet/`. Set `GHAYL_SITE_ORIGIN` to that origin for the browser checks. With Playwright installed, set `GHAYL_BROWSER_CHANNEL=chrome` to use installed Chrome. If one index is unavailable, the other results remain searchable. Retry fetches only the missing catalog. The footer retains the direct routes without JavaScript.
+
+شغّل الموقع في جذر الخادم وثبّت مساري موقعي الذكاء الاصطناعي والأسطول كما هو موضح أعلاه. حدّد عنوان الخادم في `GHAYL_SITE_ORIGIN` قبل اختبار المتصفح. عند تعذّر قراءة فهرس، يبقى البحث متاحًا في الأدلة الأخرى. تُعيد المحاولة جلب الفهرس المفقود وحده. تبقى روابط الأدلة المباشرة متاحة دون جافاسكربت.
+
+### Design references | مراجع التصميم
+
+[GitLab Docs](https://docs.gitlab.com/) surfaces common tasks alongside its product documentation. [Docker Docs](https://docs.docker.com/) provides keyboard search and progressively reveals more results. Here a suggested task selects one handbook and puts the matching topic first. The three indexes load independently. The library never sends a query to an answer service.
+
+تُبرز وثائق GitLab المهام الشائعة وتتيح وثائق Docker البحث بلوحة المفاتيح وعرض مزيد من النتائج. في مكتبة غيل يختار المثال دليل المنتج ويضع الموضوع المطابق في البداية. تُحمّل الفهارس بصورة مستقلة.
+
 ## Content and generated files
 
 | Path | Purpose |

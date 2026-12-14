@@ -139,6 +139,13 @@ nav .links a[aria-current=location]::after {transform:scaleX(1)}
   box-shadow:0 22px 56px #0517281c;
 }
 #products h2 {font-size:clamp(26px,3vw,40px); line-height:1.35; margin:0}
+.product-home{display:block;min-width:0;font-weight:700;line-height:1.5;color:var(--accent)}
+.product-home span{display:block;text-align:end;margin-block-start:14px}
+.product-home:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:5px}
+#products .product-home:is(:hover,:focus-visible) img{border-color:var(--accent)}
+nav .links>a[href="#products"]{color:var(--accent);font-weight:700}
+@media(max-width:1080px){nav .links{gap:12px}}
+@media(max-width:680px){nav .links{overflow-x:auto;scrollbar-width:thin;gap:17px}nav .links a{flex-shrink:0}}
 #products h3 {font-size:22px; margin:0}
 #products p {font-size:17px; margin:8px 0 20px; line-height:1.75}
 #products .secondary {display:inline-flex; align-items:center; gap:10px; margin:0}

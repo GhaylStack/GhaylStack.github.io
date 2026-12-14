@@ -68,7 +68,7 @@ def verify(browser, lang, width):
 
 if __name__ == "__main__":
     with sync_playwright() as driver:
-        chromium = driver.chromium.launch()
+        chromium = driver.chromium.launch(channel=environ.get('GHAYL_BROWSER_CHANNEL'))
         for language in ("ar", "en"):
             for size in (360, 1366):
                 verify(chromium, language, size)

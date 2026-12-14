@@ -109,6 +109,11 @@
       ['charging', text('EV charging', 'الشحن الكهربائي')]
     ]]
   ];
+  const productKeys = ['stack','ai','fleet'];
+  const productLink = document.createElement('a');
+  productLink.href = '#products';
+  productLink.textContent = text('Products','المنتجات');
+  document.querySelector('nav .links').prepend(productLink);
   const gallery = document.createElement('section');
   gallery.id = 'products';
   gallery.setAttribute('aria-labelledby', 'products-title');
@@ -119,14 +124,15 @@
     <div class="product-actions"><a class="secondary"></a><a class="easy-link">${text('Run on my computer','شغّل على جهازي')}</a></div>
     <div class="product-guides"></div>
     <div class="product-versions">
-      <div><a href="/launch/${language}/">${text('See all three demos together', 'استعرض التجارب الثلاث معًا')}</a></div>
+      <div><a href="/launch/${language}/">${text('Compare demos', 'قارن التجارب')}</a> · <a href="/library/${language}/">${text('Search all guides','ابحث في كل الأدلة')}</a></div>
       <div>${text('Published release', 'الإصدار المنشور')} <a class="published" dir="ltr"></a></div>
       <div>${text('New on main', 'جديد في فرع التطوير')} · <a class="development"></a></div>
-    </div></div><img loading="lazy" alt="">`;
+    </div></div>
+    <a class="product-home"><img loading="lazy" alt=""><span></span></a>`;
   const picker = gallery.querySelector('.product-picker');
   const preview = gallery.querySelector('img');
   const visit = gallery.querySelector('a');
-  function selectProduct(index) {
+  function selectProduct(index, remember = false) {
     const [name, image, url, title, description] = products[index];
     Array.from(picker.children).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     gallery.querySelector('h3').textContent = title;
@@ -149,8 +155,24 @@
     development.href = `${base}/blob/main/${guide}`;
     development.textContent = feature;
     preview.src = image;
+    const home = gallery.querySelector('.product-home');
+    const sites = [`/launch/${language}/stack/`, `/ghayl-ai/${language}/`, isArabic ? '/ghayl-fleet/' : '/ghayl-fleet/index.en.html'];
+    home.href = sites[index];
+    home.querySelector('span').textContent = text('Explore ' + name + ' →', 'استكشف ' + name + ' ←');
+    preview.alt = [
+      text('Ticket list in a sample workspace', 'قائمة تذاكر في مساحة تجريبية'),
+      text('Answer and source passage', 'إجابة مع النص المستشهد به'),
+      text('Fleet dashboard and availability', 'لوحة الأسطول وتوفّر المركبات')
+    ][index];
     visit.href = url;
-    const app = ['stack', 'ai', 'fleet'][index];
+    const app = productKeys[index];
+    gallery.dataset.product = app;
+    if (remember) {
+      const destination = new URL(location.href);
+      destination.searchParams.set('product', app);
+      destination.hash = 'products';
+      history.replaceState(null, '', destination);
+    }
     gallery.querySelector('.easy-link').href = `/easy/?app=${app}&lang=${language}#install`;
     visit.textContent = text('Try without installing', 'جرّب بدون تثبيت');
     visit.insertAdjacentHTML('beforeend', arrow);
@@ -160,10 +182,19 @@
     button.type = 'button';
     button.dir = 'ltr';
     button.textContent = name;
-    button.addEventListener('click', () => selectProduct(i));
+    button.addEventListener('click', () => selectProduct(i,true));
+    button.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const step = (event.key === 'ArrowRight') !== isArabic ? 1 : -1;
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? products.length-1 :
+        (i + products.length + step) % products.length;
+      picker.children[next].focus();
+      selectProduct(next,true);
+    });
     picker.append(button);
   });
-  selectProduct(0);
+  selectProduct(Math.max(0,productKeys.indexOf(new URLSearchParams(location.search).get('product'))));
   section.before(gallery);
   if (location.hash === '#products') requestAnimationFrame(() => gallery.scrollIntoView());
 

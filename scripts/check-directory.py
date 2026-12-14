@@ -39,10 +39,23 @@ def check(browser, lang, width, scripts):
     expect(page).to_have_url(f"{ORIGIN}/products/{lang}/")
     expect(page.locator("html")).to_have_attribute("dir", "rtl" if lang == "ar" else "ltr")
     expect(page.locator("article:visible")).to_have_count(len(items))
+    source_label = "الشيفرة المصدرية" if lang == "ar" else "Source code"
+    expect(page.locator(".summary")).to_contain_text("الاستعادة" if lang == "ar" else "recovery")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     for key, _, *_ in items:
         article = page.locator("#catalog #" + key)
         expect(article.locator(".actions a")).to_have_count(4)
+        if key in config["RELEASES"]:
+            version, filename = config["RELEASES"][key]
+            expect(article.locator(".stage.release")).to_have_text(version)
+            assert article.locator(".download").get_attribute("href").endswith(
+                f"/releases/download/{version}/{filename}")
+        else:
+            repo = f"https://github.com/GhaylStack/ghayl-{key}"
+            expect(article.locator(".stage.source")).to_have_text(source_label)
+            expect(article.locator(".download .sr")).to_contain_text(source_label)
+            expect(article.locator(".download")).to_have_attribute("href", f"{repo}/archive/refs/heads/preview.zip")
+            expect(article.locator(".repo")).to_have_attribute("href", f"{repo}/tree/preview")
         for selector, path in zip(("h2 a", ".try", ".download", ".setup", ".repo"), config["destinations"](key, lang)):
             if selector == ".try" and key not in config["RELEASES"]:
                 assert path.endswith("#tour")
@@ -77,6 +90,9 @@ def check(browser, lang, width, scripts):
         expect(page.locator("#" + key + " .try")).to_be_focused()
         box.press("Escape")
         expect(page.locator("article:visible")).to_have_count(len(items))
+        box.fill(source_label)
+        expect(page.locator("article:visible")).to_have_count(sum(key not in config["RELEASES"] for key, *_ in items))
+        box.press("Escape")
         if "fleet" not in config["HOLD"]:
             box.fill("مَرْكَـبة" if lang == "ar" else "vehicle")
             expect(page.locator("#fleet")).to_be_visible()

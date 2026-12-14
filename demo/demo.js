@@ -2,14 +2,14 @@
 (() => {
   'use strict';
   const KEY = 'ghaylstack.browserDemo.v1';
-  const THEME_KEY = 'ghaylstack.browserDemo.theme';
+  const THEME_KEY = 'theme';
   const app = document.querySelector('#app');
   const dialog = document.querySelector('#detail-dialog');
   const dialogContent = document.querySelector('#dialog-content');
   const toast = document.querySelector('#toast');
   const url = new URL(location.href);
   let lang = url.searchParams.get('lang') === 'en' ? 'en' : 'ar';
-  let theme = 'dark';
+  let theme = matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark';
   let storageOK = true;
   let toastTimer;
   let dialogOpener;
@@ -85,7 +85,7 @@
   function readState() {
     const initial = seed();
     try {
-      theme = localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+      theme = localStorage.getItem(THEME_KEY) || localStorage.getItem('ghaylstack.browserDemo.theme') || theme;
       const raw = localStorage.getItem(KEY);
       if (!raw || raw.length > 180000) return initial;
       const stored = JSON.parse(raw);
@@ -233,13 +233,19 @@
   function resetDialog() {
     showDialog(t('إعادة ضبط التجربة','Reset the demo'), `<p>${t('ستُحذف التذاكر والقرارات وتخصيص الهوية التي أضفتها في هذه التجربة، وتعود البيانات التوضيحية الأصلية.','This removes the tickets, decisions and branding changes you made in this demo and restores the original sample data.')}</p><div class="dialog-actions"><button data-action="close-dialog">${t('إلغاء','Cancel')}</button><button class="primary" data-action="confirm-reset">${t('إعادة ضبط البيانات','Restore sample data')}</button></div>`);
   }
-  function setTheme(value) {
+  window.addEventListener('storage', event => {
+    if (event.key !== 'theme' && event.key !== null) return;
+    const mode = event.newValue || (matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark');
+    setTheme(mode, false);
+  });
+  function setTheme(value, persist = true) {
     theme = value === 'light' ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
     const toggle = document.querySelector('[data-action="theme"]');
     if (toggle) { toggle.innerHTML = icon(theme === 'dark' ? 'sun' : 'moon'); toggle.setAttribute('aria-label', t(theme === 'dark' ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')); }
     const selector = document.querySelector('#brand-theme');
     if (selector) selector.value = theme;
+    if (!persist) return;
     try { localStorage.setItem(THEME_KEY,theme); } catch { /* Theme still works for this page. */ }
   }
   function handleClick(event) {

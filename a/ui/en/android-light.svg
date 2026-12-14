@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="600" viewBox="0 0 360 600" font-family="Segoe UI, Arial, sans-serif"><rect width="100%" height="100%" fill="#edf8fa"/>
+<g fill="none" stroke="#00766f" stroke-width="2" opacity=".17">
+    <circle cx="180" cy="210" r="168"/><circle cx="180" cy="210" r="128"/><circle cx="180" cy="210" r="90"/>
+   </g>
+   <g stroke="#00766f" stroke-width="6" fill="#edf8fa"><rect x="115" y="99" width="130" height="219" rx="24"/><path d="M161 119h38m-35 177h32" stroke-linecap="round"/></g>
+   <path d="m162 176 53 33-53 33Z" fill="#00766f"/><text x="180" y="389" fill="#103047" font-size="33" font-weight="650" text-anchor="middle" direction="ltr">Android</text><text x="180" y="433" fill="#103047" font-size="23" font-weight="650" text-anchor="middle" direction="ltr">Ticket walkthrough</text><text x="180" y="473" fill="#00766f" font-size="18" font-weight="650" text-anchor="middle" direction="ltr">Recorded in English</text>
+</svg>

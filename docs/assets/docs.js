@@ -5,14 +5,30 @@
   const labels = JSON.parse($('#docs-labels').textContent);
   try { localStorage.setItem('ghayl-docs-language', lang); } catch {}
 
+function drawTheme(button, light) {
+  const ar = document.documentElement.lang === 'ar';
+  const label = light ? (ar ? 'استخدم المظهر الداكن' : 'Use dark theme') : (ar ? 'استخدم المظهر الفاتح' : 'Use light theme');
+  button.innerHTML = light ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13a9 9 0 0 1-9.8-9.8A9 9 0 1 0 20.8 13Z"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  button.title = label;
+  button.setAttribute('aria-label', label);
+  button.removeAttribute('aria-pressed');
+}
   const theme = $('#theme-toggle');
+  function paintTheme(mode) {
+    document.documentElement.dataset.theme = mode;
+    drawTheme(theme, mode === 'light');
+  }
   theme.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
-    theme.setAttribute('aria-pressed', String(next === 'light'));
+    paintTheme(next);
     try { localStorage.setItem('theme', next); } catch {}
   });
-  theme.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'light'));
+  paintTheme(document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark'));
+  window.addEventListener('storage', event => {
+    if (event.key !== 'theme' && event.key !== null) return;
+    const mode = event.newValue || (matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark');
+    paintTheme(mode);
+  });
 
   const menu = $('#docs-menu-toggle'), sidebar = $('#docs-sidebar'), scrim = $('.sidebar-scrim');
   function closeMenu(restore = false) {

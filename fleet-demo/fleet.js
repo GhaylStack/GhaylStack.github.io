@@ -181,12 +181,26 @@ function reset() {
   render(true);
 }
 
+const prefersLight = matchMedia('(prefers-color-scheme:light)').matches;
+let initialLight = prefersLight;
+try {
+ const saved = localStorage.getItem('theme');
+ if (saved) initialLight = saved === 'light';
+} catch {}
+document.documentElement.classList.toggle('light',initialLight);
+  window.addEventListener('storage', event => {
+    if (event.key !== 'theme' && event.key !== null) return;
+    const mode = event.newValue || (matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark');
+    document.documentElement.classList.toggle('light',mode === 'light');
+    themeLabel();
+  });
 function themeLabel() {
   $("theme").setAttribute("aria-label", document.documentElement.classList.contains("light")
     ? t("Dark theme", "المظهر الداكن") : t("Light theme", "المظهر الفاتح"));
 }
 $("theme").addEventListener("click", () => {
-  document.documentElement.classList.toggle("light");
+  const light = document.documentElement.classList.toggle("light");
+  try { localStorage.setItem('theme',light ? 'light' : 'dark'); } catch {}
   themeLabel();
 });
 $("language").addEventListener("click", () => {

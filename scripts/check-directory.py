@@ -52,22 +52,26 @@ def check(browser, lang, width, scripts):
                 f"/releases/download/{version}/{filename}")
         else:
             repo = f"https://github.com/GhaylStack/ghayl-{key}"
-            expect(article.locator(".stage.source")).to_have_text(source_label)
+            expect(article.locator(".stage.source")).to_have_text(source_label + " · 2026.12")
             expect(article.locator(".download .sr")).to_contain_text(source_label)
-            expect(article.locator(".download")).to_have_attribute("href", f"{repo}/archive/refs/heads/preview.zip")
-            expect(article.locator(".repo")).to_have_attribute("href", f"{repo}/tree/preview")
+            # Pin the public release contract independently of the generator.
+            home = f"/ghayl-{key}/" + ("index.en.html" if lang == "en" else "")
+            archive = f"{repo}/releases/download/source-2026.12/ghayl-{key}-2026.12-source.zip"
+            expect(article.locator(".download")).to_have_attribute("href", archive)
+            expect(article.locator(".repo")).to_have_attribute("href", repo)
+            expect(article.locator(".try")).to_have_attribute("href", home + "#case")
+            expect(article.locator(".setup")).to_have_attribute("href", home + "#start")
         for selector, path in zip(("h2 a", ".try", ".download", ".setup", ".repo"), config["destinations"](key, lang)):
-            if selector == ".try" and key not in config["RELEASES"]:
-                assert path.endswith("#tour")
-                if scripts:
-                    path = path.removesuffix("#tour") + "#example"
             expect(article.locator(selector)).to_have_attribute("href", path)
             if width != 320 or not scripts or path.startswith("https://"):
                 continue
             response = page.request.get(urljoin(ORIGIN, path))
             assert response.ok, (path, response.status)
-            if path.endswith("#example"):
-                assert 'id="example"' in response.text() and 'id="tour"' in response.text(), path
+            if key not in config["RELEASES"] and selector == ".try":
+                body = response.text()
+                for target in ("case", "start", "example", "tour"):
+                    assert f'id="{target}"' in body, (path, target)
+                assert archive in body, (path, archive)
     if scripts:
         expect(page.locator(".filters")).to_be_visible()
         for goal in config["GOALS"]:

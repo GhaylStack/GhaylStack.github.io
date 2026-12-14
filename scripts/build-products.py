@@ -114,7 +114,7 @@ def render(lang, entries):
 <title>{directory} · GhaylStack</title><meta name="description" content="{intro}">
 <link rel="canonical" href="{ORIGIN}/products/{lang}/"><link rel="alternate" hreflang="{other}" href="{ORIGIN}/products/{other}/">
 <link rel="icon" href="/a/mark.svg"><link rel="stylesheet" href="/type.css"><link rel="stylesheet" href="../directory.css">
-<script defer src="../directory.js"></script></head><body>
+<script defer src="../directory.js?v=direct1"></script></head><body>
 <a class="skip" href="#catalog">{t("Skip to products","انتقل إلى المنتجات")}</a>
 <header><nav class="wrap" aria-label="{t("Main","الرئيسية")}">
   <a class="brand" href="/?lang={lang}" dir="ltr"><img src="/a/mark.svg" alt="" width="30" height="32">GhaylStack</a>

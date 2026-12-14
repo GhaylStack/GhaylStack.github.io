@@ -18,6 +18,11 @@
     try { localStorage.setItem("theme", html.classList.contains("light") ? "light" : "dark"); } catch {}
   });
 
+  // Match each preview's Try button. Without scripts the illustrated tour still works.
+  for (const link of document.querySelectorAll('#catalog .try[href$="#tour"]')) {
+    link.setAttribute("href", link.getAttribute("href").replace(/#tour$/, "#example"));
+  }
+
   const fold = text => text.normalize("NFKC").toLowerCase()
     .replace(/[\u0640\u064b-\u065f\u0670]/g, "").replace(/[أإآٱ]/g, "ا");
   const field = one("#term");

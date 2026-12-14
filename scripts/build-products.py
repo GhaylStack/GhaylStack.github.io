@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "products"
 ORIGIN = "https://ghaylstack.github.io"
-BRANCH = "codex/ghayl-experience"
+BRANCH = "preview"
 # Add a short key here and rebuild to omit an unavailable product in both languages.
 HOLD = set()
 

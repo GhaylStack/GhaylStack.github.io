@@ -23,18 +23,32 @@
   languageLink.lang = ar ? 'en' : 'ar';
   languageLink.textContent = L('العربية', 'English');
   document.querySelector('#footer-text').textContent = L('GhaylStack · Free and open source', 'غيل · مجاني ومفتوح المصدر');
-  let theme = 'dark';
-  try { theme = localStorage.getItem('ghayl-setup-theme') === 'light' ? 'light' : 'dark'; } catch {}
+function drawTheme(button, light) {
+  const ar = document.documentElement.lang === 'ar';
+  const label = light ? (ar ? 'استخدم المظهر الداكن' : 'Use dark theme') : (ar ? 'استخدم المظهر الفاتح' : 'Use light theme');
+  button.innerHTML = light ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13a9 9 0 0 1-9.8-9.8A9 9 0 1 0 20.8 13Z"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  button.title = label;
+  button.setAttribute('aria-label', label);
+  button.removeAttribute('aria-pressed');
+}
+  let theme = matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark';
+  try { theme = localStorage.getItem('theme') || localStorage.getItem('ghayl-setup-theme') || theme; } catch {}
   const themeButton = document.querySelector('#theme');
   function paintTheme() {
     document.documentElement.dataset.theme = theme;
-    themeButton.textContent = theme === 'dark' ? '☼' : '☾';
-    themeButton.setAttribute('aria-label', theme === 'dark' ? L('Use light theme', 'استخدم المظهر الفاتح') : L('Use dark theme', 'استخدم المظهر الداكن'));
+    drawTheme(themeButton, theme === 'light');
+    const video = document.querySelector('video');
+    if (video) video.poster = theme === 'light' ? `/a/ui/${lang}/setup-light.svg` : `/a/quickstart/poster-${lang}.webp`;
   }
-  paintTheme();
+  window.addEventListener('storage', event => {
+    if (event.key !== 'theme' && event.key !== null) return;
+    const mode = event.newValue || (matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark');
+    theme = mode;
+    paintTheme();
+  });
   themeButton.addEventListener('click', () => {
     theme = theme === 'dark' ? 'light' : 'dark'; paintTheme();
-    try { localStorage.setItem('ghayl-setup-theme', theme); } catch {}
+    try { localStorage.setItem('theme', theme); } catch {}
   });
   const titles = [L('Check the CLI and template', 'تحقّق من الأداة والقالب'), L('Create your project', 'أنشئ مشروعك'), L('Build and prepare PDF printing', 'ابنِ المشروع وجهّز طباعة PDF'), L('Start the local environment', 'شغّل البيئة المحلية')];
   const notes = [
@@ -89,6 +103,7 @@
     </section>
     <details class="transcript" id="transcript"><summary>${L('Video transcript · 60 seconds', 'النص الكامل للفيديو · 60 ثانية')}</summary><ol>${transcripts.map(([time, text])=>`<li><bdi dir="ltr">${time}</bdi> — ${text}</li>`).join('')}</ol></details>
   `;
+  paintTheme();
   document.querySelectorAll('[data-copy]').forEach(button => {
     button.addEventListener('click', async () => {
       const value = button.dataset.copy === 'all' ? allCommands : commandGroups[Number(button.dataset.copy)].join('\n');

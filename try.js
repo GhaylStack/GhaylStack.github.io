@@ -24,7 +24,12 @@
   local.href = `/easy/?app=stack&lang=${language}#install`;
   local.className = 'secondary';
   local.innerHTML = text('Run locally', '<span>شغّل <span class="local-brand">غَيْل </span>محليًا</span>');
-  actions.append(demo, local);
+  const directory = document.createElement("a");
+  directory.className = "directory-link";
+  directory.href = "/products/" + language + "/";
+  directory.innerHTML = icon('<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>')
+    + text("All products", "كل المنتجات");
+  actions.append(demo, local, directory);
 
   const watch = document.createElement('a');
   watch.href = `/start/?lang=${language}`;
@@ -111,20 +116,20 @@
   ];
   const productKeys = ['stack','ai','fleet'];
   const productLink = document.createElement('a');
-  productLink.href = '#products';
+  productLink.href = directory.href;
   productLink.textContent = text('Products','المنتجات');
   document.querySelector('nav .links').prepend(productLink);
   const gallery = document.createElement('section');
   gallery.id = 'products';
   gallery.setAttribute('aria-labelledby', 'products-title');
   gallery.innerHTML = `<div class="product-copy">
-    <h2 id="products-title">${text('Explore our products', 'تطبيقات غيل')}</h2>
+    <h2 id="products-title">${text('Featured products', 'منتجات مختارة')}</h2>
     <div class="product-picker" role="group" aria-labelledby="products-title"></div>
     <div aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
     <div class="product-actions"><a class="secondary"></a><a class="easy-link">${text('Run on my computer','شغّل على جهازي')}</a></div>
     <div class="product-guides"></div>
     <div class="product-versions">
-      <div><a href="/launch/${language}/">${text('Compare demos', 'قارن التجارب')}</a> · <a href="/library/${language}/">${text('Search all guides','ابحث في كل الأدلة')}</a></div>
+      <div><a href="/products/${language}/">${text('All products', 'كل المنتجات')}</a> · <a href="/launch/${language}/">${text('Compare demos', 'قارن التجارب')}</a> · <a href="/library/${language}/">${text('Search all guides','ابحث في كل الأدلة')}</a></div>
       <div>${text('Published release', 'الإصدار المنشور')} <a class="published" dir="ltr"></a></div>
       <div>${text('New on main', 'جديد في فرع التطوير')} · <a class="development"></a></div>
     </div></div>

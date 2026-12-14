@@ -198,6 +198,7 @@ def main():
  write(DOCS/'index.html',root)
  urls=[f'{ORIGIN}/',f'{ORIGIN}/docs/',f'{ORIGIN}/start/',f'{ORIGIN}/demo/']+[f'{ORIGIN}/docs/{lang}/' for lang in pages]+[f'{ORIGIN}/docs/{lang}/{slug}/' for lang in pages for slug in pages[lang]]
  urls.extend(f'{ORIGIN}/library/{lang}/' for lang in pages)
+ urls.extend(f'{ORIGIN}/products/{lang}/' for lang in pages)
  write(ROOT/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{e(u)}</loc></url>' for u in urls)+'</urlset>\n')
  write(ROOT/'robots.txt',f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n')
  print(f'Built {sum(map(len,pages.values()))} articles, 3 index pages and 2 search indexes.')

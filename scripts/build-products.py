@@ -93,12 +93,12 @@ def render(lang, entries):
     for key, group, en, arabic, path in entries:
         name = "GhaylStack" if key == "stack" else "Ghayl " + ("AI" if key == "ai" else key.title())
         home, demo, archive, setup, source = (escape(url, quote=True) for url in destinations(key, lang))
-        stage = RELEASES[key][0] if key in RELEASES else t("Development preview", "نسخة تطويرية")
+        stage = RELEASES[key][0] if key in RELEASES else t("Source code", "الشيفرة المصدرية")
         ext = "tar.gz" if archive.endswith(".tar.gz") else "ZIP"
         rows.append(f'''<article data-group="{group}" id="{key}" aria-labelledby="{key}-name">
   <svg class="emblem" viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>
   <div class="purpose">
-    <div><h2 id="{key}-name"><a href="{home}" dir="ltr">{name}</a></h2><span class="stage {'release' if key in RELEASES else 'preview'}"><bdi>{stage}</bdi></span></div>
+    <div><h2 id="{key}-name"><a href="{home}" dir="ltr">{name}</a></h2><span class="stage {'release' if key in RELEASES else 'source'}"><bdi>{stage}</bdi></span></div>
     <p>{escape(t(en, arabic))}</p>
   </div>
   <div class="actions">
@@ -136,8 +136,8 @@ def render(lang, entries):
     </div>
   </section>
   <div class="filters" role="group" aria-label="{t("Filter by goal","اختر هدفك")}" hidden>{"".join(controls)}</div>
-  <div class="summary"><span>{t("Preview ZIPs contain development source. Numbered downloads come from GitHub releases.",
-    "تحتوي حزم المعاينة على كود التطوير. الروابط المرقّمة تخصّ الإصدارات المنشورة على GitHub.")}</span>
+  <div class="summary"><span>{t("Version numbers mark published releases. Source ZIPs follow a branch and can change. Review test and recovery results before production.",
+    "يشير رقم الإصدار إلى حزمة منشورة. تتغيّر ملفات ZIP للشيفرة المصدرية مع تحديث الفرع. راجع نتائج الاختبار والاستعادة قبل التشغيل الفعلي.")}</span>
     <output id="count" aria-live="polite" aria-atomic="true"></output></div>
   <section id="catalog" aria-label="{directory}" tabindex="-1">{"".join(rows)}</section>
   <section id="empty" hidden><h2>{t("No matching products","لا توجد منتجات مطابقة")}</h2>

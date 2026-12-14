@@ -22,9 +22,9 @@ Updated guides: [Windows local setup](https://ghaylstack.github.io/docs/en/quick
 
 [All products](https://ghaylstack.github.io/products/en/) · [كل المنتجات](https://ghaylstack.github.io/products/ar/)
 
-Choose a goal or search by name. Each row opens the product website, a browser example, source code, setup instructions and GitHub. A version number identifies a published release. A development preview links to a branch archive that can change. The browser examples use sample data. No installation is required to explore them.
+Choose a goal or search by name. Each row opens the product website, a browser example, source code, setup instructions and GitHub. A version number identifies a published release. Rows labeled **Source code** link to ZIP archives of the current branch. Record the commit you download and check its tests and recovery evidence before production use. The browser examples use sample data. No installation is required to explore them.
 
-اختر هدفك أو ابحث باسم المنتج. يتيح كل صف زيارة موقع المنتج وتجربته في المتصفّح وتنزيل مصدره وقراءة تعليمات الإعداد وفتح المستودع. يشير رقم الإصدار إلى نسخة منشورة، بينما يرتبط تنزيل النسخة التطويرية بفرع قابل للتغيير. تعمل الأمثلة ببيانات توضيحية ولا تحتاج إلى تثبيت.
+اختر هدفك أو ابحث باسم المنتج. يتيح كل صف زيارة موقع المنتج وتجربته في المتصفّح وتنزيل مصدره وقراءة تعليمات الإعداد وفتح المستودع. يشير رقم الإصدار إلى حزمة منشورة. يتيح لك وسم **الشيفرة المصدرية** تنزيل ملف ZIP يتغيّر مع تحديث الفرع. دوّن معرّف المراجعة وتحقّق من نتائج الاختبار والاستعادة قبل التشغيل الفعلي. تعمل الأمثلة ببيانات توضيحية ولا تحتاج إلى تثبيت.
 
 Update both languages in `scripts/build-products.py` and run `python scripts/build-products.py`. To omit an unavailable product from the directory, add its short key to `HOLD` and regenerate. Each static directory remains usable without scripts. With Playwright installed, point `GHAYL_SITE_ORIGIN` at a combined Pages export with the product sites mounted on their project paths and run `python scripts/check-directory.py`. It checks the local destinations and link shapes. Verify the release files and branch visibility independently.
 

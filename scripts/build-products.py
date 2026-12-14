@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "products"
 ORIGIN = "https://ghaylstack.github.io"
-BRANCH = "preview"
+SOURCE_VERSION = "2026.12"
 # Add a short key here and rebuild to omit an unavailable product in both languages.
 HOLD = set()
 
@@ -32,29 +32,29 @@ PRODUCTS = [
     ("fleet", "operations", "Book a vehicle and check the cost per kilometre.",
      "احجز مركبة واحسب تكلفة الكيلومتر بعد الرحلة.",
      "M4 17H2V5h12v12H8m6-9h4l4 5v4h-2m-4 0h-2M14 13h8M8 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"),
-    ("projects", "plan", "Find the task blocking a milestone.",
-     "اعرف المهمة التي تؤخّر إنجاز مرحلة في المشروع.",
+    ("projects", "plan", "Compare scheduled hours with team capacity before setting a deadline.",
+     "قارن ساعات العمل بوقت الفريق المتاح قبل تحديد موعد التسليم.",
      "M3 3v18h18M7 6h8v3H7zm4 7h9v3h-9zM8 9v5h3"),
-    ("flow", "plan", "Route a purchase request to its next reviewer.",
-     "وجّه طلب الشراء إلى المراجع التالي.",
+    ("flow", "plan", "Track a purchase request, its reviewer and the next deadline.",
+     "تابع طلب الشراء واعرف من يراجعه ومتى تنتهي المهلة.",
      "M3 3h6v6H3zm12 12h6v6h-6zM9 6h7a2 2 0 0 1 2 2v3m-3-2 3 3 3-3M6 9v7a2 2 0 0 0 2 2h3"),
-    ("docs", "records", "Register incoming mail and link the approved reply.",
-     "سجّل المراسلات الواردة واربطها بالرد المعتمد.",
+    ("docs", "records", "Link incoming letters to replies and track attachment versions.",
+     "اربط المراسلات الواردة بالردود وتتبّع إصدارات المرفقات.",
      "M3 8V4h13v4M2 9h20v12H2zM2 9l10 7L22 9M7 2h12v4"),
-    ("insight", "records", "Check a report’s source and last refresh.",
-     "تحقّق من مصدر التقرير ووقت آخر تحديث.",
+    ("insight", "records", "Compare sales by region and check the latest import before sharing.",
+     "قارن المبيعات حسب المنطقة وراجع آخر استيراد قبل المشاركة.",
      "M3 3v18h18M7 17v-4m6 4V9m6 8V5M7 8l6-4"),
-    ("shield", "plan", "Assign a control owner and track overdue reviews.",
-     "عيّن مسؤولًا عن كل ضابط وتابع المراجعات المتأخرة.",
+    ("shield", "plan", "See why evidence was returned and who needs to correct it.",
+     "اعرف سبب إعادة الدليل ومن يتولّى تصحيحه.",
      "M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"),
-    ("assets", "operations", "Transfer custody and reconcile asset labels at stocktake.",
-     "انقل العهدة وطابق ملصقات الأصول أثناء الجرد.",
+    ("assets", "operations", "Find an asset’s current custodian, location and service history.",
+     "اعرف صاحب العهدة الحالي وموقع الأصل وسجل صيانته.",
      "M3 3h10l9 9-10 10-9-9zm6 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm2 9 5-5m-2 7 4-4"),
-    ("geo", "operations", "Find nearby assets and record inspection visits.",
-     "اعثر على الأصول القريبة وسجّل زيارات التفتيش.",
+    ("geo", "operations", "Find nearby sites awaiting inspection and record each visit.",
+     "حدّد المواقع القريبة التي تنتظر التفتيش وسجّل كل زيارة.",
      "M19 9q0 5-7 12-7-7-7-12a7 7 0 0 1 14 0Zm-4 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM3 21h3m12 0h3"),
-    ("studio", "build", "Test form fields and conditions before publishing.",
-     "اختبر حقول النموذج وشروطها قبل النشر.",
+    ("studio", "build", "Show relevant form fields and keep earlier entries on their original version.",
+     "أظهر الحقول المناسبة للطلب واحتفظ بكل سجل مع إصدار نموذجه.",
      "M3 3h18v18H3zm4 5h4m3 0h3M7 12h10M7 16h4m3 0h3"),
 ]
 
@@ -72,8 +72,9 @@ def destinations(key, lang):
         }[key]
         return home, demo, f"{github}/releases/download/{version}/{file}", f"/easy/?app={key}&lang={lang}#install", github
     home = f"/{repo}/" + ("index.en.html" if lang == "en" else "")
-    return (home, home + "#tour", f"{github}/archive/refs/heads/{BRANCH}.zip",
-            f"/{repo}/docs/{lang}/quickstart/index.html", f"{github}/tree/{BRANCH}")
+    tag = "source-" + SOURCE_VERSION
+    archive = f"{github}/releases/download/{tag}/{repo}-{SOURCE_VERSION}-source.zip"
+    return home, home + "#case", archive, home + "#start", github
 
 
 def render(lang, entries):
@@ -93,7 +94,7 @@ def render(lang, entries):
     for key, group, en, arabic, path in entries:
         name = "GhaylStack" if key == "stack" else "Ghayl " + ("AI" if key == "ai" else key.title())
         home, demo, archive, setup, source = (escape(url, quote=True) for url in destinations(key, lang))
-        stage = RELEASES[key][0] if key in RELEASES else t("Source code", "الشيفرة المصدرية")
+        stage = RELEASES[key][0] if key in RELEASES else t("Source code", "الشيفرة المصدرية") + " · " + SOURCE_VERSION
         ext = "tar.gz" if archive.endswith(".tar.gz") else "ZIP"
         rows.append(f'''<article data-group="{group}" id="{key}" aria-labelledby="{key}-name">
   <svg class="emblem" viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>
@@ -136,8 +137,8 @@ def render(lang, entries):
     </div>
   </section>
   <div class="filters" role="group" aria-label="{t("Filter by goal","اختر هدفك")}" hidden>{"".join(controls)}</div>
-  <div class="summary"><span>{t("Version numbers mark published releases. Source ZIPs follow a branch and can change. Review test and recovery results before production.",
-    "يشير رقم الإصدار إلى حزمة منشورة. تتغيّر ملفات ZIP للشيفرة المصدرية مع تحديث الفرع. راجع نتائج الاختبار والاستعادة قبل التشغيل الفعلي.")}</span>
+  <div class="summary"><span>{t("Each download points to a published release. Source ZIPs contain the code for local setup. Review test and recovery results before production.",
+    "يرتبط كل تنزيل بإصدار منشور. تحتوي حزم المصدر على الشيفرة اللازمة للتشغيل المحلي. راجع نتائج الاختبار والاستعادة قبل التشغيل الفعلي.")}</span>
     <output id="count" aria-live="polite" aria-atomic="true"></output></div>
   <section id="catalog" aria-label="{directory}" tabindex="-1">{"".join(rows)}</section>
   <section id="empty" hidden><h2>{t("No matching products","لا توجد منتجات مطابقة")}</h2>

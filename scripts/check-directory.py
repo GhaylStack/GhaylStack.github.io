@@ -48,8 +48,9 @@ def check(browser, lang, width, scripts):
         if key in config["RELEASES"]:
             version, filename = config["RELEASES"][key]
             expect(article.locator(".stage.release")).to_have_text(version)
+            tag = f"frames-{version}" if key == "frames" else version
             assert article.locator(".download").get_attribute("href").endswith(
-                f"/releases/download/{version}/{filename}")
+                f"/releases/download/{tag}/{filename}")
         else:
             repo = f"https://github.com/GhaylStack/ghayl-{key}"
             expect(article.locator(".stage.source")).to_have_text(source_label + " · 2026.12")

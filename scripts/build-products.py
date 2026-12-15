@@ -20,6 +20,7 @@ RELEASES = {
     "stack": ("v1.1.0", "ghaylstack-1.1.0-source.zip"),
     "ai": ("v1.0.0", "ghayl-ai-1.0.0.tar.gz"),
     "fleet": ("v1.1.0", "ghayl-fleet-v1.1.0.zip"),
+    "pilot": ("v1.0.0", "ghayl-pilot-1.0.0-source.zip"),
 }
 # Identifier, goal, purpose in each language, local SVG icon.
 PRODUCTS = [
@@ -32,6 +33,9 @@ PRODUCTS = [
     ("fleet", "operations", "Book a vehicle and check the cost per kilometre.",
      "احجز مركبة واحسب تكلفة الكيلومتر بعد الرحلة.",
      "M4 17H2V5h12v12H8m6-9h4l4 5v4h-2m-4 0h-2M14 13h8M8 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"),
+    ("pilot", "plan", "Preview desktop commands locally and learn their keyboard shortcuts.",
+     "عاين أوامر سطح المكتب محليًا وتعلّم اختصارات لوحة المفاتيح.",
+     "M8 17H3V4h18v13h-3M7 21h4m0-10 1 11 3-4 5-2-9-5Z"),
     ("projects", "plan", "Compare scheduled hours with team capacity before setting a deadline.",
      "قارن ساعات العمل بوقت الفريق المتاح قبل تحديد موعد التسليم.",
      "M3 3v18h18M7 6h8v3H7zm4 7h9v3h-9zM8 9v5h3"),
@@ -69,8 +73,10 @@ def destinations(key, lang):
             "stack": (f"/?lang={lang}", f"/demo/?lang={lang}"),
             "ai": (f"/ghayl-ai/{lang}/", f"/ghayl-ai/{lang}/demo/"),
             "fleet": ("/ghayl-fleet/" + ("index.en.html" if lang == "en" else ""), f"/fleet-demo/?lang={lang}"),
+            "pilot": ("/ghayl-pilot/" + ("index.en.html" if lang == "en" else ""), f"/ghayl-pilot/demo.html?lang={lang}"),
         }[key]
-        return home, demo, f"{github}/releases/download/{version}/{file}", f"/easy/?app={key}&lang={lang}#install", github
+        setup = home + "#start" if key == "pilot" else f"/easy/?app={key}&lang={lang}#install"
+        return home, demo, f"{github}/releases/download/{version}/{file}", setup, github
     home = f"/{repo}/" + ("index.en.html" if lang == "en" else "")
     tag = "source-" + SOURCE_VERSION
     archive = f"{github}/releases/download/{tag}/{repo}-{SOURCE_VERSION}-source.zip"

@@ -54,9 +54,19 @@ jobs:
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           mkdir -p "$RUNNER_TEMP/output"
           base="Ghayl-Frames-$version"
-          git archive --format=zip --prefix="$base/" -o "$RUNNER_TEMP/output/$base.zip" HEAD:frames
+          git -C "$GITHUB_WORKSPACE" archive --format=zip --prefix="$base/" -o "$RUNNER_TEMP/output/$base.zip" HEAD:frames
           cp Ghayl-Frames.html "$RUNNER_TEMP/Ghayl-Frames-AR.mp4" "$RUNNER_TEMP/output/"
-          unzip -tq "$RUNNER_TEMP/output/$base.zip"
+          unzip -q "$RUNNER_TEMP/output/$base.zip" -d "$RUNNER_TEMP/verify-package"
+          cmp Ghayl-Frames.html "$RUNNER_TEMP/verify-package/$base/Ghayl-Frames.html"
+          (
+            cd "$RUNNER_TEMP/verify-package/$base"
+            test -s docs/ar.md
+            test -s docs/en.md
+            node build.mjs --check
+            node cli.mjs check examples/tutorial-ar.json
+            node cli.mjs build examples/story-en.json "$RUNNER_TEMP/frames-player"
+            test -s "$RUNNER_TEMP/frames-player/index.html"
+          )
           cd "$RUNNER_TEMP/output"
           sha256sum "$base.zip" Ghayl-Frames.html Ghayl-Frames-AR.mp4 > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt

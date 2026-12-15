@@ -22,6 +22,16 @@ jobs:
             curl -fsSL --retry 3 "https://ghaylstack.github.io/frames/$page" -o "$RUNNER_TEMP/$page"
             cmp "$RUNNER_TEMP/$page" "frames/$page"
           done
+      - name: Confirm the product appears on both public directories
+        run: |
+          for lang in ar en; do
+            for attempt in $(seq 1 15); do
+              curl -fsSL "https://ghaylstack.github.io/products/$lang/?check=frames-$attempt" -o "$RUNNER_TEMP/dir-$lang"
+              if grep -Fq "frames/Ghayl-Frames.html?lang=$lang" "$RUNNER_TEMP/dir-$lang"; then break; fi
+              sleep 5
+            done
+            cmp "$RUNNER_TEMP/dir-$lang" "products/$lang/index.html"
+          done
       - name: Verify all public release assets as a visitor
         run: |
           cd "$RUNNER_TEMP"
@@ -33,6 +43,7 @@ jobs:
           cd Ghayl-Frames-1.0.0
           cmp ../Ghayl-Frames.html Ghayl-Frames.html
           node build.mjs --check
+          npm test
           node cli.mjs check examples/tutorial-ar.json
           node cli.mjs check examples/story-en.json
           node cli.mjs build examples/launch-ar.json "$RUNNER_TEMP/player"

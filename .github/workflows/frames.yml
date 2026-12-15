@@ -39,6 +39,15 @@ jobs:
         run: npm run test:browser
       - name: Render Arabic MP4 and verify H.264, audio, duration and motion
         run: node test/film.mjs "$RUNNER_TEMP/frames-test.mp4"
+      - name: Render the full Arabic product example
+        run: |
+          node cli.mjs render examples/launch-ar.json "$RUNNER_TEMP/Ghayl-Frames-AR.mp4"
+          frames=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$RUNNER_TEMP/Ghayl-Frames-AR.mp4")
+          test "$frames" = 390
+      - name: Review three frames from the public sample
+        run: |
+          ffmpeg -v error -i "$RUNNER_TEMP/Ghayl-Frames-AR.mp4" -vf "select='eq(n,33)+eq(n,177)+eq(n,345)',scale=512:-1,tile=1x3" -frames:v 1 -q:v 3 "$RUNNER_TEMP/preview.jpg"
+          echo "REVIEW=$(base64 -w0 "$RUNNER_TEMP/preview.jpg")"
       - name: Package editor, source and samples
         run: |
           set -euo pipefail
@@ -47,12 +56,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/output"
           base="Ghayl-Frames-$version"
           git archive --format=zip --prefix="$base/" -o "$RUNNER_TEMP/output/$base.zip" HEAD:frames
-          cp Ghayl-Frames.html "$RUNNER_TEMP/output/"
+          cp Ghayl-Frames.html "$RUNNER_TEMP/Ghayl-Frames-AR.mp4" "$RUNNER_TEMP/output/"
           unzip -tq "$RUNNER_TEMP/output/$base.zip"
           cd "$RUNNER_TEMP/output"
-          sha256sum "$base.zip" Ghayl-Frames.html > SHA256SUMS.txt
+          sha256sum "$base.zip" Ghayl-Frames.html Ghayl-Frames-AR.mp4 > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: frames-verified
           path: ${{ runner.temp }}/output/
@@ -70,7 +79,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: frames-verified
           path: output
@@ -89,4 +98,4 @@ jobs:
           fi
           gh release create "$tag" --target "$GITHUB_SHA" --latest=false \
             --title "Ghayl Frames $version · غيل فريمز" --notes-file frames/RELEASE.md \
-            "output/Ghayl-Frames-$version.zip" output/Ghayl-Frames.html output/SHA256SUMS.txt
+            "output/Ghayl-Frames-$version.zip" output/Ghayl-Frames.html output/Ghayl-Frames-AR.mp4 output/SHA256SUMS.txt

@@ -1,0 +1,49 @@
+name: Check published Frames downloads and directory
+on:
+  push:
+    branches: [products/frames-verification]
+permissions:
+  contents: read
+jobs:
+  directory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Confirm reproducible listings
+        run: |
+          python3 scripts/build-products.py
+          git diff --exit-code -- products/
+      - name: Check public product tour and editor
+        run: |
+          for page in index.html Ghayl-Frames.html; do
+            curl -fsSL --retry 3 "https://ghaylstack.github.io/frames/$page" -o "$RUNNER_TEMP/$page"
+            cmp "$RUNNER_TEMP/$page" "frames/$page"
+          done
+      - name: Verify all public release assets as a visitor
+        run: |
+          cd "$RUNNER_TEMP"
+          for name in Ghayl-Frames.html Ghayl-Frames-1.0.0.zip Ghayl-Frames-AR.mp4 SHA256SUMS.txt; do
+            curl --fail --silent --show-error --location --retry-all-errors --retry 6 --retry-delay 8 "https://github.com/GhaylStack/GhaylStack.github.io/releases/download/frames-v1.0.0/$name" -o "$name"
+          done
+          sha256sum --check SHA256SUMS.txt
+          unzip -q Ghayl-Frames-1.0.0.zip
+          cd Ghayl-Frames-1.0.0
+          cmp ../Ghayl-Frames.html Ghayl-Frames.html
+          node build.mjs --check
+          node cli.mjs check examples/tutorial-ar.json
+          node cli.mjs check examples/story-en.json
+          node cli.mjs build examples/launch-ar.json "$RUNNER_TEMP/player"
+          test -s "$RUNNER_TEMP/player/index.html"
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: GhaylStack/.github
+          ref: f806898d965fb8616f86c8d1cfbb4b915efca0c5
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tools -p 'test_profile.py' -v

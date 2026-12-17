@@ -1,9 +1,9 @@
 {
   "version": "1.3.0",
   "source": "GhaylStack/ghayl-frames",
-  "revision": "c60b4c21bd881b6edb2f8f3bdbbce4b650367e56",
+  "revision": "cc74a78929ccb6cc18f268521e5624d8981f5260",
   "files": {
-    "Ghayl-Frames.html": "52df5b57efe554c0f6fc9b9ce5427f7262f1f235cb393e9221247a1aa6014b48",
+    "Ghayl-Frames.html": "d5fda0a6650419a08ee61fb77925d3f85411fbc4bf3892800fb19a1bbc98ff76",
     "LICENSE": "e86b2d614ca5df7508a67939e4d0724dea989771e53eab9b5ad58a741cfad0d8",
     "NOTICE": "220b8c368efb4be09c42ab148ab502cfe56bec295c4a531c05a54de415492a4b",
     "RELEASE.md": "92dc5f34658a6d749b9cfb718f033fa86a311be60b9008d34c1dd9dcf5d0b9e1",
@@ -51,6 +51,6 @@
     "examples/story-en.json": "0ff5d0c5d8db41986ec4d713c4be7d094c56f66fc0b6d4b9607a04a4cd43a983",
     "examples/tutorial-ar.json": "95aeae8efa6dee3d9e198d9023d996d5c86d285ffc976ef8c05e5a4f033c5466",
     "examples/tutorial-en.json": "a2a7e1c23fa16ac814f93c7d3e6e2d9603d7681a2a69502ec824bf5ea26f651a",
-    "index.html": "8e4009b1a261461ac3a4305663a9be0dc1699a8d0a9baf376b5a77960ec4b86d"
+    "index.html": "d950670cac8cc9efa1d4d1c5817230fbd6cca8268fccd2bba8248ad014e01f17"
   }
 }

@@ -30,7 +30,7 @@ def verify(browser, lang, width):
     expect(page.locator('#list a').nth(9)).to_be_focused()
     page.keyboard.press('Escape')
     expect(box).to_be_focused()
-    for product,root,topic in [('stack','','workflows'),('ai','/ghayl-ai','knowledge'),('fleet','/ghayl-fleet','maintenance')]:
+    for product,root,topic in [('stack','','workflows'),('ai','/ghayl-ai','knowledge'),('fleet','/ghayl-fleet','maintenance'),('frames','/frames','recovery')]:
         page.locator(f'button[data-sample="{product}"]').click()
         first = page.locator('#list a').first
         expect(first).to_have_attribute('href',f'{root}/docs/{lang}/{topic}/')

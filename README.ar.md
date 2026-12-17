@@ -8,7 +8,7 @@
 | --- | --- |
 | تسجيل تذكرة تجريبية | [لوحة التجربة](https://ghaylstack.github.io/demo/?lang=ar#tickets) |
 | اختيار منتج | [دليل المنتجات](https://ghaylstack.github.io/products/ar/) |
-| إنشاء فيديو | [غيل فريمز](frames/README.ar.md) · [دليل المحرّر](frames/docs/ar.md) |
+| إنشاء فيديو | [غيل فريمز](https://github.com/GhaylStack/ghayl-frames) · [دليل المحرّر](https://ghaylstack.github.io/frames/docs/ar/) |
 | مراجعة تغيير في الموقع | [دليل المساهمة](CONTRIBUTING.md) · [إمكانية الوصول](.github/ACCESSIBILITY.md) |
 
 استخدم بيانات افتراضية في التجارب. أبلغ عن المشكلات الأمنية وفق [سياسة الإبلاغ الخاصة](https://github.com/GhaylStack/.github/blob/main/SECURITY.md).

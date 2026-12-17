@@ -48,7 +48,7 @@ def check(browser, lang, width, scripts):
         if key in config["RELEASES"]:
             version, filename = config["RELEASES"][key]
             expect(article.locator(".stage.release")).to_have_text(version)
-            tag = f"frames-{version}" if key == "frames" else version
+            tag = version
             assert article.locator(".download").get_attribute("href").endswith(
                 f"/releases/download/{tag}/{filename}")
         else:

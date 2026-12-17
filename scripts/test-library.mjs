@@ -37,3 +37,16 @@ test('localized title fallback leads to the current language', () => {
   const data = prepare(product,read([sample],'/ghayl-fleet','en'),other);
   assert.equal(find(data,'جدول المركبات','all')[0].url,'/ghayl-fleet/docs/en/maintenance/');
 });
+
+import {readFileSync} from 'node:fs';
+test('Frames search lands on a real article in the selected language', () => {
+  for (const lang of ['en','ar']) {
+    const rows = JSON.parse(readFileSync(new URL('../frames/docs/search-' + lang + '.json', import.meta.url)));
+    const catalog = prepare({id:'frames',name:'Ghayl Frames',topics:{}},read(rows,'/frames',lang));
+    for (const [term,topic] of [['MP4','export'],['استعادة المسودات','recovery'],['timeline','timeline']]) {
+      const matches = find(catalog,term,'frames');
+      assert.ok(matches.some(item => item.url === '/frames/docs/' + lang + '/' + topic + '/'));
+    }
+    assert.equal(find(catalog,'mp4','stack').length,0);
+  }
+});

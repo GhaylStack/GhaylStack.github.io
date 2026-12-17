@@ -10,6 +10,9 @@
       topics:{workflows:'approvals workflow الموافقات', organizations:'departments divisions الأقسام', tickets:'support desk تذاكر الدعم'}},
     {id:'ai', name:'Ghayl AI', prefix:'/ghayl-ai', aliases:'غيل الذكاء الاصطناعي',
       topics:{knowledge:'citations الاستشهادات الاقتباسات',processing:'transcription transcripts تفريغ الصوت والتسجيلات'}},
+    {id:'frames', name:'Ghayl Frames', prefix:'/frames', aliases:'غيل فريمز محرر فيديو',
+      topics:{recovery:'recover drafts autosave استعادة المسودات الحفظ التلقائي',export:'mp4 export video تصدير الفيديو',
+        timeline:'scene split تقسيم المشاهد',media:'large projects المشاريع الكبيرة',audio:'narration صوت'}},
     {id:'fleet', name:'Ghayl Fleet', prefix:'/ghayl-fleet', aliases:'غيل فليت الأسطول',
       topics:{maintenance:'maintenance الصيانة', reports:'operating cost per kilometre تكلفة الكيلومتر'}}
   ];

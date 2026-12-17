@@ -22,7 +22,7 @@ RELEASES = {
     "ai": ("v1.0.0", "ghayl-ai-1.0.0.tar.gz"),
     "fleet": ("v1.1.0", "ghayl-fleet-v1.1.0.zip"),
     "pilot": ("v1.1.0", "ghayl-pilot-1.1.0-source.zip"),
-    "frames": ("v1.2.0", "Ghayl-Frames-1.2.0.zip"),
+    "frames": ("v1.3.0", "Ghayl-Frames-1.3.0.zip"),
 }
 # Identifier, goal, purpose in each language, local SVG icon.
 PRODUCTS = [
@@ -62,8 +62,8 @@ PRODUCTS = [
     ("studio", "build", "Show relevant form fields and keep earlier entries on their original version.",
      "أظهر الحقول المناسبة للطلب واحتفظ بكل سجل مع إصدار نموذجه.",
      "M3 3h18v18H3zm4 5h4m3 0h3M7 12h10M7 16h4m3 0h3"),
-    ("frames", "video", "Turn a script into a video with scenes, photos and narration in Arabic or English.",
-     "حوّل نصّك إلى فيديو مع الصور والتعليق الصوتي بالعربية أو الإنجليزية في غيل فريمز.",
+    ("frames", "video", "Trim clips, animate titles, mix audio and burn subtitles into video up to 4K.",
+     "قصّ مقاطعك وحرّك النص وامزج الصوت وادمج الترجمة في فيديو بدقة تصل إلى 4K.",
      "M16 3H4a2 2 0 0 0-2 2v11M7 7h15v14H7zM13 11l5 3-5 3z"),
 ]
 

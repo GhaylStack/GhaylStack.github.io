@@ -22,7 +22,7 @@ RELEASES = {
     "ai": ("v1.0.0", "ghayl-ai-1.0.0.tar.gz"),
     "fleet": ("v1.1.0", "ghayl-fleet-v1.1.0.zip"),
     "pilot": ("v1.1.0", "ghayl-pilot-1.1.0-source.zip"),
-    "frames": ("v1.1.0", "Ghayl-Frames-1.1.0.zip"),
+    "frames": ("v1.2.0", "Ghayl-Frames-1.2.0.zip"),
 }
 # Identifier, goal, purpose in each language, local SVG icon.
 PRODUCTS = [
@@ -71,11 +71,11 @@ PRODUCTS = [
 def destinations(key, lang):
     """Keep demo, distribution, setup and repository routes together for each channel."""
     if key == "frames":
-        site = "https://github.com/GhaylStack/GhaylStack.github.io"
+        site = "https://github.com/GhaylStack/ghayl-frames"
         version, filename = RELEASES[key]
         return (f"/frames/?lang={lang}", f"/frames/Ghayl-Frames.html?lang={lang}",
-                f"{site}/releases/download/frames-{version}/{filename}",
-                f"{site}/blob/main/frames/docs/{lang}.md", f"{site}/tree/main/frames")
+                f"{site}/releases/download/{version}/{filename}",
+                f"/frames/docs/{lang}/", site)
     repo = "ghaylstack" if key == "stack" else "ghayl-" + key
     github = "https://github.com/GhaylStack/" + repo
     if key in RELEASES:

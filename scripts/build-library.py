@@ -10,13 +10,14 @@ for lang in ('en', 'ar'):
     other = t('ar', 'en')
     direction = t('ltr','rtl')
     title = t('Guide library','مكتبة الأدلة')
-    prompt = t('Search across three handbooks','ابحث في أدلة المنتجات الثلاثة')
+    prompt = t('Search across four handbooks','ابحث في أدلة المنتجات الأربعة')
     examples = [
         ('stack', t('Approvals','الموافقات')),
         ('ai', t('Citations','الاستشهادات')),
         ('fleet', t('Maintenance','الصيانة')),
+        ('frames', t('Recover drafts','استعادة المسودات')),
     ]
-    names = {'all':t('All guides','كل الأدلة'), 'stack':'GhaylStack','ai':'Ghayl AI','fleet':'Ghayl Fleet'}
+    names = {'all':t('All guides','كل الأدلة'), 'stack':'GhaylStack','ai':'Ghayl AI','fleet':'Ghayl Fleet','frames':'Ghayl Frames'}
     samples = ''.join(f'<button data-sample="{app}">{label}</button>' for app,label in examples)
     tabs = ''.join(f'<button data-id="{key}" aria-pressed="{str(key=="all").lower()}"><bdi>{label}</bdi><span></span></button>' for key,label in names.items())
     root = 'https://ghaylstack.github.io/library/'
@@ -26,7 +27,7 @@ for lang in ('en', 'ar'):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · GhaylStack</title>
-<meta name="description" content="{escape(prompt)} · GhaylStack, Ghayl AI, Ghayl Fleet">
+<meta name="description" content="{escape(prompt)} · GhaylStack, Ghayl AI, Ghayl Fleet, Ghayl Frames">
 <link rel="canonical" href="{root}{lang}/">
 <link rel="alternate" hreflang="{other}" href="{root}{other}/">
 <link rel="stylesheet" href="/type.css">
@@ -75,6 +76,7 @@ for lang in ('en', 'ar'):
 <a href="/docs/{lang}/">GhaylStack</a>
 <a href="/ghayl-ai/docs/{lang}/">Ghayl AI</a>
 <a href="/ghayl-fleet/docs/{lang}/">Ghayl Fleet</a>
+<a href="/frames/docs/{lang}/">Ghayl Frames</a>
 </footer>
 </body></html>
 """

@@ -1,5 +1,7 @@
 # GhaylStack · غَيْل
 
+[العربية](README.ar.md) · [Contributing](CONTRIBUTING.md)
+
 [الموقع العربي](https://ghaylstack.github.io/?lang=ar) · [English website](https://ghaylstack.github.io/?lang=en) · [التوثيق العربي](https://ghaylstack.github.io/docs/ar/) · [English documentation](https://ghaylstack.github.io/docs/en/) · [Platform source](https://github.com/GhaylStack/ghaylstack)
 
 [جرّب غيل](https://ghaylstack.github.io/demo/?lang=ar) · [Try the browser demo](https://ghaylstack.github.io/demo/?lang=en) · [شرح التشغيل في دقيقة](https://ghaylstack.github.io/start/?lang=ar) · [One-minute setup guide](https://ghaylstack.github.io/start/?lang=en)

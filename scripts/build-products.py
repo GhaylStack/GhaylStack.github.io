@@ -22,7 +22,7 @@ RELEASES = {
     "ai": ("v1.0.0", "ghayl-ai-1.0.0.tar.gz"),
     "fleet": ("v1.1.0", "ghayl-fleet-v1.1.0.zip"),
     "pilot": ("v1.1.0", "ghayl-pilot-1.1.0-source.zip"),
-    "frames": ("v1.0.0", "Ghayl-Frames-1.0.0.zip"),
+    "frames": ("v1.1.0", "Ghayl-Frames-1.1.0.zip"),
 }
 # Identifier, goal, purpose in each language, local SVG icon.
 PRODUCTS = [

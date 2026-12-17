@@ -43,7 +43,7 @@ test('Frames search lands on a real article in the selected language', () => {
   for (const lang of ['en','ar']) {
     const rows = JSON.parse(readFileSync(new URL('../frames/docs/search-' + lang + '.json', import.meta.url)));
     const catalog = prepare({id:'frames',name:'Ghayl Frames',topics:{}},read(rows,'/frames',lang));
-    for (const [term,topic] of [['MP4','export'],['استعادة المسودات','recovery'],['timeline','timeline']]) {
+    for (const [term,topic] of [['MP4','export'],['استعادة المسودات','recovery'],['timeline','timeline'],['keyframes','keyframes'],['trim','tracks'],['قوالب','templates']]) {
       const matches = find(catalog,term,'frames');
       assert.ok(matches.some(item => item.url === '/frames/docs/' + lang + '/' + topic + '/'));
     }

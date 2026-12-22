@@ -21,7 +21,7 @@ RELEASES = {
     "stack": ("v1.1.0", "ghaylstack-1.1.0-source.zip"),
     "ai": ("v1.0.0", "ghayl-ai-1.0.0.tar.gz"),
     "fleet": ("v1.1.0", "ghayl-fleet-v1.1.0.zip"),
-    "pilot": ("v1.1.0", "ghayl-pilot-1.1.0-source.zip"),
+    "pilot": ("v1.2.0", "ghayl-pilot-1.2.0-source.zip"),
     "frames": ("v1.3.0", "Ghayl-Frames-1.3.0.zip"),
 }
 # Identifier, goal, purpose in each language, local SVG icon.

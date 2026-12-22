@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><link rel="icon" href="../brand.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>GhaylStack</title>
+<style>:root{
+ --ink:#eaf6ff;--dim:#aec6d9;--paper:#0c2034;--slot:#112a41;--rule:#25455f;
+ --aqua:#59f2d5;--sky:#96d2ff;--gold:#ffd398;--ring:#fff0ae;
+ color:var(--ink);background:#061323;
+ font:400 17px/1.55 system-ui,"Segoe UI",Arial,sans-serif;
+ color-scheme:dark;overflow-wrap:anywhere;
+}
+:root[lang="ar"]{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.74;font-size:18px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ol,ul,figure,fieldset{margin:0}
+body{min-height:100dvh;background:radial-gradient(ellipse at 70% -10%,#112d46 0,transparent 49rem)}
+button,a,summary{font:inherit;cursor:pointer;touch-action:manipulation}
+button,a{color:inherit}
+button{box-sizing:border-box;background:none;border:0;padding:0;text-align:start;min-height:44px}
+button:disabled{opacity:.55;cursor:default}
+a{text-decoration-color:#43677e;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+[hidden]{display:none!important}
+svg{display:block;max-width:100%}
+bdi{font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid #263e55;background:rgba(5,17,31,.68)}
+.mast,.layout{margin-inline:auto;max-width:1296px;padding-inline:clamp(18px,4.3vw,62px)}
+.mast,.brand,.mode,.crumb,.progress,.step,.value,.pair,footer,.choice,.action{display:flex;align-items:center}
+.mast{gap:24px;min-height:74px}
+.brand{gap:11px;font-size:1.08rem;letter-spacing:-.025em;font-weight:700;line-height:1.24}
+.mode{gap:9px;color:var(--dim);font-size:.86rem;border-inline-start:1px solid var(--rule);padding-inline-start:24px}
+.mode::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px #59f2d548}
+#locale{margin-inline-start:auto;font-size:17px;font-weight:600;min-height:44px;display:grid;align-content:center;border:1px solid #396084;border-radius:12px;padding:7px 21px;color:var(--ink);text-decoration:none}
+#locale[lang="ar"]{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:18px}
+:root[dir=ltr] #locale{margin-left:auto;margin-right:0}
+:root[dir=rtl] #locale{margin-right:auto;margin-left:0}
+.layout{display:grid;grid-template-columns:minmax(220px,294px) minmax(0,1fr);gap:clamp(26px,4.2vw,68px);padding-block:clamp(24px,4vw,60px) 60px}
+.layout>*{min-width:0}
+h1,h2,h3{font-weight:660;line-height:1.24;letter-spacing:-.027em;text-wrap:pretty}
+:root[lang="ar"] :is(h1,h2,h3){line-height:1.47;letter-spacing:0}
+h1{font-size:clamp(1.24rem,2vw,1.47rem)}
+h2{font-size:clamp(1.56rem,2.86vw,2.24rem);margin-block:9px 11px;scroll-margin-top:18px}
+h3{font-size:clamp(1.12rem,1.8vw,1.32rem);margin-bottom:13px}
+.progress{justify-content:space-between;gap:14px;margin-block:21px;color:var(--dim);font-size:.85rem}
+.rail{height:5px;border-radius:6px;background:#1f3b50;flex:1;min-width:48px}
+.rail i{display:block;background:var(--aqua);height:100%;border-radius:6px}
+nav{display:grid;gap:6px}
+.step{gap:12px;color:var(--dim);padding:13px 12px;border:1px solid transparent;border-radius:14px;font-size:.94rem;line-height:1.4;width:100%}
+.step[aria-current="step"]{color:#f0fffc;background:linear-gradient(105deg,#103d47,#0a2737);border-color:#24716e}
+.num{flex:none;display:grid;place-content:center;width:30px;height:30px;border:1px solid #43647f;border-radius:50%;font-size:.87rem;font-weight:700;color:#dce8f4;font-variant-numeric:tabular-nums;line-height:1}
+[aria-current="step"] .num,.step.done .num{color:#04202c;background:var(--aqua);border-color:var(--aqua)}
+.step.done:not([aria-current]) .num{background:#123a40;color:var(--aqua);border-color:#397d7d}
+.crumb{gap:18px;justify-content:space-between;min-height:40px}
+#chapter,#reset{font-weight:600;font-size:.87rem}
+#chapter{color:var(--aqua)}
+#reset{color:#bed4e8;text-decoration:underline;text-decoration-color:#43677e;text-underline-offset:4px;padding:5px 1px}
+#setup{font-size:1.02rem;line-height:1.59;max-width:74ch;color:#ccdfec;margin-bottom:22px}
+:root[lang="ar"] #setup{line-height:1.72}
+.bench{background:linear-gradient(150deg,#102b44,#091c2e);border:1px solid #284c68;border-radius:22px;box-shadow:0 19px 52px #0001}
+#controls,#result{padding:clamp(14px,2.5vw,26px)}
+#controls{display:grid;gap:14px}
+.field{display:grid;gap:8px;min-width:0}
+.label{font-size:.88rem;color:#c7ddea;font-weight:590}
+.picks{display:flex;gap:7px;flex-wrap:wrap}
+.pick{font-size:.95rem;font-weight:540;line-height:1.36;flex:1 1 auto;display:grid;place-items:center;text-align:center;border:1px solid #385b75;border-radius:11px;padding:9px 15px;color:#daebf7;background:#0a1c2d}
+.pick[aria-pressed="true"]{background:#59efd1;color:#06272d;border-color:#59efd1;font-weight:700}
+#result{display:grid;gap:16px;border-radius:0 0 21px 21px;background:#07182a;border-top:1px solid #294962}
+#result>*{min-width:0}
+.facts{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,143px),1fr))}
+.fact{display:grid;align-content:start;min-width:0;padding:14px 15px;border-radius:13px;background:#102a40;gap:5px}
+.fact span{color:#c0d7e7;font-size:.83rem;font-weight:530}
+.fact strong{font-size:clamp(1.08rem,2.26vw,1.44rem);font-weight:660;line-height:1.3;color:var(--aqua);font-variant-numeric:tabular-nums}
+.fact.warm strong,.warm{color:var(--gold)}
+.fact.muted strong{color:#c2dbea}
+.steps{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.steps>span{background:#143047;color:#c9dff0;padding:11px 14px;border:1px solid #2b4f69;border-radius:11px;flex:1 1 auto;text-align:center}
+.steps>span.hot{color:#cbfff1;background:#123a42;border-color:#3b9c96}
+.steps>span.alert{color:#ffe2bd;background:#3e2e28;border-color:#805b41}
+.note{display:block;color:var(--dim);font-size:.92rem;line-height:1.57}
+.ledger{display:grid;gap:0;border-block:1px solid #25415a}
+.pair{gap:18px;justify-content:space-between;padding-block:10px}
+.pair+.pair{border-top:1px solid #1b344b}
+.pair>span{color:#c4d7e7;min-width:min(29%,118px)}
+.pair>strong{text-align:end;font-weight:610;line-height:1.5;min-width:min(28%,98px)}
+.track{display:grid;gap:7px;font-size:.91rem}
+.track .value{gap:16px;justify-content:space-between}
+.value>span{color:#bdd6e7}
+.value>strong{text-align:end;font-weight:600}
+.slot{height:13px;border-radius:8px;background:#1a3952;position:relative;direction:ltr}
+.block{position:absolute;inset-block:0;border-radius:5px;background:var(--aqua);border-inline-end:1px solid #092335}
+.block.alt{background:var(--sky)}
+.block.amber{background:#ffc580}
+.index{width:2px;background:white;position:absolute;inset-block:-5px;box-shadow:0 0 0 1px #0b233a88}
+.still{height:112px;position:relative;border-radius:13px;background-color:#0f3950;background-image:linear-gradient(#4daacf23 1px,transparent 1px),linear-gradient(90deg,#4daacf23 1px,transparent 1px);background-size:25px 25px;display:grid;place-content:center;isolation:isolate}
+.still:before{content:"";position:absolute;inset:9px;border-radius:9px;border:1px dashed #94d4ed88}
+.still:after{content:"";position:absolute;inset:0 50%;width:1px;background:#80cadd50}
+.still span{background:#c5fcf2;color:#072731;font-size:1rem;font-weight:670;padding:6px 11px;border-radius:8px;position:absolute;top:50%;transform:translate(-50%,-50%);z-index:1;max-width:43%;text-align:center}
+.test{margin-block:28px 20px}
+#answers{display:grid;gap:8px}
+.choice{padding:11px 15px;gap:14px;line-height:1.46;border:1px solid #2b4861;border-radius:13px;background:#0b1e31;min-height:53px}
+.choice .num{width:27px;height:27px;background:#142f45;font-size:.85rem;color:#c6dbeb}
+.choice[data-verdict="right"]{border-color:#49c5aa;background:#0b3038}
+.choice[data-verdict="right"] .num{background:var(--aqua);border-color:var(--aqua);color:#082927}
+.choice[data-verdict="wrong"]{border-color:#bd8657;background:#2d2728}
+.choice[data-verdict="wrong"] .num{background:#553b29;border-color:#915f42;color:#ffdcaf}
+#message:not(:empty),#finish{border-inline-start:3px solid var(--aqua);background:#0c2a34;padding:14px 18px;margin-block:15px 0;border-radius:0 10px 10px 0;color:#d4edee}
+[dir="rtl"] #message:not(:empty),[dir="rtl"] #finish{border-radius:10px 0 0 10px}
+#message[data-verdict="wrong"]{border-color:#edb37e;background:#282329;color:#fae3cf}
+#message strong{display:block;color:var(--aqua)}
+#message[data-verdict="wrong"] strong{color:var(--gold)}
+footer{gap:10px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--rule)}
+footer a{margin-inline-end:auto;color:#a9e8ed;width:fit-content;min-height:44px;display:flex;align-items:center}
+footer button,#finish button{padding:10px 19px;border-radius:12px;font-size:.96rem;font-weight:600;text-align:center;border:1px solid #39607a}
+#next,#finish button{background:var(--aqua);color:#08252b;border-color:var(--aqua)}
+#finish button{margin-top:12px}
+#notes{margin-top:16px;color:var(--dim);font-size:.88rem}
+#notes summary{width:fit-content;min-height:44px;line-height:1.6;padding-block:9px;color:#bcd5e8}
+#explain{max-width:68ch}
+@media(hover:hover){
+ button:not(:disabled):hover,#locale:hover{border-color:var(--sky);box-shadow:0 0 0 1px #b8e3ff21}
+ .step:hover{color:#fff}
+ a:hover{color:white}
+}
+@media(max-width:930px){
+ .layout{grid-template-columns:1fr;gap:18px;max-width:760px}
+ .mast{max-width:760px}
+ h1{font-size:1.16rem}
+ .course{display:flex;align-items:center;gap:12px;justify-content:space-between}
+ .progress{margin:0;flex:none;flex-direction:column;align-items:stretch;gap:4px}
+ .rail{flex:none}
+ nav{margin-top:13px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+ .step{font-size:.88rem;padding:9px;line-height:1.32}
+ .step .num{width:25px;height:25px}
+ .step:not([aria-current]){background:#0b1f32}
+}
+@media(max-width:580px){
+ :root{font-size:16px}
+ :root[lang="ar"]{font-size:17px}
+ .mast,.layout{padding-inline:16px}
+ .mast{gap:8px;min-height:65px}
+ .mode{display:none}
+ #locale{padding-inline:13px}
+ .layout{padding-block:21px 34px;gap:13px}
+ .brand{font-size:1rem}
+ .course{display:block}
+ .progress{gap:12px;align-items:center;flex-direction:row;margin-top:10px}
+ .rail{flex:1}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .step{font-size:.82rem;padding:9px 8px;gap:7px}
+ .step .num{width:21px;height:21px;font-size:.78rem}
+ .crumb{min-height:38px}
+ h2{margin-top:6px;font-size:1.49rem}
+ #setup{font-size:1rem;margin-bottom:17px}
+ .pick{padding-inline:11px}
+ .picks{gap:6px}
+ .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,122px),1fr))}
+ .fact{padding:10px 12px}
+ .pair{gap:10px;font-size:.96rem}
+ .choice{gap:10px;padding:11px 12px}
+ .test{margin-block:22px 16px}
+ footer{padding-top:9px}
+ footer a{flex-basis:100%}
+ footer button{flex:1}
+}
+@media(max-width:365px){
+ .mast,.layout{padding-inline:12px}
+ .bench{border-radius:16px}
+ #controls,#result{padding:12px}
+ .step{line-height:1.43}
+ .brand{gap:6px}
+ .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,114px),1fr))}
+}
+@media(forced-colors:active){
+ button{border:1px solid ButtonText}
+ [aria-pressed="true"],[aria-current="step"]{outline:2px solid Highlight;outline-offset:-4px}
+ .block,.slot,.rail,.rail i{forced-color-adjust:none}
+}
+@media print{
+ :root,:root[lang="ar"]{color-scheme:light;font-size:12pt}
+ *{background:#fff!important;color:#111!important;box-shadow:none!important}
+ nav,footer,#locale,#reset,.mode,.rail,#notes{display:none}
+ .layout,.mast{display:block;padding:1em}
+ .choice,#message,.bench{break-inside:avoid}
+ .pick[aria-pressed="true"]{border:2px solid #111}
+ .pick[aria-pressed="false"]{display:none}
+}
+
+.returnbar{width:min(1240px,97vw);margin-inline:auto;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;font-weight:600}
+.returnbar a{color:#85efdf;text-decoration:none}.returnbar a:hover{text-decoration:underline}
+main .returnbar{width:100%}@media(max-width:460px){.returnbar{font-size:14px;gap:6px;flex-wrap:wrap}}
+#page:after{inset:0;transform:none;height:auto;width:auto;border:none;border-radius:0;box-shadow:none;background:radial-gradient(ellipse 520px 410px at 85% -190px,transparent 99%,#53d9d425 99.25%,transparent 99.6%)}
+</style>
+</head>
+<body><nav class="returnbar" aria-label="GhaylStack"><a lang="en" href="../index.html#app-pilot">← GhaylStack Learn</a><a href="../ar/index.html#app-pilot" lang="ar" dir="rtl">العودة إلى التمارين ←</a></nav>
+<header>
+  <div class="mast">
+    <div class="brand"><img src="../brand.svg" width="30" height="32" alt=""><bdi id="product" lang="en" dir="ltr"></bdi></div>
+    <span class="mode" id="mode"></span>
+    <a id="locale" href="#ar" lang="ar" dir="rtl">العربية</a>
+  </div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="course">
+      <h1 id="course"></h1>
+      <div class="progress"><span id="score"></span><span class="rail" aria-hidden="true"><i id="bar"></i></span></div>
+    </div>
+    <nav id="chapters"></nav>
+  </aside>
+  <main id="area">
+    <div class="crumb">
+      <span id="chapter"></span><button id="reset" type="button"></button>
+    </div>
+    <h2 id="headline" tabindex="-1"></h2>
+    <p id="setup"></p>
+    <section class="bench" id="bench">
+      <div id="controls"></div>
+      <div id="result" role="status" aria-atomic="true"></div>
+    </section>
+    <section class="test" aria-labelledby="query">
+      <h3 id="query"></h3>
+      <div id="answers"></div>
+      <div id="message" role="status" aria-atomic="true"></div>
+    </section>
+    <footer>
+      <a id="guide" target="_blank" rel="noopener noreferrer"></a>
+      <button type="button" id="previous"></button>
+      <button type="button" id="next"></button>
+    </footer>
+    <details id="notes"><summary id="notice"></summary><p id="explain"></p></details>
+    <section id="finish" hidden tabindex="-1"></section>
+  </main>
+</div>
+<script>'use strict';
+const lesson={"id":"pilot-integration","project":"Ghayl Pilot","title":"Do Pilot’s Dashboard Parser and MCP Agree? | Ghayl Pilot","title_ar":"هل تتطابق معاينة الأوامر في وحدة لوحة بايلوت وأدوات MCP؟","chapters":[{"topic_order":6,"en":"Check the dashboard files","ar":"فحص ملفّات لوحة التحكّم","cue":1,"entry":0},{"topic_order":7,"en":"Compare the read-only results","ar":"مقارنة نتائج القراءة فقط","cue":12,"entry":1},{"topic_order":8,"en":"Where the preview stops","ar":"حدود المعاينة","cue":21,"entry":2},{"topic_order":9,"en":"Which features need a model?","ar":"أيّ الميزات تتطلّب نموذجًا؟","cue":25,"entry":3}],"links":[{"en":"https://ghaylstack.github.io/ghayl-pilot/docs/en/#dashboard","ar":"https://ghaylstack.github.io/ghayl-pilot/docs/ar/#dashboard"},{"en":"https://ghaylstack.github.io/ghayl-pilot/docs/en/#mcp","ar":"https://ghaylstack.github.io/ghayl-pilot/docs/ar/#mcp"},{"en":"https://ghaylstack.github.io/ghayl-pilot/docs/en/#control","ar":"https://ghaylstack.github.io/ghayl-pilot/docs/ar/#control"},{"en":"https://ghaylstack.github.io/ghayl-pilot/docs/en/#models","ar":"https://ghaylstack.github.io/ghayl-pilot/docs/ar/#models"}]};
+let locale=location.hash.toLowerCase()==='#ar'?'ar':'en';
+const $=id=>document.getElementById(id);
+const T=(en,ar)=>locale==='ar'?ar:en;
+const tr=value=>{
+ const pieces=String(value).split('|');
+ return pieces.length===2?T(pieces[0],pieces[1]):String(value);
+};
+const esc=value=>tr(value).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const text=(id,s)=>$(id).textContent=tr(s);
+const format=(n,d=2)=>new Intl.NumberFormat(T('en','ar-u-nu-arab'),{maximumFractionDigits:d,useGrouping:false}).format(n);
+const percent=x=>T(format(x)+'%',format(x)+'٪');
+const sec=x=>T(format(x)+' s',format(x)+' ث');
+const interval=(a,b)=>T(sec(a)+' → '+sec(b),'من '+sec(a)+' إلى '+sec(b));
+const block=(start,w,style='')=>[start,w,style];
+const safeP=v=>Number.isFinite(v)?Math.max(0,Math.min(v*100,100)):0;
+const facts=(...a)=>'<div class="facts">'+a.map(([label,value,style=''])=>'<div class="fact '+style+'"><span>'+esc(label)+'</span><strong><bdi>'+esc(value)+'</bdi></strong></div>').join('')+'</div>';
+const ledger=(...rows)=>'<div class="ledger">'+rows.map(([key,value])=>'<div class="pair"><span><bdi>'+esc(key)+'</bdi></span><strong><bdi>'+esc(value)+'</bdi></strong></div>').join('')+'</div>';
+const steps=(items,hot=-1,alert=-1)=>'<div class="steps">'+items.map((item,i)=>'<span class="'+(i===hot?'hot':i===alert?'alert':'')+'"><bdi>'+esc(item)+'</bdi></span>').join('')+'</div>';
+const track=(label,value,blocks,cursor=null)=>'<div class="track"><div class="value"><span>'+esc(label)+'</span><strong><bdi>'+esc(value)+'</bdi></strong></div><div class="slot" aria-hidden="true">'+blocks.map(([x,w,style])=>'<i class="block '+(style||'')+'" style="left:'+safeP(x)+'%;width:'+Math.min(safeP(w),100-safeP(x))+'%"></i>').join('')+(cursor===null?'':'<i class="index" style="left:'+safeP(cursor)+'%"></i>')+'</div></div>';
+const note=t=>'<p class="note">'+esc(t)+'</p>';
+const still=(title,x=50,scale=100)=>'<div class="still" dir="ltr" role="img" aria-label="'+esc(title?T('Text at '+x+' percent','العنوان عند '+percent(x)):'Video covers the title|الفيديو يغطّي العنوان')+'" style="background-size:'+scale*.25+'px '+scale*.25+'px">'+(title?'<span dir="auto" style="left:'+x+'%">'+esc(title)+'</span>':'')+'</div>';
+const field=(label,values,start=0)=>({label,values,start});
+const lab=(title,setup,fields,model)=>({title,setup,fields,model});
+const answer=(screen,question,key,...options)=>({screen,question,key,options});
+const chapters=[
+lab('Read an installation check|اقرأ نتيجة فحص التثبيت',
+'The lesson tested Pilot 1.2 with copies of five required GhaylStack 1.1 dashboard files. Compare the three recorded checkpoints.|اختبر الدرس بايلوت ١٫٢ على نسخ من خمسة ملفات مطلوبة للوحة GhaylStack ١٫١. قارن مراحل الفحص الثلاث المسجّلة.',
+[field('Checkpoint|المرحلة',['First check|الفحص الأول','Install on copies|التثبيت على النُسخ','Repeat check|إعادة الفحص'])],
+([i])=>answer(
+ steps(['Plan|تخطيط','Write|كتابة','Check again|فحص جديد'],i)+
+ facts(['Input files|ملفات الإدخال',format(5)],['Files written in this step|ملفات كُتبت في هذه الخطوة',format(i===1?10:0)],['Proposed changes|تغييرات مقترحة',i===1?'—':format(i===0?10:0)])+
+ note('These are measurements from an isolated test. This exercise performs no installation or sign-in.|هذه قياسات من اختبار معزول. لا يثبّت التمرين أيّ مكوّن ولا يسجّل الدخول.'),
+ 'What can you conclude from this checkpoint alone?|ما الذي يمكنك استنتاجه من هذه المرحلة وحدها؟',i,
+ ['Ten changes are planned|هناك عشرة تغييرات متوقّعة',i===0?'The first check identified ten changes and wrote no files.|حدّد الفحص الأول عشرة تغييرات من دون كتابة أيّ ملف.':i===1?'This stage shows writes already completed.|تُظهر هذه المرحلة عمليات كتابة اكتملت بالفعل.':'The repeat check found no further changes.|لم يجد الفحص المتكرّر تغييرات إضافية.'],
+ ['Ten files were written in this step|كُتبت عشرة ملفات في هذه الخطوة',i===1?'The installer wrote ten files on the copied setup. Dashboard access requires a separate permission check.|كتب المثبّت عشرة ملفات في النسخة التجريبية. يحتاج الوصول إلى اللوحة فحص صلاحية مستقلًا.':'A check reports differences without writing files.|الفحص يعرض الفروق من دون كتابة ملفات.'],
+ ['A repeat check proposes no changes|لم يقترح الفحص المتكرّر أيّ تغيير',i===2?'No further changes were proposed. This says nothing about whether a user can open the dashboard.|لم تُقترح تغييرات أخرى. لا يثبت ذلك إمكان دخول مستخدم إلى اللوحة.':'Use the repeat check to see what remains.|افحص المرحلة الأخيرة لمعرفة إن كانت هناك تغييرات متبقّية.'])),
+lab('Compare two read-only results|قارن نتيجتين للقراءة فقط',
+'The installed dashboard parser and a read-only MCP client both received Next tab. Add a second line and compare the resulting plans.|تلقّى محلّل أوامر اللوحة وعميل MCP للقراءة فقط أمر التبويب التالي. أضف سطرًا ثانيًا وقارن الخطتين.',
+[field('Second line|السطر الثاني',['Zoom in|تكبير','Make tea|اصنع الشاي','Zoom out|تصغير'])],
+([i])=>{
+ const token=['in','—','out'][i];
+ const value=i===1?'Line 2 · no steps|السطر ٢ · لا خطوات':'tab / next · zoom / '+token;
+ return answer(
+  ledger(['Dashboard parser|محلّل اللوحة',value],['MCP · pilot_plan',value])+
+  facts(['Accepted steps|الخطوات المقبولة',format(i===1?0:2)],['Execution|التنفيذ','Off|متوقّف'])+
+  note(i===2?'Zoom out extends the recorded test using the guide’s direction rule.|التصغير تمرين إضافي على قاعدة الاتجاه الواردة في الدليل.':'These sample outputs follow the two readers checked in the lesson.|تتبع هذه العيّنات مخرجات المحلّلين اللذين اختبرهما الدرس.'),
+  'Which plan should an observer report?|أيّ خطة تنقلها إلى المراجع؟',i,
+  ['Next tab followed by zoom in|انتقال إلى التالي ثم تكبير',i===0?'Both results begin with the same tab action. The next action has direction in.|تبدأ النتيجتان بأمر التبويب نفسه، ثم يأتي أمر التكبير.':i===1?'The unsupported line blocks the entire plan.|السطر غير المدعوم يوقف الخطة كلها.':'The second direction is out, which decreases zoom.|اتجاه الخطوة الثانية هو التصغير.'],
+  ['An empty plan from both readers|خطة فارغة من المحلّلين',i===1?'Both flag line two. The valid first line is withheld as well.|يشير المحلّلان إلى السطر الثاني، ولا تُعاد الخطوة الأولى الصالحة بمفردها.':'Both lines are supported. Two steps appear in each preview.|السطران مدعومان. تظهر خطوتان في كل معاينة.'],
+  ['Next tab followed by zoom out|انتقال إلى التالي ثم تصغير',i===2?'Only the zoom direction changes. The order and the tab direction stay the same.|يتغيّر اتجاه التكبير فقط. يبقى الترتيب واتجاه الانتقال كما هما.':i===1?'There is no zoom step when the plan is empty.|لا توجد خطوة لتغيير التكبير في الخطة الفارغة.':'The selected command increases the zoom.|الأمر المحدّد يزيد مستوى التكبير.']);
+}),
+lab('Identify the boundary of a preview|حدّد حدود المعاينة',
+'The lesson queried the read-only capabilities and kept desktop control off. Inspect the meaning of each capability flag.|راجع الدرس القدرات المتاحة للقراءة فقط وأبقى التحكّم بالجهاز متوقّفًا. افحص معنى كل قيمة.',
+[field('Capability in the response|الخاصية في النتيجة',['canExecute','screenAccess','microphoneAccess'])],
+([i])=>answer(
+ ledger(['Selected field|الحقل المحدّد',['canExecute','screenAccess','microphoneAccess'][i]],['Recorded value|القيمة المسجّلة','false'],['Mode|الوضع','Preview|معاينة'])+
+ note('A preview describes a proposed action. A review and a decision to execute are separate steps in the experimental feature.|تصف المعاينة إجراءً مقترحًا. في الميزة التجريبية تُفصل مراجعة الإجراء عن قرار تنفيذه.'),
+ 'What restriction does this field describe directly?|أيّ قيد يصفه هذا الحقل مباشرة؟',i,
+ ...['No command execution|لا تنفيذ للأوامر','No screen access|لا وصول إلى الشاشة','No microphone access|لا وصول إلى الميكروفون'].map((x,n)=>[x,n===i?
+  ['The preview cannot execute a desktop action.|لا تستطيع المعاينة تنفيذ إجراء على الجهاز.','The client cannot inspect your screen through this tool.|لا يستطيع العميل قراءة شاشتك عبر هذه الأداة.','The tool cannot listen to the microphone.|لا تستطيع الأداة الاستماع إلى الميكروفون.'][n]:
+   T('That restriction is represented by '+['canExecute','screenAccess','microphoneAccess'][n]+'. Check the selected field name.',
+   'يعبّر الحقل '+['canExecute','screenAccess','microphoneAccess'][n]+' عن هذا القيد. راجِع اسم الحقل المختار.')]))),
+lab('Choose a service for the task|حدّد الخدمة المناسبة للمهمة',
+'The typed commands work with the local parser. Compare three optional tasks from the guide without supplying any media.|تعمل الأوامر المكتوبة بالمحلّل المحلي. قارن ثلاث مهام اختيارية يشرحها الدليل من دون إدخال وسائط.',
+[field('Optional task|المهمة الاختيارية',['Transcribe speech|تفريغ الكلام','Explain an image|شرح صورة','Suggest a plan|اقتراح خطة'])],
+([i])=>answer(
+ steps(['Typed steps · local|أوامر مكتوبة · محلية','Optional feature|ميزة اختيارية','Your review|مراجعتك'],1)+
+ ledger(['Sample input|نوع العيّنة',['Voice recording|تسجيل صوتي','Selected picture|صورة مختارة','Written goal|هدف مكتوب'][i]],['Desired output|الناتج المطلوب',['Transcript|نصّ مفرّغ','Image guidance|شرح محتوى الصورة','Suggested steps|خطوات مقترحة'][i]])+
+ note('This worksheet uses no service, uploads no file and requests no device permission.|لا يتصل التمرين بخدمة ولا يرفع ملفًا ولا يطلب إذنًا للجهاز.'),
+ 'Which additional component fits this request?|أيّ مكوّن إضافي يناسب هذا الطلب؟',i,
+ ...['A Whisper speech service|خدمة Whisper للتعرّف على الكلام','A vision model|نموذج للرؤية','A planning model|نموذج للتخطيط'].map((x,n)=>[x,n===i?
+  ['Whisper converts recorded speech to text. Check the transcript before previewing it.|تحوّل خدمة Whisper الكلام المسجّل إلى نصّ. راجع النصّ قبل معاينته.','A vision model reads a picture the user selects. Its result is guidance.|يقرأ نموذج الرؤية صورة يختارها المستخدم ويقدّم شرحًا لها.','The planning model proposes steps for a stated goal. Review each before use.|يقترح نموذج التخطيط خطوات لهدف مكتوب. راجع كل خطوة قبل استخدامها.'][n]:
+  ['A speech service expects audio and produces text.|تستقبل خدمة الكلام صوتًا وتنتج نصًّا.','A vision model works from the selected image.|يعتمد نموذج الرؤية على الصورة المختارة.','A planning model proposes a list of commands from a goal.|يقترح نموذج التخطيط قائمة أوامر انطلاقًا من هدف.'][n]])))
+
+
+];
+let current=0;
+const fresh=c=>({selected:c.fields.map(f=>f.start),chosen:null,solved:false});
+const states=chapters.map(fresh);
+const two=n=>String(n).padStart(2,'0');
+function buttons(area,n,cls,fn){
+ let root=$(area);
+ root.replaceChildren();
+ for(let i=0;i<n;i++){
+   const btn=document.createElement('button');
+   btn.type='button';btn.className=cls;btn.dataset.index=String(i);
+   btn.addEventListener('click',()=>fn(i));
+   root.append(btn);
+ }
+}
+function updateProgress(){
+ const done=states.filter(s=>s.solved).length;
+ text('score',T(done+' of '+chapters.length+' solved', 'تم حل '+format(done)+' من '+format(chapters.length)));
+ $('bar').style.width=(100*done/chapters.length)+'%';
+ for(const [i,btn]of Array.from($('chapters').children).entries()){
+   const label=lesson.chapters[i][locale];
+   const solved=states[i].solved;
+   btn.innerHTML='<span aria-hidden="true" class="num">'+(solved?'✓':format(i+1))+'</span><span>'+esc(label)+'</span>';
+   btn.setAttribute('aria-label',format(i+1)+' · '+label+(solved?T(' · solved',' · مكتمل'):''));
+   btn.classList.toggle('done',solved);
+   if(i===current)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
+ }
+}
+function drawFeedback(){
+ const state=states[current];
+ const problem=chapters[current].model(state.selected);
+ const output=$('message');
+ output.replaceChildren();delete output.dataset.verdict;
+ for(const[i,btn]of Array.from($('answers').children).entries()){
+   const selected=state.chosen===i;
+   btn.setAttribute('aria-pressed',String(selected));
+   if(selected)btn.dataset.verdict=i===problem.key?'right':'wrong';else delete btn.dataset.verdict;
+   btn.innerHTML='<span class="num" aria-hidden="true">'+(selected?(i===problem.key?'✓':'×'):T('ABC'[i],'أبج'[i]))+'</span><span>'+esc(problem.options[i][0])+'</span>';
+ }
+ if(state.chosen!==null){
+  const win=state.chosen===problem.key;
+  output.dataset.verdict=win?'right':'wrong';
+  output.innerHTML='<strong>'+esc(win?'Correct|إجابة صحيحة':'Look again|راجِع اختيارك')+'</strong>'+esc(problem.options[state.chosen][1]);
+  state.solved=state.solved||win;
+ }
+ updateProgress();
+}
+function change(i,k){
+ let s=states[current];
+ if(s.selected[i]===k)return;
+ s.selected[i]=k;s.chosen=null;
+ $('finish').hidden=true;
+ updateModel();
+}
+function updateModel(){
+ const s=states[current];
+ const p=chapters[current].model(s.selected);
+ for(const [i,field]of Array.from($('controls').children).entries()){
+  for(const[j,btn]of Array.from(field.querySelectorAll('button')).entries()){
+   btn.setAttribute('aria-pressed',String(s.selected[i]===j));
+  }
+ }
+ $('result').innerHTML=p.screen;
+ text('query',p.question);
+ drawFeedback();
+}
+function choose(i){
+ states[current].chosen=i;
+ $('finish').hidden=true;
+ drawFeedback();
+ const receipt=$('message');
+ if(receipt.getBoundingClientRect().bottom>innerHeight)receipt.scrollIntoView({block:'nearest'});
+}
+function openChapter(index,move=false){
+ current=index;
+ const step=chapters[index];
+ const item=lesson.chapters[index];
+ $('guide').href=lesson.links[index][locale];
+ text('chapter',T('Chapter '+(index+1)+' of '+chapters.length, 'الفصل '+format(index+1)+' من '+format(chapters.length)));
+ text('headline',step.title);
+ text('setup',step.setup);
+ $('finish').hidden=true;
+ $('previous').disabled=index===0;
+ text('next',index===chapters.length-1?'Review progress|راجع التقدّم':'Next chapter|الفصل التالي');
+ $('controls').replaceChildren();
+ for(const [i,f]of step.fields.entries()){
+  let group=document.createElement('div');
+  group.className='field';group.role='group';group.setAttribute('aria-labelledby','label'+i);
+  group.innerHTML='<span class="label" id="label'+i+'">'+esc(f.label)+'</span><div class="picks" id="set'+i+'"></div>';
+  $('controls').appendChild(group);
+  buttons('set'+i,f.values.length,'pick',k=>change(i,k));
+  Array.from($('set'+i).children).forEach((btn,n)=>{btn.textContent=tr(f.values[n])});
+ }
+ buttons('answers',3,'choice',choose);
+ updateModel();
+ if(move){
+  $('headline').focus({preventScroll:true});
+  $('area').scrollIntoView({block:'start'});
+ }
+}
+function review(){
+ const left=states.filter(x=>!x.solved).length;
+ const area=$('finish');
+ const ok=left===0;
+ const copy=ok?T('You solved each chapter at least once. Try changing the sample inputs and see which decisions change.','حللت كل فصل مرة على الأقل. غيّر بيانات الأمثلة ولاحظ أيّ القرارات يتغيّر.'):T('Unsolved chapters remaining · '+left, 'الفصول التي لم تُحلّ بعد · '+format(left));
+ area.innerHTML='<h3>'+esc(ok?'All chapters solved|أكملت الفصول كلها':'Continue practising|تابع التدريب')+'</h3><p>'+esc(copy)+'</p><button type="button" id="continue">'+esc(ok?'Revisit chapter one|عُد إلى الفصل الأول':'Go to the first unsolved chapter|انتقل إلى أول فصل لم تحلّه')+'</button>';
+ area.hidden=false;
+ $('continue').onclick=()=>openChapter(ok?0:states.findIndex(s=>!s.solved),true);
+ area.focus({preventScroll:true});
+ area.scrollIntoView({block:'nearest'});
+}
+function paint(){
+ const title=locale==='ar'?lesson.title_ar:lesson.title;
+ document.documentElement.lang=locale;
+ document.documentElement.dir=T('ltr','rtl');
+ document.title=title;
+ text('course',title.replace(/ \| Ghayl.+$/,''));
+ text('product',lesson.project);
+ text('mode','Offline practice|تمرين دون اتصال');
+ text('locale','العربية|English');
+ $('locale').lang=T('ar','en');$('locale').dir=T('rtl','ltr');
+ $('locale').href=T('#ar','#en');
+ text('previous','Back|السابق');
+ text('guide','Project guide ↗|دليل المشروع ↗');
+ text('reset','Reset chapter|إعادة ضبط الفصل');
+ text('notice','About this exercise|عن هذا التمرين');
+ text('explain','This local exercise uses sample data. It changes no project files or accounts. Your choices last until you reload the page. The project guide opens online.|يستخدم هذا التمرين المحلي بيانات تجريبية. لا يغيّر ملفات المشاريع أو الحسابات. تبقى اختياراتك حتى تعيد تحميل الصفحة. يتطلّب فتح دليل المشروع اتصالًا بالإنترنت.');
+ $('chapters').setAttribute('aria-label',T('Chapters','الفصول'));
+ $('bench').setAttribute('aria-label',T('Explore the sample','جرّب بيانات المثال'));
+ buttons('chapters',chapters.length,'step',i=>openChapter(i,true));
+ openChapter(current);
+}
+$('reset').addEventListener('click',()=>{
+ const done=states[current].solved;
+ states[current]=fresh(chapters[current]);
+ states[current].solved=done;
+ openChapter(current);
+});
+$('next').addEventListener('click',()=>{
+ if(current<chapters.length-1)openChapter(current+1,true);
+ else review();
+});
+$('previous').addEventListener('click',()=>openChapter(Math.max(0,current-1),true));
+addEventListener('hashchange',()=>{
+ locale=location.hash.toLowerCase()==='#ar'?'ar':'en';
+ paint();
+});
+paint();
+
+</script>
+</body>
+</html>

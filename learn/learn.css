@@ -20,3 +20,7 @@ html[dir=rtl] .glow{background:radial-gradient(ellipse at 14% 28%,#09394b 0,tran
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .response{padding-bottom:16px}#demo-lang{font-weight:590;color:var(--sea);width:fit-content;text-decoration:underline;text-underline-offset:4px;font-size:.95rem}.test-controls button[data-ok=false][aria-pressed=true]{color:#fff3d4}.code code,.terminal{font-variant-ligatures:none}html[dir=rtl] .work svg{transform:scaleX(-1)}.activity>p{overflow-wrap:anywhere}
+
+.followlab{font-size:.93rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-block:1px 27px;color:#b6d0dc}
+.followlab b{font-weight:520}.followlab a{color:var(--sea);display:inline-flex;align-items:center;gap:8px}.followlab a:hover{text-decoration:underline}
+.followlab svg{flex:none}html[dir=rtl] .followlab svg{transform:scaleX(-1)}

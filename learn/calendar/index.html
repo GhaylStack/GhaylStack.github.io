@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the hidden day off · Learn Codex with GhaylStack</title>
+<meta name="description" content="Six correct handovers hide three broken rows. Review this scheduling exercise with Codex, then test the fix.">
+<meta name="theme-color" content="#081c28">
+<link rel="stylesheet" href="board.css">
+<link rel="icon" href="../brand.svg" type="image/svg+xml">
+<script defer src="schedule.js"></script>
+<script defer src="reference.js"></script>
+<script defer src="board.js"></script>
+</head>
+<body>
+<header><div class="wide"><div class="cluster brand-row"><a class="brand" dir="ltr" href="https://github.com/GhaylStack"><img src="../brand.svg" width="33" height="34" alt="">Ghayl<span>Stack</span></a><a class="lessons" href="https://ghaylstack.github.io/learn/" id="home">Learn Codex</a></div>
+<button id="switch" type="button" lang="ar">العربية</button></div></header>
+<main class="wide">
+ <noscript>Enable JavaScript to run the exercise. فعّل جافاسكربت لتشغيل التمرين.</noscript>
+ <div id="intro">
+ <div><div class="crumb" id="crumb"></div><h1 id="heading"></h1><p id="explain"></p></div>
+ <a class="download" id="files" href="https://github.com/GhaylStack/.github/tree/main/labs/calendar-review" target="_blank" rel="noopener noreferrer"></a>
+ </div>
+ <section id="planner" aria-labelledby="chart-heading">
+  <div class="top"><h2 id="chart-heading"></h2><div class="cluster" role="group" id="source"><button id="exercise"></button><button id="counter"></button></div></div>
+  <div class="bar">
+   <div class="cluster shift-group"><span id="shift"></span><div role="group" id="delays" class="cluster" aria-labelledby="shift"><button id="d0" data-delay="0"></button><button id="d1" data-delay="1"></button><button id="d3" data-delay="3"></button></div></div>
+   <label id="day-label"><input type="checkbox" id="off" checked><span id="day"></span></label>
+  </div>
+  <div id="calendar-box">
+   <table dir="ltr" id="chart"><caption class="sr" id="caption"></caption><thead></thead><tbody></tbody></table>
+  </div>
+  <div class="readout" id="totals">
+   <div class="cluster"><span id="ending" aria-live="polite"></span><span id="current"></span></div>
+   <button type="button" id="reset"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 3v8h8"/></svg><span></span></button>
+  </div>
+ </section>
+ <div class="columns">
+  <section id="predict"><div class="crumb" id="guess-label"></div><h2 id="question"></h2>
+   <div id="answers" class="cluster" role="group" aria-labelledby="question"></div>
+   <div id="note" role="status"></div>
+  </section>
+  <section id="tests"><div class="crumb" id="test-label"></div><h2 id="test-heading"></h2><div class="cluster" id="modes"><button id="weak"></button><button id="strong"></button></div>
+   <div class="results" id="results" role="status"></div>
+  </section>
+ </div>
+ <section id="workshop"><div class="crumb" id="prompt-label"></div><h2 id="prompt-heading"></h2>
+ <div class="prompt-block"><div><p id="prompt"></p><p id="scope"></p></div><div id="commands"><code>node check.cjs finish</code><code>node check.cjs design</code><code>node check.cjs all</code></div></div>
+ <details id="reveal"><summary id="solution"></summary><div id="details"><p id="clue"></p><div class="code" dir="ltr"><code class="old">− const skip = dayOff &amp;&amp; slot &gt; 4;</code><code class="new">+ const skip = dayOff &amp;&amp; slot &gt;= 4;</code></div><p id="after"></p></div></details>
+ </section>
+ <footer><p id="context"></p><p><a href="https://ghaylstack.github.io/ghayl-projects/index.en.html#example" id="original"></a><a href="https://github.com/GhaylStack/ghayl-projects/blob/6212af3c40330050e81af7f7fded03419ffb89fe/site/example.js" id="source-link"></a></p></footer>
+</main>
+</body>
+</html>

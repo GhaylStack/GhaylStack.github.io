@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="../brand.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can You Test This Form Without a Mouse? | Ghayl Studio</title>
+<style>
+*{box-sizing:border-box}
+html{font-family:"Segoe UI",Arial,sans-serif;background:#080f20;color:#f6fafc}
+body{display:grid;place-items:center;min-height:100vh;margin:0}
+#page{width:min(1240px,99vw);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(119deg,#0a2035 43%,#094252 148%);border:1px solid #31516e;border-radius:29px;padding:33px 48px 29px}
+#page:after{content:"";z-index:-1;position:absolute;right:-150px;top:-405px;width:860px;height:620px;border:1px solid #53d9d425;border-radius:52% 70%;transform:rotate(-14deg);box-shadow:0 22px 0 #32e9d10a,0 44px 0 #32e9d107,0 66px 0 #32e9d104}
+#header,#foot,.align{display:flex;align-items:center;gap:14px}
+#header{font-size:27px;font-weight:620;letter-spacing:-.5px}
+img{width:34px;height:auto}
+#kind{font-size:19px;font-weight:650;letter-spacing:2px;text-transform:uppercase;margin-left:auto;color:#59f7d6}
+#title{font-size:49px;line-height:1.13;margin:24px 0 24px;letter-spacing:-1.4px;font-weight:650}
+#content{display:grid;grid-template-columns:683px 1fr;align-items:center;gap:48px;min-height:322px}
+#figure{min-width:0;width:100%}
+svg{display:block;width:100%}
+table{width:100%;border-collapse:collapse}
+.rows,.excerpt{background:#f0f6f9;color:#102d4b;border-radius:19px;padding:12px 23px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:2px solid #d4e2eb;padding:16px 8px;font-size:28px;line-height:1.18;letter-spacing:-.45px}
+.row:last-child{border-bottom:none}
+.row b{font-weight:540;color:#3f586f}
+.row strong{text-align:right;font-weight:650}
+.row.ok strong,.row.ok b{color:#007576}
+.row.bad strong,.row.bad b{color:#aa3d39}
+.row.hot{background:#c4f5ed;border-radius:10px}
+#aside{border-left:3px solid #3ed2c9;padding-left:26px}
+#value{font-size:54px;font-weight:690;line-height:1.08;color:#59f7d6;letter-spacing:-1.4px;text-wrap:balance}
+#note{font-size:29px;color:#d0e2ed;line-height:1.34;margin:18px 0 0;text-wrap:pretty}
+.excerpt{padding:30px 34px;background:#e7f4f7}
+.excerpt small{font-size:18px;letter-spacing:2px;color:#007b81;font-weight:700}
+blockquote{margin:19px 0 27px;font-size:33px;font-weight:550;letter-spacing:-.6px;line-height:1.27}
+.origin{font:20px/1.3 Consolas,monospace;color:#4a6978}
+.code{background:#061424;border:1px solid #326475}
+.code blockquote{font:32px/1.28 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#f6fafc}
+.code .origin,.code small{color:#68e5d9}
+#foot{margin-top:31px;padding-top:23px;border-top:1px solid #28506a}
+#track{width:129px;height:5px;background:#31556e;border-radius:8px}
+#fill{display:block;height:100%;background:#43e4e3;border-radius:8px}
+#number{font:21px/1.2 Consolas,monospace;color:#c1d7e7}
+button{background:transparent;border:1px solid #42617a;font:600 22px/1.2 "Segoe UI",Arial,sans-serif;color:#d0e2ed;border-radius:11px;padding:12px 19px;cursor:pointer}
+button:focus-visible{outline:3px solid #f6fafc;outline-offset:3px}
+#back{margin-left:auto}
+#advance{background:#59f7d6;border-color:#59f7d6;color:#093645}
+button:disabled{opacity:.42;cursor:default}
+@media(max-width:1180px){
+ body{min-height:auto}#page{padding:25px 22px}#content{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+ #title{font-size:38px}#value{font-size:39px}#note{font-size:23px}.row,blockquote{font-size:23px}.origin{font-size:16px}
+}
+@media(max-width:720px){
+ #content{display:flex;flex-direction:column;min-height:0}#title{font-size:29px}#value{font-size:31px}#note{font-size:21px}
+ .row,blockquote{font-size:18px}.row{padding:13px 5px}.rows{padding:6px 10px}.excerpt{padding:18px}
+ #header{font-size:17px}#header img{width:23px}#kind{font-size:11px;letter-spacing:1px}
+ #aside{width:100%;padding-left:17px}#track{display:none}#foot{gap:8px;flex-wrap:wrap}button{font-size:14px;padding:10px}
+ #number{font-size:12px}.origin{font-size:13px}.code blockquote{font-size:19px}
+}
+
+.row b,.row strong{min-width:0;overflow-wrap:anywhere}
+#kind{white-space:normal}
+#alternate{border-color:#59f7d6;color:#59f7d6}
+#foot[data-question="yes"] #advance,#foot[data-question="yes"] #alternate{background:#123e4d;border:1px solid #59f7d6;color:#ddfffc}
+#foot[data-question="yes"] button.picked{background:#572938!important;border-color:#ffa398!important;color:#ffcbc4!important}
+#foot #alternate[hidden]{display:none}
+#foot[data-position="first"] #advance{order:2}
+#foot[data-position="first"] #alternate{order:3}
+#note[aria-live]{font-size:28px}
+.paper{width:100%;display:block;border-radius:16px}
+.bilingual{direction:auto;unicode-bidi:isolate}
+@media(max-width:920px){#foot{flex-wrap:wrap}#foot button{font-size:18px}#track{display:none}#note[aria-live]{font-size:20px}}
+@media(max-width:485px){#foot button{font-size:15px}#foot #back{display:none}#foot{justify-content:center}.row b,.row strong{font-size:17px}}
+
+.sandbox{background:#e7f4f7;border-radius:18px;padding:24px;display:grid;gap:16px;font-size:27px;color:#102d4b}
+.sandbox label,.sandbox .pair{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:620}
+.sandbox input,.sandbox select,.sandbox button{border-radius:9px;padding:10px 12px;color:#133945;background:#fff;border:2px solid #72b3bf;min-width:0;max-width:310px;font:600 25px/1.25 "Segoe UI",Arial,sans-serif}
+.sandbox button{background:#006d72;color:#fff;cursor:pointer}
+.sandbox strong,.sandbox output{color:#00696e;font-weight:bold;min-width:0}
+.sandbox input:focus-visible,.sandbox select:focus-visible,.sandbox button:focus-visible{outline:4px solid #b55d0c;outline-offset:1px}
+.sandbox .readonly{border-top:2px solid #b9ccd4;padding-top:11px}
+.sandbox .appnote{font-size:23px;color:#445f74}
+@media(max-width:1100px){.sandbox{font-size:21px;padding:16px}.sandbox input,.sandbox select,.sandbox button{font-size:20px;max-width:220px}}
+@media(max-width:850px){.sandbox label,.sandbox .pair{flex-wrap:wrap}.sandbox,.sandbox input,.sandbox select,.sandbox button,.sandbox .appnote{font-size:18px}.sandbox input,.sandbox select,.sandbox button{max-width:100%}}
+body{align-content:center;gap:14px;padding-block:16px}
+#page .row b,#page .row strong{min-width:0;overflow-wrap:anywhere}
+#study{width:min(1240px,99vw);padding:8px 14px;min-width:0}
+#study nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#current-chapter,#read-step{border:1px solid #365c72;border-radius:12px;background:#0a2035;font:600 clamp(15px,1.6vw,21px)/1.45 "Segoe UI",Arial,sans-serif;color:#dcf7ff;padding:10px 14px;max-width:100%}
+#current-chapter{flex:1;min-width:180px;overflow-wrap:anywhere;position:relative}
+#current-chapter summary,#chapter-options button{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;cursor:pointer;padding-right:28px;text-align:left;font-size:18px;color:#dcf7ff}
+#current-chapter summary{list-style:none}
+#current-chapter:not([open]) #chapter-options{display:none}
+#current-chapter summary::after{position:absolute;right:18px;top:16px;content:"";height:10px;width:10px;border:solid #59f7d6;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#current-chapter[open] summary::after{transform:rotate(225deg)}
+#current-chapter [lang=ar]{text-align:right;color:#d5eee9}
+#chapter-options button{margin-top:10px;padding:9px 15px;line-height:1.5}
+#chapter-options button:hover{background:#124254}
+#current-chapter summary:focus-visible{outline:2px solid #59f7d6;outline-offset:5px;border-radius:4px}
+#read-step{color:#59f7d6;padding-inline:18px}
+#study button:focus-visible,#study a:focus-visible,#study select:focus-visible{outline:3px solid #59f7d6;outline-offset:2px}
+#notes{padding:17px 0;font-size:19px;line-height:1.5;overflow-wrap:anywhere}
+#notes .lesson-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:14px 12px;border-bottom:1px solid #27475a}
+#notes a{color:#94ece5;text-underline-offset:4px}
+#notes p{margin:0;color:#d0e2ed}
+#notes p[lang=ar]{font-size:1.14em;line-height:1.55}
+#notes footer{margin:15px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#step-caption{color:#94ece5;font-size:17px}
+#page:focus,#title:focus{outline:none}
+@media(max-width:720px){
+ body{padding-block:5px;gap:5px}
+ #study{padding-inline:6px}
+ #study nav{display:grid;grid-template-columns:1fr;gap:9px}
+ #current-chapter summary,#chapter-options button{grid-template-columns:minmax(0,1fr);font-size:16px;gap:3px;padding-right:23px}
+ #current-chapter [lang=ar]{font-size:17px}
+ #notes .lesson-pair{grid-template-columns:1fr;gap:8px;padding-block:12px}
+ #notes p{font-size:17px}
+ #notes p[lang=ar]{font-size:20px}
+ #foot #back{display:block}
+ #page #foot{flex-wrap:wrap;gap:8px}
+ #page #foot button{white-space:normal;overflow-wrap:anywhere;max-width:100%;font-size:14px}
+ #page .row{font-size:17px;gap:10px}
+ #page .origin{overflow-wrap:anywhere}
+ #page .sandbox input,#page .sandbox select{max-width:100%}
+ #page #value{font-size:27px}
+ #page .paper{height:auto}
+}
+@media(max-width:380px){#page .row{display:flex;flex-wrap:wrap;justify-content:space-between}#page{padding-inline:16px}#page .row b,#page .row strong{font-size:16px}}
+
+.returnbar{width:min(1240px,97vw);margin-inline:auto;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;font-weight:600}
+.returnbar a{color:#85efdf;text-decoration:none}.returnbar a:hover{text-decoration:underline}
+main .returnbar{width:100%}@media(max-width:460px){.returnbar{font-size:14px;gap:6px;flex-wrap:wrap}}
+#page:after{inset:0;transform:none;height:auto;width:auto;border:none;border-radius:0;box-shadow:none;background:radial-gradient(ellipse 520px 410px at 85% -190px,transparent 99%,#53d9d425 99.25%,transparent 99.6%)}
+</style>
+</head>
+<body><nav class="returnbar" aria-label="GhaylStack"><a lang="en" href="../index.html#app-studio">← GhaylStack Learn</a><a href="../ar/index.html#app-studio" lang="ar" dir="rtl">العودة إلى التمارين ←</a></nav>
+<main id="page">
+<header id="header"><img src="../brand.svg" alt=""><span>Ghayl Studio</span><span id="kind"></span></header>
+<h1 id="title" tabindex="-1"></h1>
+<div id="content">
+<div id="figure"></div>
+<div id="aside"><div id="value"></div><p id="note" aria-live="polite"></p></div>
+</div>
+<footer id="foot"><span id="number"></span><span id="track"><i id="fill"></i></span>
+<button type="button" id="back">Back</button><button type="button" id="alternate" hidden></button><button type="button" id="advance"></button>
+</footer>
+</main>
+<section id="study" aria-label="Study tools">
+<nav aria-label="Choose a chapter">
+<details id="current-chapter">
+<summary id="chapter-summary" aria-label="Chapters / الفصول"><span id="chapter-en"></span><span id="chapter-ar" lang="ar" dir="rtl"></span></summary>
+<div id="chapter-options"></div>
+</details>
+<button type="button" id="read-step" aria-expanded="false" aria-controls="notes">Step notes &nbsp; / &nbsp; <span lang="ar" dir="rtl">الشرح بالعربية</span></button>
+</nav>
+<section id="notes" hidden>
+<div id="lesson-lines" aria-live="polite"></div>
+<footer><span id="step-caption"></span><a id="see-guide" target="_blank" rel="noopener noreferrer">View the source</a><a id="see-arabic" target="_blank" rel="noopener noreferrer" lang="ar" dir="rtl">الدليل بالعربية</a></footer>
+</section>
+</section>
+
+<script>
+const slides=[{"kind": "Worked example", "head": "Two codes, one keyboard", "note": "Can you enter a code, hear that the count changed and keep input focus for the next row?", "value": "00016", "action": "Read the test guide", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>First code<\/b><strong>00016<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Second code<\/b><strong>00017<\/strong><\/div><div class=\"row hot\" data-cell=\"r3\"><b>Field type<\/b><strong>Text<\/strong><\/div><\/div>", "asset": "start"}, {"kind": "Guide excerpt", "head": "Which type keeps the zeros?", "note": "The sample codes include leading zeros. Pick a field that preserves the entire code.", "value": "Choose one", "action": "Add the first code", "figure": "<div class=\"excerpt\"><small>TESTING GUIDE<\/small><blockquote data-cell=\"quote\">Give it Arabic and English labels, enter a draft subject and choose an approval path.<\/blockquote><span class=\"origin\">ghayl-studio / docs / en / testing<\/span><\/div>", "asset": "type"}, {"kind": "Interactive exercise", "head": "Type a code and press Enter", "note": "Add the first row with Enter. Then use Tab to reach Add row and press Enter again.", "value": "Try it", "action": "Review the two rows", "figure": "<div class=\"sandbox\"><form id=\"sampleform\"><label data-cell=\"entry\">Code<input id=\"sample\" autocomplete=\"off\" maxlength=\"5\" value=\"00016\" pattern=\"[0-9]{5}\" required><\/label><div class=\"pair\" style=\"margin-top:14px\" data-cell=\"submit\"><span>Local preview<\/span><button type=\"submit\" id=\"addrow\">Add row<\/button><\/div><\/form>\n<div class=\"pair readonly\" data-cell=\"rows\">Rows <output id=\"nrows\" aria-live=\"polite\">0<\/output><\/div>\n<div class=\"pair\" data-cell=\"last\">Latest <output id=\"latest\">None yet<\/output><\/div><\/div>", "asset": "entry"}, {"kind": "Local test result", "head": "Inspect the keyboard result", "note": "Our local exercise returned focus to the code field. The count has a live announcement region.", "value": "2 rows", "action": "Try the reader preview", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>First row<\/b><strong>00016<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Second row<\/b><strong>00017<\/strong><\/div><div class=\"row hot\" data-cell=\"r3\"><b>Focus<\/b><strong>Code input<\/strong><\/div><\/div>", "asset": "second"}, {"kind": "Interactive exercise", "head": "Switch the role and the language", "note": "In the worksheet, toggle the role and language. In reader mode, check that the editing control disappears.", "value": "Reader view", "action": "Check the project limits", "figure": "<div class=\"sandbox\"><label data-cell=\"role\">Role<select id=\"view\"><option>Reader<\/option><option>Operator<\/option><\/select><\/label>\n<label data-cell=\"language\">Heading<select id=\"language\"><option>English<\/option><option>العربية<\/option><\/select><\/label>\n<div class=\"pair readonly\" data-cell=\"records\"><strong id=\"labeltext\">Code<\/strong><output>00016 · 00017<\/output><\/div><div id=\"editor\"><\/div><\/div>", "asset": "reader"}, {"kind": "Guide excerpt", "head": "Preview has limits", "note": "Verify actual permissions separately on the test installation. Use a screen reader in each language.", "value": "Check roles", "action": "Inspect the test plan", "figure": "<div class=\"excerpt\"><small>PRODUCT GUIDE<\/small><blockquote data-cell=\"quote\">Preview does not simulate a particular account’s grants.<\/blockquote><span class=\"origin\">ghayl-studio / docs / en / product<\/span><\/div>", "asset": "scope"}, {"kind": "Test plan", "head": "What remains to test?", "note": "A keyboard test can verify focus. Check spoken announcements with a screen reader and test persistence separately.", "value": "Test plan", "action": "Read the release limits", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Workflow tests<\/b><strong>Submission<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Integration<\/b><strong>Saved entries<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Browser suite<\/b><strong>Page behavior<\/strong><\/div><div class=\"row \" data-cell=\"r4\"><b>Screen reader<\/b><strong>Announcements<\/strong><\/div><\/div>", "asset": "test"}, {"kind": "Guide excerpt", "head": "Check the size of the design", "note": "Your sample uses a code and date field. Which of these designs fits the documented size limit?", "value": "12 maximum", "action": "Read the setup guide", "figure": "<div class=\"excerpt\"><small>DOCUMENTED LIMITS<\/small><blockquote data-cell=\"quote\">Design 1–12 text, date, choice or reference fields.<\/blockquote><span class=\"origin\">ghayl-studio / docs / en / known-limitations<\/span><\/div>", "asset": "limits"}, {"kind": "Guide excerpt", "head": "When should you rehearse recovery?", "note": "Review the migration, prepare matched backups and restore into a separate training installation.", "value": "First, a copy", "action": "Check the destination", "figure": "<div class=\"excerpt\"><small>DEPLOYMENT GUIDE<\/small><blockquote data-cell=\"quote\">Rehearse a database upgrade on disposable tenant copies before considering a rollout.<\/blockquote><span class=\"origin\">ghayl-studio / docs / en / deployment<\/span><\/div>", "asset": "deploy"}, {"kind": "Rehearsal plan", "head": "Compare the reopened form", "note": "Reopen the sample after restoration. Compare field keys, labels and approved rows before a release decision.", "value": "Verify", "action": "Check the available features", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Earlier code<\/b><strong>00016<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Later code<\/b><strong>00017<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Language<\/b><strong>Both labels<\/strong><\/div><div class=\"row \" data-cell=\"r4\"><b>Pending migrations<\/b><strong>Check again<\/strong><\/div><\/div>", "asset": "restore"}, {"kind": "Guide excerpt", "head": "What can the operator enable?", "note": "The documented transfer requires operator setup. Live writes to other systems are outside this scope.", "value": "Check setup", "action": "Start again", "figure": "<div class=\"excerpt\"><small>ROADMAP<\/small><blockquote data-cell=\"quote\">Signed standalone forms and fixed read-only option lists are available through operator configuration<\/blockquote><span class=\"origin\">ghayl-studio / docs / en / roadmap<\/span><\/div>", "asset": "scopeend"}];
+let index=0;
+const practice={"chapters": [{"topic_order": 11, "en": "Check keyboard entry and the reader view", "ar": "فحص الإدخال بلوحة المفاتيح وعرض القارئ", "cue": 1, "entry": 0}, {"topic_order": 12, "en": "Rehearse recovery and check available features", "ar": "تجربة الاستعادة والتحقّق من المزايا المتاحة", "cue": 21, "entry": 8}], "steps": {"start": {"chapter": 0, "label": "1 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/product/index.html", "lines": [{"en": "Two equipment codes start with three zeros. Can you preserve every digit?", "ar": "يبدأ رمزان لمعدّتين بثلاثة أصفار. هل يمكنك حفظ كلّ رقم؟"}, {"en": "Try this keyboard exercise based on the Ghayl Studio testing guide.", "ar": "جرّب تمرين لوحة المفاتيح المستند إلى دليل اختبار غَيْل ستوديو."}]}, "type": {"chapter": 0, "label": "2 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/testing/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/testing/index.html", "lines": [{"en": "Which field type would you use for the code?", "ar": "أيّ نوع من الحقول تختار لحفظ الرمز؟"}, {"en": "Choose text. The leading zeros are part of the identifier.", "ar": "اختر النصّ. فالأصفار الأولى جزء من المعرّف."}]}, "entry": {"chapter": 0, "label": "3 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/testing/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/testing/index.html", "lines": [{"en": "In our worksheet, focus the first code and press Enter.", "ar": "في ورقة التدريب، ضع التركيز على الرمز الأوّل واضغط الإدخال."}, {"en": "Look for a count of one. Then check the keyboard focus.", "ar": "تحقّق من أنّ العدد واحد. ثم راجع موضع تركيز لوحة المفاتيح."}, {"en": "Can you type the second code without reaching for the mouse?", "ar": "هل تستطيع إدخال الرمز الثاني دون مدّ يدك إلى الفأرة؟"}, {"en": "Type the code ending in seventeen. Tab to Add row and press Enter.", "ar": "أدخل الرمز المنتهي بسبعة عشر. انتقل إلى إضافة صفّ واضغط الإدخال."}]}, "second": {"chapter": 0, "label": "4 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/testing/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/testing/index.html", "lines": [{"en": "Our local test kept both complete codes and reported two rows.", "ar": "احتفظ اختبارنا المحلي بالرمزين كاملين وأظهر صفَّين."}, {"en": "Focus returned to the input after each addition.", "ar": "عاد التركيز إلى حقل الإدخال بعد كلّ إضافة."}]}, "reader": {"chapter": 0, "label": "5 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/testing/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/testing/index.html", "lines": [{"en": "Switch the worksheet to Operator. Look for an editing field.", "ar": "انتقل في التمرين إلى المشغّل. وابحث عن حقل تعديل."}, {"en": "Return to Reader and check that the input disappears.", "ar": "عُد إلى القارئ وتأكّد من اختفاء الإدخال."}, {"en": "Change the heading language. The two codes should stay intact.", "ar": "غيّر لغة العنوان. ينبغي أن يبقى الرمزان كاملين."}]}, "scope": {"chapter": 0, "label": "6 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/product/index.html", "lines": [{"en": "A preview cannot establish the permissions of a real account.", "ar": "لا تكفي المعاينة لإثبات صلاحيّات حساب فعلي."}, {"en": "Check the role separately on a training installation.", "ar": "تحقّق من الدور على حدة في نسخة تدريبية."}]}, "test": {"chapter": 0, "label": "7 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/testing/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/testing/index.html", "lines": [{"en": "Run the workflow, integration and browser checks for that build.", "ar": "شغّل اختبارات سير العمل والتكامل والمتصفّح لتلك النسخة."}, {"en": "Use a screen reader to verify the spoken count in each language.", "ar": "استعمل قارئ شاشة للتأكّد من نطق العدد بكلّ لغة."}, {"en": "Our local keyboard check covers focus and row counts only.", "ar": "يتحقّق اختبار لوحة المفاتيح المحلي من التركيز وعدد الصفوف فقط."}]}, "limits": {"chapter": 0, "label": "8 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/known-limitations/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/known-limitations/index.html", "lines": [{"en": "Could you publish a design containing thirteen fields?", "ar": "هل تستطيع نشر تصميم يتضمّن ثلاثة عشر حقلًا؟"}, {"en": "The current guide sets the maximum at twelve.", "ar": "يحدّد الدليل الحالي السقف باثني عشر حقلًا."}]}, "deploy": {"chapter": 1, "label": "9 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/deployment/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/deployment/index.html", "lines": [{"en": "Before an upgrade, rehearse recovery on a separate copy.", "ar": "تدرّب على الاستعادة في نسخة منفصلة قبل الترقية."}, {"en": "Review the migration and prepare matching backups first.", "ar": "راجع الترحيل وجهّز نسخًا احتياطية متوافقة أوّلًا."}]}, "restore": {"chapter": 1, "label": "10 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/deployment/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/deployment/index.html", "lines": [{"en": "Run the migration check again and look for pending changes.", "ar": "كرّر فحص الترحيل وابحث عن تغييرات معلّقة."}, {"en": "Reopen the restored form and compare the approved entries and labels.", "ar": "افتح النموذج المستعاد وقارِن الإدخالات والتسميات المعتمدة."}]}, "scopeend": {"chapter": 1, "label": "11 / 11", "reference": "https://ghaylstack.github.io/ghayl-studio/docs/en/roadmap/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-studio/docs/ar/roadmap/index.html", "lines": [{"en": "The roadmap lists standalone forms and read-only choices with operator setup.", "ar": "تدرج الخطة النماذج المستقلّة وخيارات القراءة فقط بعد إعداد المشغّل."}, {"en": "It excludes live writes to other systems.", "ar": "وتستبعد الكتابة المباشرة في أنظمة أخرى."}, {"en": "Repeat the keyboard exercise in the other language. Which values stayed put?", "ar": "كرّر تمرين لوحة المفاتيح باللغة الأخرى. أيّ القيم ظلّ ثابتًا؟"}]}}};
+const byId=id=>document.getElementById(id);
+
+const questions={"type": {"correct": "Text", "incorrect": "Number", "hint": "The first three zeros are part of this identifier. Store it as text to preserve them."}, "limits": {"correct": "12 fields", "incorrect": "13 fields", "hint": "The guide permits at most twelve fields. Keep the design within that limit."}};
+const alternate=byId('alternate');
+function activate(){
+ const q=questions[slides[index].asset];
+ alternate.hidden=!q;
+ byId('foot').dataset.question=q?'yes':'no';
+ byId('foot').dataset.position=index%2?'first':'second';
+ if(q){
+   byId('advance').textContent=q.correct;
+   alternate.textContent=q.incorrect;
+   alternate.classList.remove('picked');
+ }
+}
+alternate.onclick=()=>{
+  alternate.classList.add('picked');
+  byId('note').textContent=questions[slides[index].asset].hint;
+};
+
+function mountExercise(){const kind=slides[index].asset;
+if(kind==="entry"){
+const values=[];const field=byId("sample");byId("sampleform").onsubmit=e=>{e.preventDefault();if(values.length===10)return;values.push(field.value);byId('nrows').textContent=String(values.length);byId('latest').textContent=field.value;field.value='';field.focus();};
+}
+if(kind==="reader"){
+const view=byId('view'),language=byId('language');function show(){byId('labeltext').textContent=language.value==='English'?'Code':'الرمز';byId('editor').replaceChildren();if(view.value==='Operator'){const input=document.createElement("input");input.id="entryfield";input.maxLength=5;input.placeholder="New code";input.setAttribute('aria-label','New code');byId('editor').appendChild(input)}}view.onchange=language.onchange=show;show();
+}
+}
+function updateNotes() {
+ const active=slides[index].asset;
+ const section=practice.steps[active];
+ const currentChapter=practice.chapters[section.chapter];
+ document.getElementById('chapter-en').textContent=(section.chapter+1)+'  ·  '+currentChapter.en;
+ document.getElementById('chapter-ar').textContent=currentChapter.ar;
+ document.getElementById('current-chapter').open=false;
+ const lines=document.getElementById('lesson-lines');
+ lines.replaceChildren();
+ for (const pair of section.lines){
+  const row=document.createElement('div');row.className='lesson-pair';
+  for (const lang of ['en','ar']){
+    const part=document.createElement('p');part.lang=lang;
+    part.dir=lang==='ar'?'rtl':'ltr';
+    part.textContent=pair[lang];
+    row.appendChild(part);
+  }
+  lines.appendChild(row);
+ }
+ const current=document.getElementById('see-guide');
+ current.href=section.reference;
+ document.getElementById('see-arabic').href=section.guide_ar;
+ document.getElementById('step-caption').textContent=section.label;
+}
+const heading=document.getElementById("chapter-options");
+for(const [i,c] of practice.chapters.entries()){
+ const option=document.createElement('button');
+ option.type='button';option.dataset.index=String(i);
+ for(const lang of ['en','ar']){
+   let name=document.createElement('span');
+   name.lang=lang;name.dir=lang==='ar'?'rtl':'ltr';
+   name.textContent=lang==='en'?(i+1)+'  ·  '+c.en:c.ar;
+   option.appendChild(name);
+ }
+ option.onclick=()=>{
+    paint(c.entry);
+    document.getElementById('title').focus({preventScroll:true});
+    document.getElementById('page').scrollIntoView({behavior:'instant',block:'start'});
+ };
+ heading.appendChild(option);
+}
+document.getElementById('read-step').addEventListener('click',()=>{
+ const button=document.getElementById('read-step');
+ const panel=document.getElementById('notes');
+ const show=button.getAttribute('aria-expanded')!=='true';
+ button.setAttribute('aria-expanded',String(show));
+ panel.hidden=!show;
+ if(show){panel.scrollIntoView({behavior:'instant',block:'nearest'});}
+});
+
+function paint(i){
+ index=(i+slides.length)%slides.length;
+ const v=slides[index];
+ for(const [id,key] of [['title','head'],['kind','kind'],['figure','figure'],['value','value'],['note','note'],['advance','action']])byId(id).innerHTML=v[key];
+ byId("back").disabled=index===0;
+ byId("number").textContent=String(index+1).padStart(2,"0")+" / "+slides.length;
+ byId("fill").style.width=(100*(index+1)/slides.length)+"%";
+ byId("page").dataset.view=v.asset;
+ updateNotes();
+ activate();
+ mountExercise();
+}
+byId("advance").onclick=()=>paint(index+1);
+byId("back").onclick=()=>paint(Math.max(0,index-1));
+addEventListener("keydown",e=>{if(["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;if(e.key==="ArrowRight")paint(index+1);if(e.key==="ArrowLeft")paint(Math.max(0,index-1))});
+paint(0);
+if(location.hash==='#ar'){
+ document.getElementById('read-step').setAttribute('aria-expanded','true');
+ document.getElementById('notes').hidden=false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="../brand.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should You Retry a Lost Reply or Reload the Schedule? | Ghayl Projects</title>
+<style>
+*{box-sizing:border-box}
+html{font-family:"Segoe UI",Arial,sans-serif;background:#080f20;color:#f6fafc}
+body{display:grid;place-items:center;min-height:100vh;margin:0}
+#page{width:min(1240px,99vw);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(119deg,#0a2035 43%,#094252 148%);border:1px solid #31516e;border-radius:29px;padding:33px 48px 29px}
+#page:after{content:"";z-index:-1;position:absolute;right:-150px;top:-405px;width:860px;height:620px;border:1px solid #53d9d425;border-radius:52% 70%;transform:rotate(-14deg);box-shadow:0 22px 0 #32e9d10a,0 44px 0 #32e9d107,0 66px 0 #32e9d104}
+#header,#foot,.align{display:flex;align-items:center;gap:14px}
+#header{font-size:27px;font-weight:620;letter-spacing:-.5px}
+img{width:34px;height:auto}
+#kind{font-size:19px;font-weight:650;letter-spacing:2px;text-transform:uppercase;margin-left:auto;color:#59f7d6}
+#title{font-size:49px;line-height:1.13;margin:24px 0 24px;letter-spacing:-1.4px;font-weight:650}
+#content{display:grid;grid-template-columns:683px 1fr;align-items:center;gap:48px;min-height:322px}
+#figure{min-width:0;width:100%}
+svg{display:block;width:100%}
+table{width:100%;border-collapse:collapse}
+.rows,.excerpt{background:#f0f6f9;color:#102d4b;border-radius:19px;padding:12px 23px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:2px solid #d4e2eb;padding:16px 8px;font-size:28px;line-height:1.18;letter-spacing:-.45px}
+.row:last-child{border-bottom:none}
+.row b{font-weight:540;color:#3f586f}
+.row strong{text-align:right;font-weight:650}
+.row.ok strong,.row.ok b{color:#007576}
+.row.bad strong,.row.bad b{color:#aa3d39}
+.row.hot{background:#c4f5ed;border-radius:10px}
+#aside{border-left:3px solid #3ed2c9;padding-left:26px}
+#value{font-size:54px;font-weight:690;line-height:1.08;color:#59f7d6;letter-spacing:-1.4px;text-wrap:balance}
+#note{font-size:29px;color:#d0e2ed;line-height:1.34;margin:18px 0 0;text-wrap:pretty}
+.excerpt{padding:30px 34px;background:#e7f4f7}
+.excerpt small{font-size:18px;letter-spacing:2px;color:#007b81;font-weight:700}
+blockquote{margin:19px 0 27px;font-size:33px;font-weight:550;letter-spacing:-.6px;line-height:1.27}
+.origin{font:20px/1.3 Consolas,monospace;color:#4a6978}
+.code{background:#061424;border:1px solid #326475}
+.code blockquote{font:32px/1.28 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#f6fafc}
+.code .origin,.code small{color:#68e5d9}
+#foot{margin-top:31px;padding-top:23px;border-top:1px solid #28506a}
+#track{width:129px;height:5px;background:#31556e;border-radius:8px}
+#fill{display:block;height:100%;background:#43e4e3;border-radius:8px}
+#number{font:21px/1.2 Consolas,monospace;color:#c1d7e7}
+button{background:transparent;border:1px solid #42617a;font:600 22px/1.2 "Segoe UI",Arial,sans-serif;color:#d0e2ed;border-radius:11px;padding:12px 19px;cursor:pointer}
+button:focus-visible{outline:3px solid #f6fafc;outline-offset:3px}
+#back{margin-left:auto}
+#advance{background:#59f7d6;border-color:#59f7d6;color:#093645}
+button:disabled{opacity:.42;cursor:default}
+@media(max-width:1180px){
+ body{min-height:auto}#page{padding:25px 22px}#content{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+ #title{font-size:38px}#value{font-size:39px}#note{font-size:23px}.row,blockquote{font-size:23px}.origin{font-size:16px}
+}
+@media(max-width:720px){
+ #content{display:flex;flex-direction:column;min-height:0}#title{font-size:29px}#value{font-size:31px}#note{font-size:21px}
+ .row,blockquote{font-size:18px}.row{padding:13px 5px}.rows{padding:6px 10px}.excerpt{padding:18px}
+ #header{font-size:17px}#header img{width:23px}#kind{font-size:11px;letter-spacing:1px}
+ #aside{width:100%;padding-left:17px}#track{display:none}#foot{gap:8px;flex-wrap:wrap}button{font-size:14px;padding:10px}
+ #number{font-size:12px}.origin{font-size:13px}.code blockquote{font-size:19px}
+}
+body{align-content:center;gap:14px;padding-block:16px}
+#page .row b,#page .row strong{min-width:0;overflow-wrap:anywhere}
+#study{width:min(1240px,99vw);padding:8px 14px;min-width:0}
+#study nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#current-chapter,#read-step{border:1px solid #365c72;border-radius:12px;background:#0a2035;font:600 clamp(15px,1.6vw,21px)/1.45 "Segoe UI",Arial,sans-serif;color:#dcf7ff;padding:10px 14px;max-width:100%}
+#current-chapter{flex:1;min-width:180px;overflow-wrap:anywhere;position:relative}
+#current-chapter summary,#chapter-options button{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;cursor:pointer;padding-right:28px;text-align:left;font-size:18px;color:#dcf7ff}
+#current-chapter summary{list-style:none}
+#current-chapter:not([open]) #chapter-options{display:none}
+#current-chapter summary::after{position:absolute;right:18px;top:16px;content:"";height:10px;width:10px;border:solid #59f7d6;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#current-chapter[open] summary::after{transform:rotate(225deg)}
+#current-chapter [lang=ar]{text-align:right;color:#d5eee9}
+#chapter-options button{margin-top:10px;padding:9px 15px;line-height:1.5}
+#chapter-options button:hover{background:#124254}
+#current-chapter summary:focus-visible{outline:2px solid #59f7d6;outline-offset:5px;border-radius:4px}
+#read-step{color:#59f7d6;padding-inline:18px}
+#study button:focus-visible,#study a:focus-visible,#study select:focus-visible{outline:3px solid #59f7d6;outline-offset:2px}
+#notes{padding:17px 0;font-size:19px;line-height:1.5;overflow-wrap:anywhere}
+#notes .lesson-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:14px 12px;border-bottom:1px solid #27475a}
+#notes a{color:#94ece5;text-underline-offset:4px}
+#notes p{margin:0;color:#d0e2ed}
+#notes p[lang=ar]{font-size:1.14em;line-height:1.55}
+#notes footer{margin:15px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#step-caption{color:#94ece5;font-size:17px}
+#page:focus,#title:focus{outline:none}
+@media(max-width:720px){
+ body{padding-block:5px;gap:5px}
+ #study{padding-inline:6px}
+ #study nav{display:grid;grid-template-columns:1fr;gap:9px}
+ #current-chapter summary,#chapter-options button{grid-template-columns:minmax(0,1fr);font-size:16px;gap:3px;padding-right:23px}
+ #current-chapter [lang=ar]{font-size:17px}
+ #notes .lesson-pair{grid-template-columns:1fr;gap:8px;padding-block:12px}
+ #notes p{font-size:17px}
+ #notes p[lang=ar]{font-size:20px}
+ #foot #back{display:block}
+ #page #foot{flex-wrap:wrap;gap:8px}
+ #page #foot button{white-space:normal;overflow-wrap:anywhere;max-width:100%;font-size:14px}
+ #page .row{font-size:17px;gap:10px}
+ #page .origin{overflow-wrap:anywhere}
+ #page .sandbox input,#page .sandbox select{max-width:100%}
+ #page #value{font-size:27px}
+ #page .paper{height:auto}
+}
+@media(max-width:380px){#page .row{display:flex;flex-wrap:wrap;justify-content:space-between}#page{padding-inline:16px}#page .row b,#page .row strong{font-size:16px}}
+
+.returnbar{width:min(1240px,97vw);margin-inline:auto;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;font-weight:600}
+.returnbar a{color:#85efdf;text-decoration:none}.returnbar a:hover{text-decoration:underline}
+main .returnbar{width:100%}@media(max-width:460px){.returnbar{font-size:14px;gap:6px;flex-wrap:wrap}}
+#page:after{inset:0;transform:none;height:auto;width:auto;border:none;border-radius:0;box-shadow:none;background:radial-gradient(ellipse 520px 410px at 85% -190px,transparent 99%,#53d9d425 99.25%,transparent 99.6%)}
+</style>
+</head>
+<body><nav class="returnbar" aria-label="GhaylStack"><a lang="en" href="../index.html#app-projects">← GhaylStack Learn</a><a href="../ar/index.html#app-projects" lang="ar" dir="rtl">العودة إلى التمارين ←</a></nav>
+<main id="page">
+<header id="header"><img src="../brand.svg" alt=""><span>Ghayl Projects</span><span id="kind"></span></header>
+<h1 id="title" tabindex="-1"></h1>
+<div id="content">
+<div id="figure"></div>
+<div id="aside"><div id="value"></div><p id="note"></p></div>
+</div>
+<footer id="foot"><span id="number"></span><span id="track"><i id="fill"></i></span>
+<button type="button" id="back">Back</button><button type="button" id="advance"></button>
+</footer>
+</main>
+<section id="study" aria-label="Study tools">
+<nav aria-label="Choose a chapter">
+<details id="current-chapter">
+<summary id="chapter-summary" aria-label="Chapters / الفصول"><span id="chapter-en"></span><span id="chapter-ar" lang="ar" dir="rtl"></span></summary>
+<div id="chapter-options"></div>
+</details>
+<button type="button" id="read-step" aria-expanded="false" aria-controls="notes">Step notes &nbsp; / &nbsp; <span lang="ar" dir="rtl">الشرح بالعربية</span></button>
+</nav>
+<section id="notes" hidden>
+<div id="lesson-lines" aria-live="polite"></div>
+<footer><span id="step-caption"></span><a id="see-guide" target="_blank" rel="noopener noreferrer">View the source</a><a id="see-arabic" target="_blank" rel="noopener noreferrer" lang="ar" dir="rtl">الدليل بالعربية</a></footer>
+</section>
+</section>
+
+<script>
+const slides=[{"kind": "Worked example", "head": "The reply never arrived", "note": "The request may have reached the server. A lost reply leaves the outcome uncertain.", "value": "Saved?", "action": "Check the original request", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Workspace revision<\/b><strong>6<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Target day<\/b><strong>9<\/strong><\/div><div class=\"row bad\" data-cell=\"r3\"><b>Response<\/b><strong>Unknown<\/strong><\/div><\/div>", "asset": "lost"}, {"kind": "Worked example", "head": "What the example recorded", "note": "The teaching model saved a single operation. We have not contacted an application server.", "value": "6 → 7", "action": "Read the retry rule", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Editor<\/b><strong>A<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Original revision<\/b><strong>6<\/strong><\/div><div class=\"row hot\" data-cell=\"r3\"><b>After first save<\/b><strong>7<\/strong><\/div><\/div>", "asset": "first"}, {"kind": "Guide excerpt", "head": "Keep the same operation", "note": "A changed due day would be a different edit.", "value": "Same input", "action": "Repeat the example", "figure": "<div class=\"excerpt\"><small>PRODUCT GUIDE<\/small><blockquote data-cell=\"quote\">Retry an ambiguous response with the identical command, actor, scope and UUID.<\/blockquote><span class=\"origin\">ghayl-projects / docs / en / product<\/span><\/div>", "asset": "replay"}, {"kind": "Worked example", "head": "Repeat the original operation", "note": "The model returns the current view. No second schedule change appears.", "value": "Still 7", "action": "Try a different edit", "figure": "<div class=\"rows\"><div class=\"row ok\" data-cell=\"r1\"><b>First operation<\/b><strong>Saved · 7<\/strong><\/div><div class=\"row hot\" data-cell=\"r2\"><b>Same operation<\/b><strong>Replay · 7<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Saved changes<\/b><strong>1<\/strong><\/div><\/div>", "asset": "again"}, {"kind": "Worked example", "head": "The second editor still sees six", "note": "Both task records belong to the same workspace revision.", "value": "Conflict", "action": "Review the rule", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Second editor<\/b><strong>B<\/strong><\/div><div class=\"row bad\" data-cell=\"r2\"><b>Revision on screen<\/b><strong>6<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Current revision<\/b><strong>7<\/strong><\/div><\/div>", "asset": "stale"}, {"kind": "Guide excerpt", "head": "Read the scope of a revision", "note": "Review the latest values and decide whether the second change still belongs.", "value": "Reload", "action": "Recheck the edit", "figure": "<div class=\"excerpt\"><small>ARCHITECTURE<\/small><blockquote data-cell=\"quote\">Reload on HTTP 409 before reapplying an edit, even if the other writer changed a different record.<\/blockquote><span class=\"origin\">ghayl-projects / docs / en / architecture<\/span><\/div>", "asset": "rule"}, {"kind": "Worked example", "head": "What if the second edit still matters?", "note": "Use the current revision and a new operation identifier for this fresh edit.", "value": "7 → 8", "action": "Read the test guide", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>New target<\/b><strong>Day 12<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Starting revision<\/b><strong>7<\/strong><\/div><div class=\"row hot\" data-cell=\"r3\"><b>Model result<\/b><strong>8<\/strong><\/div><\/div>", "asset": "fresh"}, {"kind": "Guide excerpt", "head": "Can a browser check prove the save?", "note": "A simulated response can verify the interface. A stored change needs another check.", "value": "Test layers", "action": "Set up a test plan", "figure": "<div class=\"excerpt\"><small>TESTING GUIDE<\/small><blockquote data-cell=\"quote\">The Playwright suite intercepts HTTP calls.<\/blockquote><span class=\"origin\">ghayl-projects / docs / en / testing<\/span><\/div>", "asset": "tests"}, {"kind": "Test plan", "head": "Check one saved schedule", "note": "Keep the command, result and skipped checks together. This is a test plan.", "value": "Same commit", "action": "Review recovery", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Projects.Tests<\/b><strong>Task rules<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Integration<\/b><strong>Stored revision<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Browser<\/b><strong>Screen feedback<\/strong><\/div><div class=\"row \" data-cell=\"r4\"><b>Restart<\/b><strong>Reopen the plan<\/strong><\/div><\/div>", "asset": "testplan"}, {"kind": "Guide excerpt", "head": "Use copies for recovery practice", "note": "Prepare a matched backup of the catalog, data and software. Verify the recovery path.", "value": "Copies only", "action": "Read the start order", "figure": "<div class=\"excerpt\"><small>DEPLOYMENT GUIDE<\/small><blockquote data-cell=\"quote\">Rehearse an upgrade on disposable copies before considering a rollout.<\/blockquote><span class=\"origin\">ghayl-projects / docs / en / deployment<\/span><\/div>", "asset": "copy"}, {"kind": "Rehearsal plan", "head": "What starts first?", "note": "Record the task dates and revision before the rehearsal. Compare them after reopening.", "value": "Check first", "action": "Review the roadmap", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>First<\/b><strong>Prepare database<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Second<\/b><strong>Run migration<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Third<\/b><strong>Verify grants<\/strong><\/div><div class=\"row \" data-cell=\"r4\"><b>Last<\/b><strong>Start service<\/strong><\/div><\/div>", "asset": "order"}, {"kind": "Guide excerpt", "head": "What does the roadmap prove?", "note": "An implemented feature and a distribution decision need separate evidence.", "value": "Two checks", "action": "Start again", "figure": "<div class=\"excerpt\"><small>ROADMAP<\/small><blockquote data-cell=\"quote\">Distribution still requires separate release approval.<\/blockquote><span class=\"origin\">ghayl-projects / docs / en / roadmap<\/span><\/div>", "asset": "scope"}];
+let index=0;
+const practice={"chapters": [{"topic_order": 11, "en": "Retry the same edit or reload", "ar": "إعادة التعديل نفسه أم إعادة التحميل؟", "cue": 1, "entry": 0}, {"topic_order": 12, "en": "Test the right layer", "ar": "اختبار كلّ طبقة بما يناسبها", "cue": 14, "entry": 7}, {"topic_order": 13, "en": "Plan a recovery rehearsal", "ar": "التخطيط لتجربة الاستعادة", "cue": 20, "entry": 9}], "steps": {"lost": {"chapter": 0, "label": "1 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/product/index.html", "lines": [{"en": "You saved a schedule change and the reply never arrived.", "ar": "حفظت تعديلًا على الجدول ولم يصلك الردّ."}, {"en": "Would clicking Save again apply that change twice?", "ar": "هل يؤدي ضغط زرّ الحفظ مجدّدًا إلى تطبيق التعديل مرّتين؟"}]}, "first": {"chapter": 0, "label": "2 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/product/index.html", "lines": [{"en": "We’ll use a local model of the rules in Ghayl Projects.", "ar": "سنستخدم نموذجًا محليًا لقواعد غَيْل بروجكتس."}, {"en": "Both editors started with workspace revision six.", "ar": "بدأ المحرّران من الإصدار السادس لمساحة العمل."}, {"en": "In our example, the first edit succeeded and advanced the revision.", "ar": "في مثالنا نجح التعديل الأوّل ورفع رقم الإصدار."}]}, "replay": {"chapter": 0, "label": "3 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/product/index.html", "lines": [{"en": "For a missing reply, repeat the exact command with the same identifier.", "ar": "عند فقدان الردّ، كرّر الأمر ذاته بالمعرّف نفسه."}, {"en": "Keep the same account and workspace, too.", "ar": "احتفظ أيضًا بالحساب ومساحة العمل نفسيهما."}]}, "again": {"chapter": 0, "label": "4 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/product/index.html", "lines": [{"en": "Our model returns revision seven again. Only one change was saved.", "ar": "يعيد النموذج الإصدار السابع مجدّدًا. حُفظ تغيير واحد فقط."}]}, "stale": {"chapter": 0, "label": "5 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/product/index.html", "lines": [{"en": "The second editor changes another task using revision six.", "ar": "يعدّل المحرّر الثاني مهمة أخرى باستعمال الإصدار السادس."}, {"en": "The entire workspace shares a revision, so those edits can conflict.", "ar": "تشترك مساحة العمل في إصدار واحد، لذا قد يتعارض التعديلان."}]}, "rule": {"chapter": 0, "label": "6 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/architecture/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/architecture/index.html", "lines": [{"en": "A conflict response means you should reload before trying again.", "ar": "تعني استجابة التعارض أنّ عليك إعادة التحميل قبل المحاولة التالية."}, {"en": "Read both tasks. Does the new date still make sense?", "ar": "راجع المهمّتين. هل لا يزال الموعد الجديد مناسبًا؟"}]}, "fresh": {"chapter": 0, "label": "7 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/product/index.html", "lines": [{"en": "If so, a fresh operation moves our model to revision eight.", "ar": "إن كان كذلك، تنقل عملية جديدة النموذج إلى الإصدار الثامن."}]}, "tests": {"chapter": 1, "label": "8 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/testing/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/testing/index.html", "lines": [{"en": "How would you check that in the project itself?", "ar": "كيف تتحقّق من ذلك في المشروع نفسه؟"}, {"en": "The browser suite simulates responses. A database check goes further.", "ar": "تحاكي اختبارات المتصفّح الردود. ويفحص اختبار قاعدة البيانات الحفظ."}]}, "testplan": {"chapter": 1, "label": "9 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/testing/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/testing/index.html", "lines": [{"en": "Build one commit and run the project’s task tests.", "ar": "ابنِ نسخة واحدة من الشيفرة وشغّل اختبارات المهام."}, {"en": "Follow with the integration suite and open the saved schedule.", "ar": "أتبعها باختبارات التكامل وافتح الجدول المحفوظ."}, {"en": "Restart the test service. Compare task dates and the revision again.", "ar": "أعد تشغيل خدمة الاختبار. قارِن مواعيد المهام والإصدار مجدّدًا."}, {"en": "Record what ran and which checks you skipped.", "ar": "دوّن الفحوص التي أجريتها والتي تخطّيتها."}]}, "copy": {"chapter": 2, "label": "10 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/deployment/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/deployment/index.html", "lines": [{"en": "The deployment guide recommends disposable copies for an upgrade rehearsal.", "ar": "يوصي دليل النشر بنسخ مؤقّتة للتدرّب على الترقية."}, {"en": "Prepare matching backups of the catalog, data and application.", "ar": "جهّز نسخًا احتياطية متوافقة للفهرس والبيانات والتطبيق."}]}, "order": {"chapter": 2, "label": "11 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/deployment/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/deployment/index.html", "lines": [{"en": "Prepare the database first. Run and verify the migration.", "ar": "جهّز قاعدة البيانات أوّلًا. شغّل الترحيل وتحقّق منه."}, {"en": "Check the grants before starting the service on that copy.", "ar": "راجع الصلاحيات قبل تشغيل الخدمة على تلك النسخة."}, {"en": "Reopen the restored sample and compare the same dates.", "ar": "افتح العيّنة المستعادة وقارن المواعيد نفسها."}]}, "scope": {"chapter": 2, "label": "12 / 12", "reference": "https://ghaylstack.github.io/ghayl-projects/docs/en/roadmap/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-projects/docs/ar/roadmap/index.html", "lines": [{"en": "The roadmap describes implemented work. Distribution needs separate approval.", "ar": "تصف الخطة أعمالًا منفّذة. ويحتاج التوزيع إلى موافقة منفصلة."}, {"en": "Now start both editors on revision eight. Which edit should reload?", "ar": "ابدأ بالمحرّرين عند الإصدار الثامن. أيّ تعديل يحتاج إلى إعادة التحميل؟"}]}}};
+const byId=id=>document.getElementById(id);
+function updateNotes() {
+ const active=slides[index].asset;
+ const section=practice.steps[active];
+ const currentChapter=practice.chapters[section.chapter];
+ document.getElementById('chapter-en').textContent=(section.chapter+1)+'  ·  '+currentChapter.en;
+ document.getElementById('chapter-ar').textContent=currentChapter.ar;
+ document.getElementById('current-chapter').open=false;
+ const lines=document.getElementById('lesson-lines');
+ lines.replaceChildren();
+ for (const pair of section.lines){
+  const row=document.createElement('div');row.className='lesson-pair';
+  for (const lang of ['en','ar']){
+    const part=document.createElement('p');part.lang=lang;
+    part.dir=lang==='ar'?'rtl':'ltr';
+    part.textContent=pair[lang];
+    row.appendChild(part);
+  }
+  lines.appendChild(row);
+ }
+ const current=document.getElementById('see-guide');
+ current.href=section.reference;
+ document.getElementById('see-arabic').href=section.guide_ar;
+ document.getElementById('step-caption').textContent=section.label;
+}
+const heading=document.getElementById("chapter-options");
+for(const [i,c] of practice.chapters.entries()){
+ const option=document.createElement('button');
+ option.type='button';option.dataset.index=String(i);
+ for(const lang of ['en','ar']){
+   let name=document.createElement('span');
+   name.lang=lang;name.dir=lang==='ar'?'rtl':'ltr';
+   name.textContent=lang==='en'?(i+1)+'  ·  '+c.en:c.ar;
+   option.appendChild(name);
+ }
+ option.onclick=()=>{
+    paint(c.entry);
+    document.getElementById('title').focus({preventScroll:true});
+    document.getElementById('page').scrollIntoView({behavior:'instant',block:'start'});
+ };
+ heading.appendChild(option);
+}
+document.getElementById('read-step').addEventListener('click',()=>{
+ const button=document.getElementById('read-step');
+ const panel=document.getElementById('notes');
+ const show=button.getAttribute('aria-expanded')!=='true';
+ button.setAttribute('aria-expanded',String(show));
+ panel.hidden=!show;
+ if(show){panel.scrollIntoView({behavior:'instant',block:'nearest'});}
+});
+
+function paint(i){
+ index=(i+slides.length)%slides.length;
+ const v=slides[index];
+ for(const [id,key] of [['title','head'],['kind','kind'],['figure','figure'],['value','value'],['note','note'],['advance','action']])byId(id).innerHTML=v[key];
+ byId("back").disabled=index===0;
+ byId("number").textContent=String(index+1).padStart(2,"0")+" / "+slides.length;
+ byId("fill").style.width=(100*(index+1)/slides.length)+"%";
+ byId("page").dataset.view=v.asset;
+ updateNotes();
+}
+byId("advance").onclick=()=>paint(index+1);
+byId("back").onclick=()=>paint(Math.max(0,index-1));
+addEventListener("keydown",e=>{if(["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;if(e.key==="ArrowRight")paint(index+1);if(e.key==="ArrowLeft")paint(Math.max(0,index-1))});
+paint(0);
+if(location.hash==='#ar'){
+ document.getElementById('read-step').setAttribute('aria-expanded','true');
+ document.getElementById('notes').hidden=false;
+}
+</script>
+</body>
+</html>

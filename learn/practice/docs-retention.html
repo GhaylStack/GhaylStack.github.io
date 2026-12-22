@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="../brand.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Letter Is Closed. What Still Blocks Its Review? | Ghayl Docs</title>
+<style>
+*{box-sizing:border-box}
+html{font-family:"Segoe UI",Arial,sans-serif;background:#080f20;color:#f6fafc}
+body{display:grid;place-items:center;min-height:100vh;margin:0}
+#page{width:min(1240px,99vw);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(119deg,#0a2035 43%,#094252 148%);border:1px solid #31516e;border-radius:29px;padding:33px 48px 29px}
+#page:after{content:"";z-index:-1;position:absolute;right:-150px;top:-405px;width:860px;height:620px;border:1px solid #53d9d425;border-radius:52% 70%;transform:rotate(-14deg);box-shadow:0 22px 0 #32e9d10a,0 44px 0 #32e9d107,0 66px 0 #32e9d104}
+#header,#foot,.align{display:flex;align-items:center;gap:14px}
+#header{font-size:27px;font-weight:620;letter-spacing:-.5px}
+img{width:34px;height:auto}
+#kind{font-size:19px;font-weight:650;letter-spacing:2px;text-transform:uppercase;margin-left:auto;color:#59f7d6}
+#title{font-size:49px;line-height:1.13;margin:24px 0 24px;letter-spacing:-1.4px;font-weight:650}
+#content{display:grid;grid-template-columns:683px 1fr;align-items:center;gap:48px;min-height:322px}
+#figure{min-width:0;width:100%}
+svg{display:block;width:100%}
+table{width:100%;border-collapse:collapse}
+.rows,.excerpt{background:#f0f6f9;color:#102d4b;border-radius:19px;padding:12px 23px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:2px solid #d4e2eb;padding:16px 8px;font-size:28px;line-height:1.18;letter-spacing:-.45px}
+.row:last-child{border-bottom:none}
+.row b{font-weight:540;color:#3f586f}
+.row strong{text-align:right;font-weight:650}
+.row.ok strong,.row.ok b{color:#007576}
+.row.bad strong,.row.bad b{color:#aa3d39}
+.row.hot{background:#c4f5ed;border-radius:10px}
+#aside{border-left:3px solid #3ed2c9;padding-left:26px}
+#value{font-size:54px;font-weight:690;line-height:1.08;color:#59f7d6;letter-spacing:-1.4px;text-wrap:balance}
+#note{font-size:29px;color:#d0e2ed;line-height:1.34;margin:18px 0 0;text-wrap:pretty}
+.excerpt{padding:30px 34px;background:#e7f4f7}
+.excerpt small{font-size:18px;letter-spacing:2px;color:#007b81;font-weight:700}
+blockquote{margin:19px 0 27px;font-size:33px;font-weight:550;letter-spacing:-.6px;line-height:1.27}
+.origin{font:20px/1.3 Consolas,monospace;color:#4a6978}
+.code{background:#061424;border:1px solid #326475}
+.code blockquote{font:32px/1.28 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#f6fafc}
+.code .origin,.code small{color:#68e5d9}
+#foot{margin-top:31px;padding-top:23px;border-top:1px solid #28506a}
+#track{width:129px;height:5px;background:#31556e;border-radius:8px}
+#fill{display:block;height:100%;background:#43e4e3;border-radius:8px}
+#number{font:21px/1.2 Consolas,monospace;color:#c1d7e7}
+button{background:transparent;border:1px solid #42617a;font:600 22px/1.2 "Segoe UI",Arial,sans-serif;color:#d0e2ed;border-radius:11px;padding:12px 19px;cursor:pointer}
+button:focus-visible{outline:3px solid #f6fafc;outline-offset:3px}
+#back{margin-left:auto}
+#advance{background:#59f7d6;border-color:#59f7d6;color:#093645}
+button:disabled{opacity:.42;cursor:default}
+@media(max-width:1180px){
+ body{min-height:auto}#page{padding:25px 22px}#content{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+ #title{font-size:38px}#value{font-size:39px}#note{font-size:23px}.row,blockquote{font-size:23px}.origin{font-size:16px}
+}
+@media(max-width:720px){
+ #content{display:flex;flex-direction:column;min-height:0}#title{font-size:29px}#value{font-size:31px}#note{font-size:21px}
+ .row,blockquote{font-size:18px}.row{padding:13px 5px}.rows{padding:6px 10px}.excerpt{padding:18px}
+ #header{font-size:17px}#header img{width:23px}#kind{font-size:11px;letter-spacing:1px}
+ #aside{width:100%;padding-left:17px}#track{display:none}#foot{gap:8px;flex-wrap:wrap}button{font-size:14px;padding:10px}
+ #number{font-size:12px}.origin{font-size:13px}.code blockquote{font-size:19px}
+}
+
+.row b,.row strong{min-width:0;overflow-wrap:anywhere}
+#kind{white-space:normal}
+#alternate{border-color:#59f7d6;color:#59f7d6}
+#foot[data-question="yes"] #advance,#foot[data-question="yes"] #alternate{background:#123e4d;border:1px solid #59f7d6;color:#ddfffc}
+#foot[data-question="yes"] button.picked{background:#572938!important;border-color:#ffa398!important;color:#ffcbc4!important}
+#foot #alternate[hidden]{display:none}
+#foot[data-position="first"] #advance{order:2}
+#foot[data-position="first"] #alternate{order:3}
+#note[aria-live]{font-size:28px}
+.paper{width:100%;display:block;border-radius:16px}
+.bilingual{direction:auto;unicode-bidi:isolate}
+@media(max-width:920px){#foot{flex-wrap:wrap}#foot button{font-size:18px}#track{display:none}#note[aria-live]{font-size:20px}}
+@media(max-width:485px){#foot button{font-size:15px}#foot #back{display:none}#foot{justify-content:center}.row b,.row strong{font-size:17px}}
+body{align-content:center;gap:14px;padding-block:16px}
+#page .row b,#page .row strong{min-width:0;overflow-wrap:anywhere}
+#study{width:min(1240px,99vw);padding:8px 14px;min-width:0}
+#study nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#current-chapter,#read-step{border:1px solid #365c72;border-radius:12px;background:#0a2035;font:600 clamp(15px,1.6vw,21px)/1.45 "Segoe UI",Arial,sans-serif;color:#dcf7ff;padding:10px 14px;max-width:100%}
+#current-chapter{flex:1;min-width:180px;overflow-wrap:anywhere;position:relative}
+#current-chapter summary,#chapter-options button{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;cursor:pointer;padding-right:28px;text-align:left;font-size:18px;color:#dcf7ff}
+#current-chapter summary{list-style:none}
+#current-chapter:not([open]) #chapter-options{display:none}
+#current-chapter summary::after{position:absolute;right:18px;top:16px;content:"";height:10px;width:10px;border:solid #59f7d6;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#current-chapter[open] summary::after{transform:rotate(225deg)}
+#current-chapter [lang=ar]{text-align:right;color:#d5eee9}
+#chapter-options button{margin-top:10px;padding:9px 15px;line-height:1.5}
+#chapter-options button:hover{background:#124254}
+#current-chapter summary:focus-visible{outline:2px solid #59f7d6;outline-offset:5px;border-radius:4px}
+#read-step{color:#59f7d6;padding-inline:18px}
+#study button:focus-visible,#study a:focus-visible,#study select:focus-visible{outline:3px solid #59f7d6;outline-offset:2px}
+#notes{padding:17px 0;font-size:19px;line-height:1.5;overflow-wrap:anywhere}
+#notes .lesson-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:14px 12px;border-bottom:1px solid #27475a}
+#notes a{color:#94ece5;text-underline-offset:4px}
+#notes p{margin:0;color:#d0e2ed}
+#notes p[lang=ar]{font-size:1.14em;line-height:1.55}
+#notes footer{margin:15px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#step-caption{color:#94ece5;font-size:17px}
+#page:focus,#title:focus{outline:none}
+@media(max-width:720px){
+ body{padding-block:5px;gap:5px}
+ #study{padding-inline:6px}
+ #study nav{display:grid;grid-template-columns:1fr;gap:9px}
+ #current-chapter summary,#chapter-options button{grid-template-columns:minmax(0,1fr);font-size:16px;gap:3px;padding-right:23px}
+ #current-chapter [lang=ar]{font-size:17px}
+ #notes .lesson-pair{grid-template-columns:1fr;gap:8px;padding-block:12px}
+ #notes p{font-size:17px}
+ #notes p[lang=ar]{font-size:20px}
+ #foot #back{display:block}
+ #page #foot{flex-wrap:wrap;gap:8px}
+ #page #foot button{white-space:normal;overflow-wrap:anywhere;max-width:100%;font-size:14px}
+ #page .row{font-size:17px;gap:10px}
+ #page .origin{overflow-wrap:anywhere}
+ #page .sandbox input,#page .sandbox select{max-width:100%}
+ #page #value{font-size:27px}
+ #page .paper{height:auto}
+}
+@media(max-width:380px){#page .row{display:flex;flex-wrap:wrap;justify-content:space-between}#page{padding-inline:16px}#page .row b,#page .row strong{font-size:16px}}
+
+.returnbar{width:min(1240px,97vw);margin-inline:auto;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;font-weight:600}
+.returnbar a{color:#85efdf;text-decoration:none}.returnbar a:hover{text-decoration:underline}
+main .returnbar{width:100%}@media(max-width:460px){.returnbar{font-size:14px;gap:6px;flex-wrap:wrap}}
+#page:after{inset:0;transform:none;height:auto;width:auto;border:none;border-radius:0;box-shadow:none;background:radial-gradient(ellipse 520px 410px at 85% -190px,transparent 99%,#53d9d425 99.25%,transparent 99.6%)}
+</style>
+</head>
+<body><nav class="returnbar" aria-label="GhaylStack"><a lang="en" href="../index.html#app-docs">← GhaylStack Learn</a><a href="../ar/index.html#app-docs" lang="ar" dir="rtl">العودة إلى التمارين ←</a></nav>
+<main id="page">
+<header id="header"><img src="../brand.svg" alt=""><span>Ghayl Docs</span><span id="kind"></span></header>
+<h1 id="title" tabindex="-1"></h1>
+<div id="content">
+<div id="figure"></div>
+<div id="aside"><div id="value"></div><p id="note" aria-live="polite"></p></div>
+</div>
+<footer id="foot"><span id="number"></span><span id="track"><i id="fill"></i></span>
+<button type="button" id="back">Back</button><button type="button" id="alternate" hidden></button><button type="button" id="advance"></button>
+</footer>
+</main>
+<section id="study" aria-label="Study tools">
+<nav aria-label="Choose a chapter">
+<details id="current-chapter">
+<summary id="chapter-summary" aria-label="Chapters / الفصول"><span id="chapter-en"></span><span id="chapter-ar" lang="ar" dir="rtl"></span></summary>
+<div id="chapter-options"></div>
+</details>
+<button type="button" id="read-step" aria-expanded="false" aria-controls="notes">Step notes &nbsp; / &nbsp; <span lang="ar" dir="rtl">الشرح بالعربية</span></button>
+</nav>
+<section id="notes" hidden>
+<div id="lesson-lines" aria-live="polite"></div>
+<footer><span id="step-caption"></span><a id="see-guide" target="_blank" rel="noopener noreferrer">View the source</a><a id="see-arabic" target="_blank" rel="noopener noreferrer" lang="ar" dir="rtl">الدليل بالعربية</a></footer>
+</section>
+</section>
+
+<script>
+const slides=[{"kind": "Worked example", "head": "Closed, yet still waiting", "note": "The example has an approved reply and a later review on the calendar. Can one decision unlock the other?", "value": "2 decisions", "action": "Trace the referral", "figure": "<div class=\"rows\"><div class=\"row ok\" data-cell=\"r1\"><b>Incoming letter<\/b><strong>Approved<\/strong><\/div><div class=\"row ok\" data-cell=\"r2\"><b>Outgoing reply<\/b><strong>Approved<\/strong><\/div><div class=\"row bad\" data-cell=\"r3\"><b>File review<\/b><strong>Waiting<\/strong><\/div><\/div>", "asset": "case"}, {"kind": "Worked example", "head": "Record a referral", "note": "The requester refers the approved letter to another active requester. Check the recipient before saving.", "value": "Same unit", "action": "Inspect the receipt", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Letter<\/b><strong>Training item 17<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Sender<\/b><strong>Requester A<\/strong><\/div><div class=\"row hot\" data-cell=\"r3\"><b>Recipient<\/b><strong>Requester B<\/strong><\/div><\/div>", "asset": "send"}, {"kind": "Guide excerpt", "head": "Who confirms receipt?", "note": "The referral is still assigned to requester B. Who can record receipt?", "value": "Choose one", "action": "Check the reason", "figure": "<div class=\"excerpt\"><small>PRODUCT GUIDE<\/small><blockquote data-cell=\"quote\">The current recipient acknowledges receipt.<\/blockquote><span class=\"origin\">ghayl-docs / docs / en / product<\/span><\/div>", "asset": "receipt"}, {"kind": "Worked example", "head": "Check the closure record", "note": "Keep a reason in the history. In this example the reply has been approved and the recipient has acknowledged it.", "value": "One reason", "action": "Close the sample", "figure": "<div class=\"rows\"><div class=\"row ok\" data-cell=\"r1\"><b>Reply<\/b><strong>Approved<\/strong><\/div><div class=\"row ok\" data-cell=\"r2\"><b>Receipt<\/b><strong>Acknowledged<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Reason<\/b><strong>Response filed<\/strong><\/div><\/div>", "asset": "ready"}, {"kind": "Worked example", "head": "The file stays intact", "note": "Closure and disposition review are separate events. The sample record can still be consulted by authorized readers.", "value": "Closed", "action": "Check the file plan", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Day 1<\/b><strong>Declared<\/strong><\/div><div class=\"row hot\" data-cell=\"r2\"><b>Day 4<\/b><strong>Closed<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Attachments<\/b><strong>Preserved<\/strong><\/div><\/div>", "asset": "closed"}, {"kind": "Guide excerpt", "head": "Which event starts the schedule?", "note": "Our fictional schedule names closure as the trigger. Which day starts its clock?", "value": "Choose one", "action": "Inspect the schedule", "figure": "<div class=\"excerpt\"><small>PRODUCT GUIDE<\/small><blockquote data-cell=\"quote\">Select declaration or closure as the start.<\/blockquote><span class=\"origin\">ghayl-docs / docs / en / product<\/span><\/div>", "asset": "start"}, {"kind": "Worked example", "head": "Record the file plan once", "note": "Record a reason, an approved schedule reference, a term and a trigger. This example uses an illustrative term.", "value": "Day 4", "action": "Inspect active holds", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Classification<\/b><strong>Operations<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Schedule<\/b><strong>Training plan<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Term<\/b><strong>7 days<\/strong><\/div><div class=\"row hot\" data-cell=\"r4\"><b>Trigger<\/b><strong>Closure<\/strong><\/div><\/div>", "asset": "plan"}, {"kind": "Worked example", "head": "Release one of two holds", "note": "The review is due. Each hold has its own identifier and its own reason.", "value": "1 remains", "action": "Check the restriction", "figure": "<div class=\"rows\"><div class=\"row ok\" data-cell=\"r1\"><b>H1<\/b><strong>Released<\/strong><\/div><div class=\"row bad\" data-cell=\"r2\"><b>H2<\/b><strong>Active<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Review date<\/b><strong>Reached<\/strong><\/div><\/div>", "asset": "holds"}, {"kind": "Guide excerpt", "head": "Can one remaining hold block review?", "note": "Wait for an authorized release of the exact outstanding hold.", "value": "One active", "action": "Check the reviewer", "figure": "<div class=\"excerpt\"><small>PRODUCT GUIDE<\/small><blockquote data-cell=\"quote\">A remaining hold blocks disposition review and the digest manifest.<\/blockquote><span class=\"origin\">ghayl-docs / docs / en / product<\/span><\/div>", "asset": "blocked"}, {"kind": "Worked example", "head": "Select an independent reviewer", "note": "Both holds are released. The next reviewer must be authorized and independent of the two earlier roles.", "value": "Ready?", "action": "Read the decision", "figure": "<div class=\"rows\"><div class=\"row ok\" data-cell=\"r1\"><b>Review due<\/b><strong>Yes<\/strong><\/div><div class=\"row ok\" data-cell=\"r2\"><b>Holds remaining<\/b><strong>0<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Who decides?<\/b><strong>Select a role<\/strong><\/div><\/div>", "asset": "review"}, {"kind": "Guide excerpt", "head": "What if another hold arrives?", "note": "Reviewers can retain the record or recommend disposition. This workflow preserves the files.", "value": "Recheck", "action": "Start again", "figure": "<div class=\"excerpt\"><small>PRODUCT GUIDE<\/small><blockquote data-cell=\"quote\">A new hold invalidates a previous recommendation.<\/blockquote><span class=\"origin\">ghayl-docs / docs / en / product<\/span><\/div>", "asset": "decision"}];
+let index=0;
+const practice={"chapters": [{"topic_order": 6, "en": "Record a referral and close the letter", "ar": "تسجيل إحالة وإغلاق الخطاب", "cue": 1, "entry": 0}, {"topic_order": 8, "en": "Follow the file plan and outstanding holds", "ar": "متابعة خطة الحفظ وأوامر التعليق القائمة", "cue": 13, "entry": 4}], "steps": {"case": {"chapter": 0, "label": "1 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "The letter and its reply are approved. Why is review still blocked?", "ar": "اعتُمد الخطاب والردّ عليه. فلماذا ما زالت المراجعة متوقّفة؟"}, {"en": "Let’s trace two separate decisions using a Ghayl Docs example.", "ar": "لنتتبّع قرارين منفصلين بمثال من غَيْل دوكس."}]}, "send": {"chapter": 0, "label": "2 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "Start with an approved incoming letter in the training unit.", "ar": "ابدأ بخطاب وارد معتمد في وحدة التدريب."}, {"en": "Requester A records a referral to another active requester.", "ar": "يسجّل مقدّم الطلب ألف إحالة إلى مقدّم طلب آخر نشط."}, {"en": "The recipient is B, in that same unit.", "ar": "المستلم هو باء في الوحدة نفسها."}]}, "receipt": {"chapter": 0, "label": "3 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "Who should acknowledge the letter, the sender or the current recipient?", "ar": "من يُقرّ بالاستلام، المرسل أم المستلم الحالي؟"}, {"en": "B is the current recipient. B must acknowledge receipt.", "ar": "باء هو المستلم الحالي. وعليه الإقرار بالاستلام."}]}, "ready": {"chapter": 0, "label": "4 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "Our letter required a reply. We already have an approved one.", "ar": "يتطلّب الخطاب ردًّا. ولدينا بالفعل ردّ معتمد."}, {"en": "The referral now has a receipt. One more detail remains.", "ar": "صار للإحالة إقرار بالاستلام. بقي تفصيل واحد."}, {"en": "Enter a reason for closing the record, such as response filed.", "ar": "أدخل سببًا للإغلاق، مثل حفظ الردّ في الملفّ."}]}, "closed": {"chapter": 1, "label": "5 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "In this exercise the letter closes on day four.", "ar": "في هذا التمرين نُغلق الخطاب في اليوم الرابع."}, {"en": "The attachments remain available to authorized readers.", "ar": "تبقى المرفقات متاحة للقرّاء المخوّلين."}, {"en": "Look back at day one. The record was already declared.", "ar": "عُد إلى اليوم الأوّل. كان السجلّ قد أُعلن بالفعل."}]}, "start": {"chapter": 1, "label": "6 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "The file plan can start at declaration or closure.", "ar": "يمكن أن تبدأ مدّة الحفظ من الإعلان أو الإغلاق."}, {"en": "Our training schedule uses closure. Which day starts the clock?", "ar": "يستخدم جدول التدريب الإغلاق. أيّ يوم يبدأ منه العدّ؟"}]}, "plan": {"chapter": 1, "label": "7 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "Day four. Check the classification and approved schedule reference.", "ar": "اليوم الرابع. راجع التصنيف ومرجع الجدول المعتمد."}, {"en": "Record the reason, the term and the trigger when declaring the record.", "ar": "سجّل السبب والمدّة وحدث البداية عند إعلان السجلّ."}, {"en": "Seven days is just the term in our fictional schedule.", "ar": "الأيّام السبعة مدّة افتراضية تخصّ تمريننا فقط."}]}, "holds": {"chapter": 1, "label": "8 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "Now the review date has arrived. Two holds were recorded.", "ar": "حان موعد المراجعة الآن. سبق تسجيل أمرَي تعليق."}, {"en": "An authorized person releases the first hold by its identifier.", "ar": "يرفع شخص مخوّل أمر التعليق الأوّل باستخدام معرّفه."}, {"en": "The second hold is still active. Can review proceed?", "ar": "ما زال أمر التعليق الثاني ساريًا. هل تبدأ المراجعة؟"}]}, "blocked": {"chapter": 1, "label": "9 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "One active hold blocks the review, even after the due date.", "ar": "يمنع أمر تعليق واحد المراجعة حتى بعد حلول الموعد."}]}, "review": {"chapter": 1, "label": "10 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "Suppose the second hold has now been released as well.", "ar": "لنفترض أنّ أمر التعليق الثاني رُفع الآن أيضًا."}, {"en": "Can the person who declared the record make the decision?", "ar": "هل يحقّ لمن أعلن السجلّ أن يتّخذ القرار؟"}, {"en": "Choose an authorized reviewer independent of both requester and declarant.", "ar": "اختر مراجعًا مخوّلًا مستقلًا عن مقدّم الطلب ومُعلن السجلّ."}]}, "decision": {"chapter": 1, "label": "11 / 11", "reference": "https://ghaylstack.github.io/ghayl-docs/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-docs/docs/ar/product/index.html", "lines": [{"en": "They can retain the record or recommend disposition. Files stay intact.", "ar": "يمكنه حفظ السجلّ أو التوصية بالتصرّف فيه. وتبقى الملفات سليمة."}, {"en": "Add another hold. What happens to that earlier recommendation?", "ar": "أضف أمر تعليق آخر. ماذا يحدث للتوصية السابقة؟"}]}}};
+const byId=id=>document.getElementById(id);
+
+const questions={"receipt": {"correct": "Requester B", "incorrect": "Requester A", "hint": "Check the current recipient. A sent this referral and B received it."}, "start": {"correct": "Day 4", "incorrect": "Day 1", "hint": "Day one is declaration. The sample schedule uses the later closure event."}, "review": {"correct": "Independent reviewer", "incorrect": "Declarant", "hint": "The person who declared the record cannot make this review decision."}};
+const alternate=byId('alternate');
+function activate(){
+ const q=questions[slides[index].asset];
+ alternate.hidden=!q;
+ byId('foot').dataset.question=q?'yes':'no';
+ byId('foot').dataset.position=index%2?'first':'second';
+ if(q){
+   byId('advance').textContent=q.correct;
+   alternate.textContent=q.incorrect;
+   alternate.classList.remove('picked');
+ }
+}
+alternate.onclick=()=>{
+  alternate.classList.add('picked');
+  byId('note').textContent=questions[slides[index].asset].hint;
+};
+
+function updateNotes() {
+ const active=slides[index].asset;
+ const section=practice.steps[active];
+ const currentChapter=practice.chapters[section.chapter];
+ document.getElementById('chapter-en').textContent=(section.chapter+1)+'  ·  '+currentChapter.en;
+ document.getElementById('chapter-ar').textContent=currentChapter.ar;
+ document.getElementById('current-chapter').open=false;
+ const lines=document.getElementById('lesson-lines');
+ lines.replaceChildren();
+ for (const pair of section.lines){
+  const row=document.createElement('div');row.className='lesson-pair';
+  for (const lang of ['en','ar']){
+    const part=document.createElement('p');part.lang=lang;
+    part.dir=lang==='ar'?'rtl':'ltr';
+    part.textContent=pair[lang];
+    row.appendChild(part);
+  }
+  lines.appendChild(row);
+ }
+ const current=document.getElementById('see-guide');
+ current.href=section.reference;
+ document.getElementById('see-arabic').href=section.guide_ar;
+ document.getElementById('step-caption').textContent=section.label;
+}
+const heading=document.getElementById("chapter-options");
+for(const [i,c] of practice.chapters.entries()){
+ const option=document.createElement('button');
+ option.type='button';option.dataset.index=String(i);
+ for(const lang of ['en','ar']){
+   let name=document.createElement('span');
+   name.lang=lang;name.dir=lang==='ar'?'rtl':'ltr';
+   name.textContent=lang==='en'?(i+1)+'  ·  '+c.en:c.ar;
+   option.appendChild(name);
+ }
+ option.onclick=()=>{
+    paint(c.entry);
+    document.getElementById('title').focus({preventScroll:true});
+    document.getElementById('page').scrollIntoView({behavior:'instant',block:'start'});
+ };
+ heading.appendChild(option);
+}
+document.getElementById('read-step').addEventListener('click',()=>{
+ const button=document.getElementById('read-step');
+ const panel=document.getElementById('notes');
+ const show=button.getAttribute('aria-expanded')!=='true';
+ button.setAttribute('aria-expanded',String(show));
+ panel.hidden=!show;
+ if(show){panel.scrollIntoView({behavior:'instant',block:'nearest'});}
+});
+
+function paint(i){
+ index=(i+slides.length)%slides.length;
+ const v=slides[index];
+ for(const [id,key] of [['title','head'],['kind','kind'],['figure','figure'],['value','value'],['note','note'],['advance','action']])byId(id).innerHTML=v[key];
+ byId("back").disabled=index===0;
+ byId("number").textContent=String(index+1).padStart(2,"0")+" / "+slides.length;
+ byId("fill").style.width=(100*(index+1)/slides.length)+"%";
+ byId("page").dataset.view=v.asset;
+ updateNotes();
+ activate();
+}
+byId("advance").onclick=()=>paint(index+1);
+byId("back").onclick=()=>paint(Math.max(0,index-1));
+addEventListener("keydown",e=>{if(["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;if(e.key==="ArrowRight")paint(index+1);if(e.key==="ArrowLeft")paint(Math.max(0,index-1))});
+paint(0);
+if(location.hash==='#ar'){
+ document.getElementById('read-step').setAttribute('aria-expanded','true');
+ document.getElementById('notes').hidden=false;
+}
+</script>
+</body>
+</html>

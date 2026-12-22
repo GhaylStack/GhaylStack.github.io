@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" href="../brand.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty Rows on Screen, Twenty-Three in the Export. Why? | Ghayl Shield</title>
+<style>
+*{box-sizing:border-box}
+html{font-family:"Segoe UI",Arial,sans-serif;background:#080f20;color:#f6fafc}
+body{display:grid;place-items:center;min-height:100vh;margin:0}
+#page{width:min(1240px,99vw);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(119deg,#0a2035 43%,#094252 148%);border:1px solid #31516e;border-radius:29px;padding:33px 48px 29px}
+#page:after{content:"";z-index:-1;position:absolute;right:-150px;top:-405px;width:860px;height:620px;border:1px solid #53d9d425;border-radius:52% 70%;transform:rotate(-14deg);box-shadow:0 22px 0 #32e9d10a,0 44px 0 #32e9d107,0 66px 0 #32e9d104}
+#header,#foot,.align{display:flex;align-items:center;gap:14px}
+#header{font-size:27px;font-weight:620;letter-spacing:-.5px}
+img{width:34px;height:auto}
+#kind{font-size:19px;font-weight:650;letter-spacing:2px;text-transform:uppercase;margin-left:auto;color:#59f7d6}
+#title{font-size:49px;line-height:1.13;margin:24px 0 24px;letter-spacing:-1.4px;font-weight:650}
+#content{display:grid;grid-template-columns:683px 1fr;align-items:center;gap:48px;min-height:322px}
+#figure{min-width:0;width:100%}
+svg{display:block;width:100%}
+table{width:100%;border-collapse:collapse}
+.rows,.excerpt{background:#f0f6f9;color:#102d4b;border-radius:19px;padding:12px 23px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:2px solid #d4e2eb;padding:16px 8px;font-size:28px;line-height:1.18;letter-spacing:-.45px}
+.row:last-child{border-bottom:none}
+.row b{font-weight:540;color:#3f586f}
+.row strong{text-align:right;font-weight:650}
+.row.ok strong,.row.ok b{color:#007576}
+.row.bad strong,.row.bad b{color:#aa3d39}
+.row.hot{background:#c4f5ed;border-radius:10px}
+#aside{border-left:3px solid #3ed2c9;padding-left:26px}
+#value{font-size:54px;font-weight:690;line-height:1.08;color:#59f7d6;letter-spacing:-1.4px;text-wrap:balance}
+#note{font-size:29px;color:#d0e2ed;line-height:1.34;margin:18px 0 0;text-wrap:pretty}
+.excerpt{padding:30px 34px;background:#e7f4f7}
+.excerpt small{font-size:18px;letter-spacing:2px;color:#007b81;font-weight:700}
+blockquote{margin:19px 0 27px;font-size:33px;font-weight:550;letter-spacing:-.6px;line-height:1.27}
+.origin{font:20px/1.3 Consolas,monospace;color:#4a6978}
+.code{background:#061424;border:1px solid #326475}
+.code blockquote{font:32px/1.28 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#f6fafc}
+.code .origin,.code small{color:#68e5d9}
+#foot{margin-top:31px;padding-top:23px;border-top:1px solid #28506a}
+#track{width:129px;height:5px;background:#31556e;border-radius:8px}
+#fill{display:block;height:100%;background:#43e4e3;border-radius:8px}
+#number{font:21px/1.2 Consolas,monospace;color:#c1d7e7}
+button{background:transparent;border:1px solid #42617a;font:600 22px/1.2 "Segoe UI",Arial,sans-serif;color:#d0e2ed;border-radius:11px;padding:12px 19px;cursor:pointer}
+button:focus-visible{outline:3px solid #f6fafc;outline-offset:3px}
+#back{margin-left:auto}
+#advance{background:#59f7d6;border-color:#59f7d6;color:#093645}
+button:disabled{opacity:.42;cursor:default}
+@media(max-width:1180px){
+ body{min-height:auto}#page{padding:25px 22px}#content{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+ #title{font-size:38px}#value{font-size:39px}#note{font-size:23px}.row,blockquote{font-size:23px}.origin{font-size:16px}
+}
+@media(max-width:720px){
+ #content{display:flex;flex-direction:column;min-height:0}#title{font-size:29px}#value{font-size:31px}#note{font-size:21px}
+ .row,blockquote{font-size:18px}.row{padding:13px 5px}.rows{padding:6px 10px}.excerpt{padding:18px}
+ #header{font-size:17px}#header img{width:23px}#kind{font-size:11px;letter-spacing:1px}
+ #aside{width:100%;padding-left:17px}#track{display:none}#foot{gap:8px;flex-wrap:wrap}button{font-size:14px;padding:10px}
+ #number{font-size:12px}.origin{font-size:13px}.code blockquote{font-size:19px}
+}
+body{align-content:center;gap:14px;padding-block:16px}
+#page .row b,#page .row strong{min-width:0;overflow-wrap:anywhere}
+#study{width:min(1240px,99vw);padding:8px 14px;min-width:0}
+#study nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#current-chapter,#read-step{border:1px solid #365c72;border-radius:12px;background:#0a2035;font:600 clamp(15px,1.6vw,21px)/1.45 "Segoe UI",Arial,sans-serif;color:#dcf7ff;padding:10px 14px;max-width:100%}
+#current-chapter{flex:1;min-width:180px;overflow-wrap:anywhere;position:relative}
+#current-chapter summary,#chapter-options button{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:16px;cursor:pointer;padding-right:28px;text-align:left;font-size:18px;color:#dcf7ff}
+#current-chapter summary{list-style:none}
+#current-chapter:not([open]) #chapter-options{display:none}
+#current-chapter summary::after{position:absolute;right:18px;top:16px;content:"";height:10px;width:10px;border:solid #59f7d6;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#current-chapter[open] summary::after{transform:rotate(225deg)}
+#current-chapter [lang=ar]{text-align:right;color:#d5eee9}
+#chapter-options button{margin-top:10px;padding:9px 15px;line-height:1.5}
+#chapter-options button:hover{background:#124254}
+#current-chapter summary:focus-visible{outline:2px solid #59f7d6;outline-offset:5px;border-radius:4px}
+#read-step{color:#59f7d6;padding-inline:18px}
+#study button:focus-visible,#study a:focus-visible,#study select:focus-visible{outline:3px solid #59f7d6;outline-offset:2px}
+#notes{padding:17px 0;font-size:19px;line-height:1.5;overflow-wrap:anywhere}
+#notes .lesson-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:14px 12px;border-bottom:1px solid #27475a}
+#notes a{color:#94ece5;text-underline-offset:4px}
+#notes p{margin:0;color:#d0e2ed}
+#notes p[lang=ar]{font-size:1.14em;line-height:1.55}
+#notes footer{margin:15px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#step-caption{color:#94ece5;font-size:17px}
+#page:focus,#title:focus{outline:none}
+@media(max-width:720px){
+ body{padding-block:5px;gap:5px}
+ #study{padding-inline:6px}
+ #study nav{display:grid;grid-template-columns:1fr;gap:9px}
+ #current-chapter summary,#chapter-options button{grid-template-columns:minmax(0,1fr);font-size:16px;gap:3px;padding-right:23px}
+ #current-chapter [lang=ar]{font-size:17px}
+ #notes .lesson-pair{grid-template-columns:1fr;gap:8px;padding-block:12px}
+ #notes p{font-size:17px}
+ #notes p[lang=ar]{font-size:20px}
+ #foot #back{display:block}
+ #page #foot{flex-wrap:wrap;gap:8px}
+ #page #foot button{white-space:normal;overflow-wrap:anywhere;max-width:100%;font-size:14px}
+ #page .row{font-size:17px;gap:10px}
+ #page .origin{overflow-wrap:anywhere}
+ #page .sandbox input,#page .sandbox select{max-width:100%}
+ #page #value{font-size:27px}
+ #page .paper{height:auto}
+}
+@media(max-width:380px){#page .row{display:flex;flex-wrap:wrap;justify-content:space-between}#page{padding-inline:16px}#page .row b,#page .row strong{font-size:16px}}
+
+.returnbar{width:min(1240px,97vw);margin-inline:auto;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;font-weight:600}
+.returnbar a{color:#85efdf;text-decoration:none}.returnbar a:hover{text-decoration:underline}
+main .returnbar{width:100%}@media(max-width:460px){.returnbar{font-size:14px;gap:6px;flex-wrap:wrap}}
+#page:after{inset:0;transform:none;height:auto;width:auto;border:none;border-radius:0;box-shadow:none;background:radial-gradient(ellipse 520px 410px at 85% -190px,transparent 99%,#53d9d425 99.25%,transparent 99.6%)}
+</style>
+</head>
+<body><nav class="returnbar" aria-label="GhaylStack"><a lang="en" href="../index.html#app-shield">← GhaylStack Learn</a><a href="../ar/index.html#app-shield" lang="ar" dir="rtl">العودة إلى التمارين ←</a></nav>
+<main id="page">
+<header id="header"><img src="../brand.svg" alt=""><span>Ghayl Shield</span><span id="kind"></span></header>
+<h1 id="title" tabindex="-1"></h1>
+<div id="content">
+<div id="figure"></div>
+<div id="aside"><div id="value"></div><p id="note"></p></div>
+</div>
+<footer id="foot"><span id="number"></span><span id="track"><i id="fill"></i></span>
+<button type="button" id="back">Back</button><button type="button" id="advance"></button>
+</footer>
+</main>
+<section id="study" aria-label="Study tools">
+<nav aria-label="Choose a chapter">
+<details id="current-chapter">
+<summary id="chapter-summary" aria-label="Chapters / الفصول"><span id="chapter-en"></span><span id="chapter-ar" lang="ar" dir="rtl"></span></summary>
+<div id="chapter-options"></div>
+</details>
+<button type="button" id="read-step" aria-expanded="false" aria-controls="notes">Step notes &nbsp; / &nbsp; <span lang="ar" dir="rtl">الشرح بالعربية</span></button>
+</nav>
+<section id="notes" hidden>
+<div id="lesson-lines" aria-live="polite"></div>
+<footer><span id="step-caption"></span><a id="see-guide" target="_blank" rel="noopener noreferrer">View the source</a><a id="see-arabic" target="_blank" rel="noopener noreferrer" lang="ar" dir="rtl">الدليل بالعربية</a></footer>
+</section>
+</section>
+
+<script>
+const slides=[{"kind": "Worked example", "head": "Why do the counts differ?", "note": "A page of controls and a filtered export answer different questions.", "value": "20 or 23?", "action": "Inspect the list", "figure": "<svg role=\"img\" aria-label=\"Measured values\" viewBox=\"0 0 700 310\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"700\" height=\"310\" fill=\"#ebf3f7\" rx=\"18\"/><path d=\"M180 12V298\" stroke=\"#9fbbc8\" stroke-width=\"3\"/><text x=\"18\" y=\"96.5\" font-size=\"25\" font-weight=\"650\" fill=\"#0a3146\">Page one<\/text><rect x=\"180.0\" y=\"72.5\" width=\"333.0434782608695\" height=\"30\" fill=\"#07848a\" rx=\"7\"/><text x=\"679\" y=\"96.5\" font-size=\"27\" font-weight=\"700\" text-anchor=\"end\" fill=\"#0a3146\">20<\/text><text x=\"18\" y=\"231.5\" font-size=\"25\" font-weight=\"650\" fill=\"#0a3146\">Export<\/text><rect x=\"180.0\" y=\"207.5\" width=\"382.99999999999994\" height=\"30\" fill=\"#426b88\" rx=\"7\"/><text x=\"679\" y=\"231.5\" font-size=\"27\" font-weight=\"700\" text-anchor=\"end\" fill=\"#0a3146\">23<\/text><\/svg>", "asset": "counts"}, {"kind": "Worked example", "head": "Start with the same filters", "note": "The sample uses one authorized unit and a single review status. The filter stays fixed.", "value": "23 controls", "action": "Inspect the service guide", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Unit<\/b><strong>Training team<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Status<\/b><strong>In review<\/strong><\/div><div class=\"row hot\" data-cell=\"r3\"><b>All matches<\/b><strong>23 controls<\/strong><\/div><\/div>", "asset": "list"}, {"kind": "Guide excerpt", "head": "What fits on one page?", "note": "The reporting service returns a page at a time. Compare the whole filtered result.", "value": "Page limit", "action": "Count both pages", "figure": "<div class=\"excerpt\"><small>ARCHITECTURE<\/small><blockquote data-cell=\"quote\">List pages contain up to 20 records.<\/blockquote><span class=\"origin\">ghayl-shield / docs / en / architecture<\/span><\/div>", "asset": "page"}, {"kind": "Worked example", "head": "Reconcile the two pages", "note": "Keep the same filter for the export. A change in scope would make this comparison unreliable.", "value": "20 + 3", "action": "Read the activity history", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Page one<\/b><strong>20<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Page two<\/b><strong>3<\/strong><\/div><div class=\"row hot\" data-cell=\"r3\"><b>All matching rows<\/b><strong>23<\/strong><\/div><\/div>", "asset": "pages"}, {"kind": "Guide excerpt", "head": "A separate list for a single control", "note": "The activity history of one control has its own count.", "value": "25 events", "action": "Look back through time", "figure": "<div class=\"excerpt\"><small>DOCUMENTED LIMITS<\/small><blockquote data-cell=\"quote\">Activity loads 20 events at a time.<\/blockquote><span class=\"origin\">ghayl-shield / docs / en / known-limitations<\/span><\/div>", "asset": "events"}, {"kind": "Worked example", "head": "Which event came first?", "note": "Open the previous events to see the initial submission. Keep control and event counts separate.", "value": "5 earlier", "action": "Review export contents", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Newest events<\/b><strong>25 through 6<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Earlier events<\/b><strong>5 through 1<\/strong><\/div><div class=\"row hot\" data-cell=\"r3\"><b>First event<\/b><strong>Submission<\/strong><\/div><\/div>", "asset": "timeline"}, {"kind": "Guide excerpt", "head": "What stays out of the report?", "note": "The filtered export spans matching controls across pages. The activity history stays separate.", "value": "23 rows", "action": "Check the project guide", "figure": "<div class=\"excerpt\"><small>PRODUCT GUIDE<\/small><blockquote data-cell=\"quote\">Evidence references are omitted.<\/blockquote><span class=\"origin\">ghayl-shield / docs / en / product<\/span><\/div>", "asset": "export"}, {"kind": "Guide excerpt", "head": "What can a browser test prove?", "note": "Use a disposable local dataset for separate workflow and persistence checks.", "value": "Test plan", "action": "Plan the role check", "figure": "<div class=\"excerpt\"><small>TESTING GUIDE<\/small><blockquote data-cell=\"quote\">The Playwright suite intercepts HTTP calls.<\/blockquote><span class=\"origin\">ghayl-shield / docs / en / testing<\/span><\/div>", "asset": "tests"}, {"kind": "Test plan", "head": "Follow one corrected record", "note": "Keep only synthetic references. Compare the corrected status before and after reopening the sample.", "value": "Two roles", "action": "Read the export limit", "figure": "<div class=\"rows\"><div class=\"row \" data-cell=\"r1\"><b>Owner<\/b><strong>Submit sample<\/strong><\/div><div class=\"row \" data-cell=\"r2\"><b>Reviewer<\/b><strong>Return with reason<\/strong><\/div><div class=\"row \" data-cell=\"r3\"><b>Owner<\/b><strong>Replace sample<\/strong><\/div><div class=\"row \" data-cell=\"r4\"><b>Reviewer<\/b><strong>Review again<\/strong><\/div><\/div>", "asset": "roles"}, {"kind": "Guide excerpt", "head": "Check the documented export limit", "note": "The sample fits within this limit. Reduce the scope for a larger export.", "value": "Filter first", "action": "Prepare a recovery exercise", "figure": "<div class=\"excerpt\"><small>DOCUMENTED LIMITS<\/small><blockquote data-cell=\"quote\">Narrow CSV exports to 2,000 controls or fewer.<\/blockquote><span class=\"origin\">ghayl-shield / docs / en / known-limitations<\/span><\/div>", "asset": "limit"}, {"kind": "Guide excerpt", "head": "Restore a disposable copy", "note": "Review the migration and backup plan. On an isolated copy, verify the list count and activity after recovery.", "value": "Check again", "action": "Check release scope", "figure": "<div class=\"excerpt\"><small>DEPLOYMENT GUIDE<\/small><blockquote data-cell=\"quote\">Test a restore with matching application binaries.<\/blockquote><span class=\"origin\">ghayl-shield / docs / en / deployment<\/span><\/div>", "asset": "recovery"}, {"kind": "Guide excerpt", "head": "What is outside this workflow?", "note": "Use the documented review process for an authorized report. Avoid assuming automatic provider updates.", "value": "Manual intake", "action": "Start again", "figure": "<div class=\"excerpt\"><small>ROADMAP<\/small><blockquote data-cell=\"quote\">Direct provider polling and signature verification remain outside this build.<\/blockquote><span class=\"origin\">ghayl-shield / docs / en / roadmap<\/span><\/div>", "asset": "scope"}];
+let index=0;
+const practice={"chapters": [{"topic_order": 11, "en": "Separate the control list from its history", "ar": "فصل قائمة الضوابط عن سجلّ النشاط", "cue": 1, "entry": 0}, {"topic_order": 12, "en": "Plan a review check and read the limits", "ar": "تخطيط فحص المراجعة وقراءة القيود", "cue": 15, "entry": 7}, {"topic_order": 13, "en": "Rehearse recovery and confirm scope", "ar": "التدرّب على الاستعادة والتحقّق من النطاق", "cue": 22, "entry": 10}], "steps": {"counts": {"chapter": 0, "label": "1 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/product/index.html", "lines": [{"en": "Twenty controls on screen. Twenty-three in the export.", "ar": "عشرون ضابطًا على الشاشة. وثلاثة وعشرون في التصدير."}, {"en": "Did the report add three unexpected records?", "ar": "هل أضاف التقرير ثلاثة سجلات لم نتوقّعها؟"}]}, "list": {"chapter": 0, "label": "2 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/product/index.html", "lines": [{"en": "Let’s reconcile a Ghayl Shield example with fictional review records.", "ar": "لنطابق مثالًا من غَيْل شيلد بسجلات مراجعة افتراضية."}, {"en": "Select one authorized unit and one review status.", "ar": "اختر وحدة مخوّلة وحالة مراجعة واحدة."}, {"en": "Our sample has twenty-three matching controls.", "ar": "تتضمّن عيّنتنا ثلاثة وعشرين ضابطًا مطابقًا."}]}, "page": {"chapter": 0, "label": "3 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/architecture/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/architecture/index.html", "lines": [{"en": "The reporting service returns up to twenty records per page.", "ar": "تعيد خدمة التقارير عشرين سجلًّا في الصفحة على الأكثر."}]}, "pages": {"chapter": 0, "label": "4 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/product/index.html", "lines": [{"en": "Twenty fit on the first page. Three remain on the second.", "ar": "تسع الصفحة الأولى عشرين. وتبقى ثلاثة في الصفحة الثانية."}, {"en": "With the same filters, the export includes both pages.", "ar": "مع المرشّحات نفسها يشمل التصدير الصفحتين."}]}, "events": {"chapter": 0, "label": "5 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/known-limitations/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/known-limitations/index.html", "lines": [{"en": "Now open one control. Its activity has a separate list.", "ar": "افتح ضابطًا واحدًا الآن. لنشاطه قائمة مستقلّة."}, {"en": "Suppose this control has twenty-five events.", "ar": "لنفترض أنّ لهذا الضابط خمسة وعشرين حدثًا."}]}, "timeline": {"chapter": 0, "label": "6 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/product/index.html", "lines": [{"en": "The latest twenty take us back to event six.", "ar": "تُرجعنا الأحداث العشرون الأخيرة إلى الحدث السادس."}, {"en": "Load the earlier events to find the first submission.", "ar": "حمّل الأحداث الأقدم للوصول إلى التقديم الأوّل."}]}, "export": {"chapter": 0, "label": "7 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/product/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/product/index.html", "lines": [{"en": "The control export omits evidence references.", "ar": "يستبعد ملفّ تصدير الضوابط مراجع الأدلة."}, {"en": "Its twenty-three rows describe matching controls, regardless of activity size.", "ar": "تصف صفوفه الثلاثة والعشرون الضوابط المطابقة مهما بلغ حجم النشاط."}]}, "tests": {"chapter": 1, "label": "8 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/testing/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/testing/index.html", "lines": [{"en": "How would you test this workflow on a training copy?", "ar": "كيف تختبر هذا المسار على نسخة تدريبية؟"}, {"en": "Run the project and integration checks with fictional records.", "ar": "شغّل اختبارات المشروع والتكامل بسجلات افتراضية."}, {"en": "The browser suite simulates responses. Check persistence separately.", "ar": "تحاكي اختبارات المتصفّح الردود. افحص بقاء البيانات على حدة."}]}, "roles": {"chapter": 1, "label": "9 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/testing/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/testing/index.html", "lines": [{"en": "Have a reviewer return a sample submission with a reason.", "ar": "اطلب من المراجع إعادة عيّنة مقدّمة مع ذكر السبب."}, {"en": "The owner replaces the sample. A different person reviews it.", "ar": "يستبدل المالك العيّنة. ويراجعها شخص آخر."}, {"en": "Reopen the record and check the activity and status together.", "ar": "أعد فتح السجلّ وراجع النشاط والحالة معًا."}]}, "limit": {"chapter": 1, "label": "10 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/known-limitations/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/known-limitations/index.html", "lines": [{"en": "For a large export, narrow the selection to two thousand controls or fewer.", "ar": "عند التصدير الكبير ضيّق الاختيار إلى ألفَي ضابط أو أقلّ."}]}, "recovery": {"chapter": 2, "label": "11 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/deployment/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/deployment/index.html", "lines": [{"en": "Review the migration and backups. Rehearse recovery on an isolated copy.", "ar": "راجع الترحيل والنسخ الاحتياطية. تدرّب على الاستعادة في نسخة معزولة."}, {"en": "Use matching software, then compare the same control count and history.", "ar": "استخدم برنامجًا متوافقًا، ثم قارن عدد الضوابط وسجلّ النشاط نفسيهما."}]}, "scope": {"chapter": 2, "label": "12 / 12", "reference": "https://ghaylstack.github.io/ghayl-shield/docs/en/roadmap/index.html", "guide_ar": "https://ghaylstack.github.io/ghayl-shield/docs/ar/roadmap/index.html", "lines": [{"en": "The roadmap excludes automatic polling of external providers.", "ar": "تستبعد خطة التطوير الاستعلام التلقائي من المزوّدين الخارجيّين."}, {"en": "Try forty-one controls. How many rows belong on the last page?", "ar": "جرّب واحدًا وأربعين ضابطًا. كم صفًّا في الصفحة الأخيرة؟"}]}}};
+const byId=id=>document.getElementById(id);
+function updateNotes() {
+ const active=slides[index].asset;
+ const section=practice.steps[active];
+ const currentChapter=practice.chapters[section.chapter];
+ document.getElementById('chapter-en').textContent=(section.chapter+1)+'  ·  '+currentChapter.en;
+ document.getElementById('chapter-ar').textContent=currentChapter.ar;
+ document.getElementById('current-chapter').open=false;
+ const lines=document.getElementById('lesson-lines');
+ lines.replaceChildren();
+ for (const pair of section.lines){
+  const row=document.createElement('div');row.className='lesson-pair';
+  for (const lang of ['en','ar']){
+    const part=document.createElement('p');part.lang=lang;
+    part.dir=lang==='ar'?'rtl':'ltr';
+    part.textContent=pair[lang];
+    row.appendChild(part);
+  }
+  lines.appendChild(row);
+ }
+ const current=document.getElementById('see-guide');
+ current.href=section.reference;
+ document.getElementById('see-arabic').href=section.guide_ar;
+ document.getElementById('step-caption').textContent=section.label;
+}
+const heading=document.getElementById("chapter-options");
+for(const [i,c] of practice.chapters.entries()){
+ const option=document.createElement('button');
+ option.type='button';option.dataset.index=String(i);
+ for(const lang of ['en','ar']){
+   let name=document.createElement('span');
+   name.lang=lang;name.dir=lang==='ar'?'rtl':'ltr';
+   name.textContent=lang==='en'?(i+1)+'  ·  '+c.en:c.ar;
+   option.appendChild(name);
+ }
+ option.onclick=()=>{
+    paint(c.entry);
+    document.getElementById('title').focus({preventScroll:true});
+    document.getElementById('page').scrollIntoView({behavior:'instant',block:'start'});
+ };
+ heading.appendChild(option);
+}
+document.getElementById('read-step').addEventListener('click',()=>{
+ const button=document.getElementById('read-step');
+ const panel=document.getElementById('notes');
+ const show=button.getAttribute('aria-expanded')!=='true';
+ button.setAttribute('aria-expanded',String(show));
+ panel.hidden=!show;
+ if(show){panel.scrollIntoView({behavior:'instant',block:'nearest'});}
+});
+
+function paint(i){
+ index=(i+slides.length)%slides.length;
+ const v=slides[index];
+ for(const [id,key] of [['title','head'],['kind','kind'],['figure','figure'],['value','value'],['note','note'],['advance','action']])byId(id).innerHTML=v[key];
+ byId("back").disabled=index===0;
+ byId("number").textContent=String(index+1).padStart(2,"0")+" / "+slides.length;
+ byId("fill").style.width=(100*(index+1)/slides.length)+"%";
+ byId("page").dataset.view=v.asset;
+ updateNotes();
+}
+byId("advance").onclick=()=>paint(index+1);
+byId("back").onclick=()=>paint(Math.max(0,index-1));
+addEventListener("keydown",e=>{if(["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;if(e.key==="ArrowRight")paint(index+1);if(e.key==="ArrowLeft")paint(Math.max(0,index-1))});
+paint(0);
+if(location.hash==='#ar'){
+ document.getElementById('read-step').setAttribute('aria-expanded','true');
+ document.getElementById('notes').hidden=false;
+}
+</script>
+</body>
+</html>

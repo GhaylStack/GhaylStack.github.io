@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><link rel="icon" href="../brand.svg" type="image/svg+xml"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>GhaylStack • Practice</title><style>@font-face{font-family:Outfit;src:url(../fonts/outfit.woff2) format("woff2");font-display:swap;font-weight:100 900}
+@font-face{font-family:Jet;src:url(../fonts/jet.woff2) format("woff2");font-display:swap;font-weight:100 800}
+@font-face{font-family:Tajawal;src:url(../fonts/tajawal.woff2) format("woff2");font-display:swap;font-weight:500;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Tajawal;src:url(../fonts/tajawal-bold.woff2) format("woff2");font-display:swap;font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+
+
+*{box-sizing:border-box}html{--bg:#07131c;--ink:#edf8ff;--accent:#70ead4;--tone:#a4bcce;--mark:#ffcb76;--wash:#102632;--accent2:#65c9ff;font-family:Outfit,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);background-image:radial-gradient(ellipse at 82% 15%,#103140,transparent 65%);min-height:100%}html[data-p=assets]{--accent:#ffcc7a;--mark:#72edd1;--accent2:#b3b1fa}html[lang=ar]{font-family:Tajawal,Segoe UI,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px 0}main{width:min(1160px,94vw)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,a{font:inherit;cursor:pointer;touch-action:manipulation}button{background:transparent;border:0;color:inherit;padding:0;border-radius:9px}button:focus-visible,a:focus-visible{outline:4px solid var(--mark);outline-offset:5px}button:disabled{opacity:.42;cursor:default}
+header,footer,#top,#answers,#axis,#casefoot,.row,#result,#outside{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{font-size:19px;color:var(--tone);padding:20px 6px}header b{color:var(--ink);font-weight:600}#toggle{border:1px solid #33607a;padding:9px 16px}#frame{background:linear-gradient(116deg,#0d2331 0%,#0a1a27 100%);border:2px solid #274453;border-radius:26px;overflow:hidden;box-shadow:0 24px 50px #020d1526;position:relative}
+#progress{height:6px;background:#214353}#prog{height:100%;background:var(--accent)}#top{padding:25px 40px 12px;color:var(--tone);font-size:23px;font-weight:560}#top .row{justify-content:start;gap:13px}#brand{width:37px;height:37px}#brandText{color:var(--accent);font-size:25px}#counter{font:500 21px Jet,monospace;letter-spacing:.05em}#core{padding:5px 40px 0}h1{font-size:clamp(30px,3.4vw,47px);line-height:1.17;font-weight:610;letter-spacing:-.025em;margin:5px 0 28px}#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;overflow:hidden;border-radius:18px;background:#071925;border:1px solid #203f53;position:relative}
+.fact{text-align:start;position:relative;display:grid;align-content:center;gap:9px;padding:23px 30px 24px;min-height:144px;border-inline-start:1px solid #305062;overflow:hidden;min-width:0}.fact:first-child{border:none}.fact span{font-size:23px;color:var(--tone);letter-spacing:.006em}.fact b{font-size:clamp(24px,3vw,40px);font-weight:570;line-height:1.13;color:var(--accent);letter-spacing:-.025em}.fact:nth-child(2) b{color:var(--ink)}.fact:nth-child(3) b{color:var(--mark)}.fact b.small{font-size:31px}.fact b.tiny{font-size:26px}.fact:after{content:'';height:4px;position:absolute;inset-inline-start:30px;bottom:0;width:28px;background:currentColor;border-radius:5px 5px 0 0;opacity:.35}
+#answers{margin:20px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}#answers button{text-align:start;min-width:0;min-height:80px;display:flex;align-items:center;gap:14px;padding:13px 20px;border:2px solid #305061;border-radius:15px;background:#112d3e;font-size:26px;font-weight:520;line-height:1.1}#answers button:hover{border-color:var(--accent)}#answers b{font:600 20px Jet,monospace;width:37px;height:37px;display:grid;place-items:center;border-radius:50%;color:#b8cbdc;background:#1d4155;flex:none}#answers .chosen{border-color:var(--accent);color:var(--accent);background:#123d3d}#answers .chosen b{background:var(--accent);color:#092031}#answers .wrong{border-color:#ff9487;color:#ffaca1;background:#382830}#answers .wrong b{background:#ff9487;color:#092031}
+#result{padding:15px 21px;gap:18px;justify-content:flex-start;min-height:94px;border-radius:15px;background:#0c2637;color:#e6f4fc}#lead{flex:none;color:var(--accent2);font-size:25px;font-weight:600}#why{font-size:24px;line-height:1.25}#result.good #lead{color:var(--accent)}#result.bad #lead{color:#ffb5a1}
+#casefoot{padding:23px 40px;font-size:23px}#next{font-weight:620;background:var(--accent);color:#092030;padding:13px 25px;border-radius:12px;min-width:160px}#previous{color:#cae1ec}#score{font-size:21px;color:#9fbfcc}#outside{flex-wrap:wrap;align-items:flex-start}#outside span{max-width:65%;line-height:1.4}#reset{color:var(--tone)}html[lang=ar] *{letter-spacing:0!important}html[lang=ar] #counter{font-family:Tajawal,sans-serif}html[lang=ar] :is(#answers button,h1,.fact b,#why){line-height:1.37}html[lang=ar] #brandText{font-family:Outfit,Segoe UI,sans-serif}#conclusion{width:min(550px,90vw);padding:30px;color:var(--ink);background:#132d3d;border:1px solid #38667c;border-radius:20px}#conclusion::backdrop{background:#020e17bf}#conclusion h2{font-size:34px;margin:0 0 15px}#conclusion p{font-size:22px;color:var(--tone)}#conclusion button{font-size:20px;color:var(--accent);padding:10px 18px;border:1px solid #517187}
+@media(max-width:880px){header,footer{font-size:16px}#top,#casefoot{padding:18px}#core{padding:0 18px}#top,#brandText,#counter{font-size:17px}#top .row{gap:8px}#brand{width:29px;height:29px}#top{gap:8px}#counter{white-space:nowrap}h1{font-size:30px;margin:8px 0 18px}.fact{padding:15px 12px;min-height:113px}.fact b,.fact b.tiny,.fact b.small{font-size:23px}.fact span{font-size:17px}#answers button{padding:10px;gap:9px;font-size:20px}#answers b{width:28px;height:28px;font-size:16px}#why,#lead,#casefoot{font-size:19px}#score{font-size:16px}#next{min-width:0;padding:12px 14px}#outside span{max-width:100%}}
+@media(max-width:650px){body{padding:0;display:block}main{width:100%;padding:0 9px}#frame{border-radius:18px}header,footer{padding:13px 5px;font-size:15px}#toggle{padding:7px 12px}#top{flex-wrap:wrap;gap:5px;padding:14px}#brandText{font-size:17px}#headtype{display:none}#counter{font-size:14px}#core{padding:0 13px}h1{font-size:25px;margin:3px 0 14px}#facts,#answers{grid-template-columns:1fr;gap:0;border-radius:12px}.fact{grid-template-columns:1fr 1.1fr;align-items:center;min-height:52px;padding:9px 14px;border:0;border-block-start:1px solid #253f4a}.fact:after{display:none}.fact b,.fact b.tiny,.fact b.small{font-size:19px;text-align:end;overflow-wrap:anywhere}.fact span{font-size:16px;overflow-wrap:anywhere}#answers{margin:14px 0;gap:7px}#answers button{min-height:46px;gap:12px;padding:8px 13px;border-radius:10px;font-size:18px}#answers b{font-size:15px}#result{display:grid;gap:5px;padding:11px 14px;min-height:89px;align-content:center}#lead,#why{font-size:17px}#casefoot{font-size:16px;padding:16px 13px;gap:5px}#score{font-size:14px}#next{font-size:15px;padding:11px 12px}#outside{gap:10px}footer{line-height:1.45}}
+
+.returnbar{width:min(1240px,97vw);margin-inline:auto;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 6px;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;font-weight:600}
+.returnbar a{color:#85efdf;text-decoration:none}.returnbar a:hover{text-decoration:underline}
+main .returnbar{width:100%}@media(max-width:460px){.returnbar{font-size:14px;gap:6px;flex-wrap:wrap}}
+#page:after{inset:0;transform:none;height:auto;width:auto;border:none;border-radius:0;box-shadow:none;background:radial-gradient(ellipse 520px 410px at 85% -190px,transparent 99%,#53d9d425 99.25%,transparent 99.6%)}
+</style></head>
+<body><main><nav class="returnbar" aria-label="GhaylStack"><a lang="en" href="../index.html#app-flow">← GhaylStack Learn</a><a href="../ar/index.html#app-flow" lang="ar" dir="rtl">العودة إلى التمارين ←</a></nav><header><b id="caption"></b><button id="toggle" lang="ar">العربية</button></header>
+<section id="frame"><div id="progress"><div id="prog"></div></div><div id="top"><div class="row"><img alt="" src="../brand.svg" id="brand"><b id="brandText" dir="ltr"></b><span id="headtype"></span></div><span id="counter" dir="ltr"></span></div>
+<div id="core"><h1 id="question" tabindex="-1"></h1>
+<div id="facts"></div><div id="bottom"><div id="answers" role="group" aria-labelledby="question"></div>
+<div id="result" role="status" aria-live="polite"><b id="lead"></b><span id="why"></span></div></div></div>
+<div id="casefoot"><button id="previous"></button><span id="score"></span><button id="next"></button></div></section>
+<footer id="outside"><span id="disclaimer"></span><a id="source" target="_blank" rel="noopener"></a><button id="reset"></button></footer>
+<dialog id="conclusion"><h2 id="grade"></h2><p id="summary"></p><div class="row"><button id="review"></button><button id="again"></button></div></dialog>
+</main><script>
+const model={"name":["One purchase, two retries","عملية شراء ومحاولتان"],"brand":"Ghayl Flow","project":"flow","takeaway":["Compare the submission key with the revision expected for a later decision.","ميّز بين مفتاح الإرسال ورقم المراجعة المتوقّع عند اتخاذ القرار."],"questions":[{"q":["The first reply vanished. What should the retry return?","اختفى الرد الأول. ما النتيجة المتوقعة عند المحاولة مجددًا؟"],"facts":[[["First draft","أول مسودة"],["P-42","P-42"]],[["Submission key","مفتاح الإرسال"],["Same","نفسه"]],[["Requester and data","صاحب الطلب والبيانات"],["Unchanged","دون تغيير"]]],"choices":[["A new order","طلب جديد"],["P-42","P-42"],["A second vote","تصويت ثانٍ"]],"key":1,"hint":["The same person retries the same draft in the same workspace.","يعيد الشخص نفسه إرسال المسودة نفسها في مساحة العمل ذاتها."],"why":["The original identifier comes back. Verify there is only one draft.","يعود المعرّف الأصلي. تحقّق من وجود مسودة واحدة."],"retry":["The request reached the server. Only its reply was lost.","وصل الطلب إلى الخادم. فُقد الرد فقط."],"source":"https://ghaylstack.github.io/ghayl-flow/docs/en/architecture/index.html"},{"q":["What if the amount changes on the same key?","ماذا يحدث إذا تغيّر المبلغ مع بقاء المفتاح؟"],"facts":[[["Original","الأصل"],["USD 140","USD 140"]],[["Retry","الإعادة"],["USD 141","USD 141"]],[["Key","المفتاح"],["Same","نفسه"]]],"choices":[["Conflict","تعارض"],["Update silently","تعديل بلا تنبيه"],["Add a draft","إضافة مسودة"]],"key":0,"hint":["Compare the data as well as the submission key.","قارن البيانات إلى جانب مفتاح الإرسال."],"why":["The payload changed. Inspect the original draft before deciding on a correction.","تغيّرت البيانات. افحص المسودة الأصلية قبل اتخاذ قرار التصحيح."],"retry":["The key belongs to one intended draft. Look at the two amounts.","يرتبط المفتاح بمسودة مقصودة واحدة. راجع المبلغين."],"source":"https://ghaylstack.github.io/ghayl-flow/docs/en/architecture/index.html"},{"q":["A reviewer acted first. What should the second do?","سبق أحد المراجعين الآخر بالقرار. ماذا يفعل الثاني؟"],"facts":[[["Tab A","التبويب أ"],["Saved","حُفظ"]],[["Tab B","التبويب ب"],["Old revision","نسخة قديمة"]],[["Response","الاستجابة"],["Conflict","تعارض"]]],"choices":[["Repeat the vote","كرّر التصويت"],["Create a copy","أنشئ نسخة"],["Reload history","حدّث السجل"]],"key":2,"hint":["Tab B still shows the request before the other decision.","يعرض التبويب ب الطلب كما كان قبل القرار الآخر."],"why":["Read the current revision and history. Check whether any decision remains open.","اقرأ المراجعة الحالية وسجلّها. تأكّد من وجود قرار ما زال متاحًا."],"retry":["A stale screen can show an action that is no longer available.","قد تعرض الشاشة القديمة إجراءً لم يعد متاحًا."],"source":"https://ghaylstack.github.io/ghayl-flow/docs/en/product/index.html"},{"q":["Which check proves that the draft survived a restart?","ما الفحص الذي يثبت بقاء المسودة بعد إعادة التشغيل؟"],"facts":[[["Browser suite","اختبارات المتصفّح"],["Simulated","محاكاة"]],[["Draft","المسودة"],["P-42","P-42"]],[["Test server","خادم الاختبار"],["Restarted","أُعيد تشغيله"]]],"choices":[["A saved screenshot","لقطة محفوظة"],["Read P-42 again","اقرأ المسودة مجددًا"],["A green button","زر أخضر"]],"key":1,"hint":["Use the same test database and the authorized requester.","استخدم قاعدة الاختبار نفسها وحساب صاحب الطلب المخوّل."],"why":["Read back the same ID and amount from the running application.","اقرأ المعرّف نفسه والمبلغ من التطبيق بعد عودته للعمل."],"retry":["A simulated response cannot confirm what the database kept.","لا تثبت الاستجابة المحاكية ما حفظته قاعدة البيانات."],"source":"https://ghaylstack.github.io/ghayl-flow/docs/en/testing/index.html"},{"q":["Which recovery check is still missing?","أيّ فحص للاستعادة ما زال ناقصًا؟"],"facts":[[["Backup","نسخة احتياطية"],["Saved","محفوظة"]],[["Migrations","الترحيل"],["Applied","مكتمل"]],[["Restore","الاستعادة"],["Untested","بلا اختبار"]]],"choices":[["Test a restore","جرّب الاستعادة"],["Enable payments","فعّل الدفع"],["Skip the check","تخطّ الفحص"]],"key":0,"hint":["Use an isolated copy and matching application versions.","استخدم نسخة منفصلة وإصدارات متوافقة من التطبيق."],"why":["Restore the catalog and tenant copies. Compare counts and access before rollout.","استعد الدليل وقواعد العملاء التجريبية. قارِن الأعداد والصلاحيات قبل النشر."],"retry":["A backup file alone does not demonstrate a working restore.","وجود النسخة الاحتياطية وحده لا يثبت نجاح الاستعادة."],"source":"https://ghaylstack.github.io/ghayl-flow/docs/en/deployment/index.html"}]},D=id=>document.getElementById(id),txt=(id,text)=>D(id).textContent=text;
+let ar=location.hash==='#ar',i=0,answers=[],first=[];
+const either=(en,arab)=>ar?arab:en, tr=pair=>pair[+ar], number=n=>String(n).padStart(2,'0');
+const write=(tag,text,id='')=>{let el=document.createElement(tag);el.textContent=text;if(id)el.id=id;el.setAttribute('dir','auto');return el};
+function draw(){
+let z=model.questions[i],n=model.questions.length;
+document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';document.documentElement.dataset.p=model.project;document.title=tr(model.name)+' • GhaylStack';
+D('frame').dataset.step=i;D('frame').dataset.answer=answers[i]===undefined?'none':answers[i];txt('caption',tr(model.name));txt('brandText',model.brand);txt('headtype',either('/  Practice exercise','/  تمرين تطبيقي'));txt('toggle',either('العربية','English'));D('toggle').lang=ar?'en':'ar';txt('counter',number(i+1)+'  /  '+number(n));D('prog').style.width=100*(i+1)/n+'%';txt('question',tr(z.q));D('facts').replaceChildren();D('answers').replaceChildren();
+z.facts.forEach(([label,value],k)=>{let a=document.createElement('div');a.className='fact';a.id='f'+k;let b=write('b',tr(value),'value'+k);if(b.textContent.length>14)b.className='tiny';else if(b.textContent.length>11)b.className='small';a.append(write('span',tr(label)),b);D('facts').append(a)});
+z.choices.forEach((row,k)=>{let a=document.createElement('button');a.id='a'+k;a.append(write('b','ABC'[k]),write('span',tr(row)));a.onclick=()=>select(k);D('answers').append(a)});
+txt('previous',either('Back','السابق'));D('previous').disabled=!i;txt('next',i+1===n?either('Finish','النتيجة'):either('Next','التالي'));txt('reset',either('Restart','أعِد التمرين'));txt('source',either('Project guide ↗','دليل المشروع ↖'));D('source').href=z.source.replace('/en/',ar?'/ar/':'/en/');txt('disclaimer',either('This exercise uses fictional records. All choices stay on this page.','بيانات التمرين افتراضية. تبقى اختياراتك داخل هذه الصفحة.'));feedback()}
+function feedback(){let z=model.questions[i],k=answers[i],right=k===z.key,empty=k===undefined;D('frame').dataset.answer=empty?'none':k;D('next').disabled=!right;txt('score',either('Solved ','حللت ')+answers.filter((a,j)=>a===model.questions[j].key).length+either(' / ',' من ')+model.questions.length);for(let a=0;a<3;a++){D('a'+a).className=a!==k?'':right?'chosen':'wrong';D('a'+a).setAttribute('aria-pressed',String(a===k))}D('result').className=empty?'':right?'good':'bad';txt('lead',empty?either('Your turn','دورك'):right?either('Correct','صحيح'):either('Try again','حاول مجددًا'));txt('why',tr(empty?z.hint:right?z.why:z.retry))}
+function select(k){if(first[i]===undefined)first[i]=k;answers[i]=k;feedback()}
+function go(j){i=j;draw();D('question').focus({preventScroll:true});if(innerWidth<660)D('frame').scrollIntoView({block:'start'})}
+function reset(){first=[];answers=[];go(0)}
+D('toggle').onclick=()=>{ar=!ar;draw()};D('next').onclick=()=>{if(i<model.questions.length-1)return go(i+1);const n=first.filter((a,j)=>a===model.questions[j].key).length;txt('grade',either('First try · ','من المحاولة الأولى · ')+n+either(' / ',' من ')+model.questions.length);txt('summary',tr(model.takeaway));txt('review',either('Review','مراجعة'));txt('again',either('Try again','أعِد التمرين'));D('conclusion').showModal()};D('review').onclick=()=>{D('conclusion').close();go(0)};D('again').onclick=()=>{D('conclusion').close();reset()};D('previous').onclick=()=>{if(i>0)go(i-1)};D('reset').onclick=reset;draw();
+</script><!--Copyright 2018 Boutros International. (http://www.boutrosfonts.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: https://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--></body></html>
+

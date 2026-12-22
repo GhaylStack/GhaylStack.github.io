@@ -30,6 +30,7 @@ def verify(browser, lang, width):
     expect(page.locator('#list a').nth(9)).to_be_focused()
     page.keyboard.press('Escape')
     expect(box).to_be_focused()
+    active_scope = page.locator('button[data-id][aria-pressed="true"]')
     for product,root,topic in [('stack','','workflows'),('ai','/ghayl-ai','knowledge'),('fleet','/ghayl-fleet','maintenance'),('frames','/frames','recovery')]:
         page.locator(f'button[data-sample="{product}"]').click()
         first = page.locator('#list a').first
@@ -38,6 +39,9 @@ def verify(browser, lang, width):
         expect(first).to_be_focused()
         page.keyboard.press('Escape')
         expect(box).to_be_focused()
+        expect(active_scope).to_have_attribute('data-id',product)
+    page.locator('button[data-id="all"]').click()
+    expect(active_scope).to_have_attribute('data-id','all')
     box.fill('الصِّـيَانَة')
     expect(page.locator('#list a').first).to_have_attribute('href',f'/ghayl-fleet/docs/{lang}/maintenance/')
     box.fill('unique-local-search-9876543')
